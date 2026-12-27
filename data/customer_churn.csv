@@ -1,0 +1,805 @@
+customer_id,contract_type,tenure_months,monthly_charges,total_charges,satisfaction_score,churn
+C0000,one year,21,70.98,"1,490.58",2.0,no
+C0001,month-to-month,53,69.58,"3,687.74",5.0,no
+C0002,two year,59,94.57,"5,579.63",,no
+C0003,ONE YEAR,22,83.95,"1,846.90",3.0,no
+C0004,month-to-month,8,22.39,179.12,5.0,no
+C0005,two year,64,24.45,"1,564.80",5.0,no
+C0006,one year,10,74.14,741.40,2.0,no
+C0007,ONE YEAR,42,63.76,"2,677.92",4.0,no
+C0008,month-to-month,17,43.42,738.14,1.0,yes
+C0009,month-to-month,9,57.68,519.12,1.0,no
+C0010,MONTH-TO-MONTH,55,88.21,"4,851.55",,no
+C0011,two year,10,94.4,944.00,5.0,no
+C0012,one year,48,70.51,"3,384.48",4.0,no
+C0013,two year,49,54.68,"2,679.32",3.0,no
+C0014,month-to-month,4,44.36,177.44,2.0,yes
+C0015,month-to-month,12,66.97,803.64,1.0,yes
+C0016,one year,57,48.33,"2,754.81",2.0,no
+C0017,month-to-month,36,70.77,"2,547.72",1.0,no
+C0018,two year,8,80.9,647.20,1.0,yes
+C0019,one year,71,25.95,"1,842.45",4.0,no
+C0020,ONE YEAR,19,20.1,381.90,1.0,yes
+C0021,month-to-month,0,39.1, ,1.0,yes
+C0022,TWO YEAR,66,100.51,"6,633.66",3.0,no
+C0023,two year,1,78.17,78.17,2.0,yes
+C0024,one year,39,35.48,"1,383.72",3.0,no
+C0025,MONTH-TO-MONTH,71,100.12,"7,108.52",1.0,no
+C0026,month-to-month,41,62.3,"2,554.30",,yes
+C0027,month-to-month,42,62.85,"2,639.70",3.0,no
+C0028,MONTH-TO-MONTH,27,104.2,"2,813.40",4.0,no
+C0029,one year,9,25.35,228.15,3.0,no
+C0030,ONE YEAR,41,39.37,"1,614.17",3.0,no
+C0031,two year,64,72.72,"4,654.08",3.0,no
+C0032,month-to-month,6,37.59,225.54,2.0,no
+C0033,month-to-month,63,81.16,"5,113.08",2.0,no
+C0034,month-to-month,29,39.27,"1,138.83",3.0,no
+C0035,month-to-month,38,28.92,"1,098.96",1.0,no
+C0036,month-to-month,11,38.63,424.93,4.0,no
+C0037,MONTH-TO-MONTH,44,58.05,"2,554.20",4.0,no
+C0038,month-to-month,13,35.85,466.05,2.0,yes
+C0039,one year,19,32.12,610.28,2.0,no
+C0040,month-to-month,51,97.43,"4,968.93",2.0,no
+C0041,two year,3,48.84,146.52,4.0,yes
+C0042,one year,32,52.47,"1,679.04",4.0,no
+C0043,month-to-month,42,24.97,"1,048.74",1.0,no
+C0044,two year,9,52.16,469.44,3.0,no
+C0045,TWO YEAR,21,43.83,920.43,1.0,no
+C0046,month-to-month,24,74.94,"1,798.56",3.0,yes
+C0047,month-to-month,47,38.49,"1,809.03",,no
+C0048,one year,70,99.95,"6,996.50",2.0,no
+C0049,MONTH-TO-MONTH,60,103.67,"6,220.20",3.0,no
+C0050,MONTH-TO-MONTH,13,28.98,376.74,2.0,no
+C0051,month-to-month,1,29.67,29.67,2.0,no
+C0052,one year,3,30.38,91.14,4.0,no
+C0053,one year,42,75.76,"3,181.92",5.0,no
+C0054,one year,11,30.98,340.78,1.0,no
+C0055,ONE YEAR,16,96.71,"1,547.36",2.0,no
+C0056,month-to-month,61,87.88,"5,360.68",5.0,no
+C0057,one year,62,93.78,"5,814.36",3.0,no
+C0058,month-to-month,60,67.35,"4,041.00",,yes
+C0059,month-to-month,18,109.7,"1,974.60",3.0,yes
+C0060,one year,44,23.98,"1,055.12",1.0,no
+C0061,month-to-month,43,56.11,"2,412.73",1.0,no
+C0062,one year,13,49.15,638.95,4.0,yes
+C0063,one year,39,105.38,"4,109.82",3.0,no
+C0064,one year,37,71.92,"2,661.04",,no
+C0065,one year,28,92.56,"2,591.68",2.0,no
+C0066,one year,54,35.33,"1,907.82",5.0,no
+C0067,MONTH-TO-MONTH,48,108.08,"5,187.84",3.0,no
+C0068,MONTH-TO-MONTH,38,64.88,"2,465.44",4.0,no
+C0069,month-to-month,52,64.43,"3,350.36",1.0,yes
+C0070,MONTH-TO-MONTH,54,107.38,"5,798.52",1.0,yes
+C0071,month-to-month,40,54.27,"2,170.80",4.0,no
+C0072,two year,19,55.78,"1,059.82",,no
+C0073,month-to-month,54,72.63,"3,922.02",5.0,no
+C0074,month-to-month,51,31.52,"1,607.52",2.0,no
+C0075,month-to-month,70,48.9,"3,423.00",1.0,yes
+C0076,MONTH-TO-MONTH,10,37.39,373.90,5.0,yes
+C0077,ONE YEAR,30,29.3,879.00,4.0,no
+C0078,one year,66,97.95,"6,464.70",2.0,no
+C0079,one year,37,73.04,"2,702.48",4.0,no
+C0080,one year,67,52.28,"3,502.76",5.0,no
+C0081,month-to-month,0,56.78, ,2.0,yes
+C0082,two year,2,58.84,117.68,,yes
+C0083,month-to-month,57,76.98,"4,387.86",4.0,no
+C0084,month-to-month,25,103.41,"2,585.25",3.0,no
+C0085,month-to-month,37,103.95,"3,846.15",4.0,yes
+C0086,one year,30,55.23,"1,656.90",2.0,no
+C0087,month-to-month,29,49.63,"1,439.27",5.0,no
+C0088,month-to-month,67,60.59,"4,059.53",5.0,yes
+C0089,month-to-month,6,71.11,426.66,5.0,no
+C0090,month-to-month,55,61.56,"3,385.80",4.0,no
+C0091,one year,64,79.29,"5,074.56",1.0,no
+C0092,month-to-month,47,69.9,"3,285.30",2.0,yes
+C0093,month-to-month,28,48.86,"1,368.08",3.0,no
+C0094,month-to-month,11,51.12,562.32,5.0,no
+C0095,one year,49,54.07,"2,649.43",3.0,no
+C0096,month-to-month,33,28.52,941.16,3.0,no
+C0097,month-to-month,10,34.95,349.50,1.0,yes
+C0098,month-to-month,25,85.08,"2,127.00",4.0,no
+C0099,two year,69,55.02,"3,796.38",2.0,no
+C0100,TWO YEAR,19,39.31,746.89,1.0,yes
+C0101,ONE YEAR,12,70.64,847.68,5.0,no
+C0102,month-to-month,49,88.0,"4,312.00",1.0,no
+C0103,TWO YEAR,14,43.17,604.38,1.0,no
+C0104,ONE YEAR,66,94.41,"6,231.06",1.0,no
+C0105,one year,61,103.48,"6,312.28",3.0,yes
+C0106,MONTH-TO-MONTH,70,73.77,"5,163.90",1.0,no
+C0107,month-to-month,65,80.21,"5,213.65",5.0,no
+C0108,month-to-month,17,24.73,420.41,3.0,no
+C0109,two year,15,105.1,"1,576.50",,no
+C0110,month-to-month,24,55.32,"1,327.68",1.0,yes
+C0111,MONTH-TO-MONTH,33,103.15,"3,403.95",3.0,yes
+C0112,month-to-month,63,72.11,"4,542.93",,yes
+C0113,one year,52,20.42,"1,061.84",5.0,no
+C0114,month-to-month,46,23.47,"1,079.62",2.0,yes
+C0115,two year,63,81.24,"5,118.12",3.0,no
+C0116,one year,46,70.64,"3,249.44",1.0,no
+C0117,one year,27,22.39,604.53,1.0,no
+C0118,month-to-month,29,86.91,"2,520.39",2.0,yes
+C0119,one year,37,96.69,"3,577.53",1.0,yes
+C0120,ONE YEAR,6,64.68,388.08,4.0,yes
+C0121,one year,53,61.92,"3,281.76",5.0,no
+C0122,month-to-month,46,20.49,942.54,5.0,no
+C0123,month-to-month,52,90.8,"4,721.60",2.0,no
+C0124,month-to-month,38,49.76,"1,890.88",4.0,no
+C0125,MONTH-TO-MONTH,56,99.09,"5,549.04",3.0,yes
+C0126,month-to-month,68,53.58,"3,643.44",1.0,no
+C0127,month-to-month,41,70.86,"2,905.26",1.0,no
+C0128,month-to-month,31,44.33,"1,374.23",3.0,no
+C0129,one year,7,34.45,241.15,3.0,no
+C0130,month-to-month,56,89.74,"5,025.44",1.0,no
+C0131,TWO YEAR,65,64.69,"4,204.85",5.0,no
+C0132,one year,50,68.28,"3,414.00",,no
+C0133,month-to-month,62,106.89,"6,627.18",3.0,yes
+C0134,ONE YEAR,62,106.72,"6,616.64",5.0,no
+C0135,month-to-month,57,97.01,"5,529.57",5.0,no
+C0136,two year,36,36.88,"1,327.68",5.0,no
+C0137,month-to-month,7,73.48,514.36,2.0,yes
+C0138,one year,0,99.03, ,5.0,yes
+C0139,month-to-month,14,53.7,751.80,3.0,no
+C0140,month-to-month,31,29.1,902.10,4.0,no
+C0141,month-to-month,53,92.99,"4,928.47",5.0,no
+C0142,two year,32,63.36,"2,027.52",1.0,no
+C0143,ONE YEAR,1,70.8,70.80,3.0,yes
+C0144,month-to-month,15,108.39,"1,625.85",1.0,yes
+C0145,month-to-month,70,74.65,"5,225.50",2.0,no
+C0146,month-to-month,71,58.25,"4,135.75",3.0,no
+C0147,month-to-month,27,53.3,"1,439.10",5.0,yes
+C0148,month-to-month,57,57.59,"3,282.63",,no
+C0149,month-to-month,51,30.66,"1,563.66",2.0,no
+C0150,two year,67,91.53,"6,132.51",2.0,no
+C0151,two year,63,95.39,"6,009.57",3.0,no
+C0152,month-to-month,45,45.6,"2,052.00",5.0,no
+C0153,one year,28,47.34,"1,325.52",5.0,no
+C0154,month-to-month,45,98.69,"4,441.05",2.0,yes
+C0155,one year,22,22.16,487.52,,no
+C0156,month-to-month,25,66.84,"1,671.00",4.0,yes
+C0157,one year,43,61.73,"2,654.39",2.0,no
+C0158,one year,41,82.11,"3,366.51",1.0,no
+C0159,one year,41,34.71,"1,423.11",1.0,yes
+C0160,month-to-month,27,80.15,"2,164.05",,no
+C0161,two year,29,53.91,"1,563.39",2.0,no
+C0162,MONTH-TO-MONTH,0,75.68, ,3.0,no
+C0163,MONTH-TO-MONTH,43,23.61,"1,015.23",2.0,no
+C0164,one year,41,61.56,"2,523.96",4.0,no
+C0165,month-to-month,67,67.0,"4,489.00",4.0,no
+C0166,two year,36,39.29,"1,414.44",3.0,yes
+C0167,two year,33,32.57,"1,074.81",1.0,yes
+C0168,month-to-month,4,36.96,147.84,3.0,no
+C0169,two year,14,50.97,713.58,4.0,no
+C0170,month-to-month,24,28.71,689.04,2.0,yes
+C0171,month-to-month,27,105.26,"2,842.02",2.0,yes
+C0172,month-to-month,26,56.45,"1,467.70",3.0,no
+C0173,two year,28,92.81,"2,598.68",2.0,no
+C0174,month-to-month,55,107.7,"5,923.50",3.0,no
+C0175,month-to-month,9,27.27,245.43,2.0,no
+C0176,month-to-month,23,78.65,"1,808.95",,no
+C0177,two year,11,98.43,"1,082.73",4.0,no
+C0178,two year,22,77.08,"1,695.76",3.0,yes
+C0179,one year,49,58.61,"2,871.89",3.0,no
+C0180,two year,3,58.8,176.40,4.0,yes
+C0181,two year,24,23.23,557.52,2.0,no
+C0182,month-to-month,1,68.11,68.11,1.0,yes
+C0183,MONTH-TO-MONTH,68,109.42,"7,440.56",5.0,yes
+C0184,one year,52,106.28,"5,526.56",1.0,yes
+C0185,one year,17,23.64,401.88,3.0,no
+C0186,month-to-month,14,83.52,"1,169.28",2.0,yes
+C0187,month-to-month,7,47.16,330.12,2.0,yes
+C0188,one year,34,101.27,"3,443.18",1.0,no
+C0189,month-to-month,54,24.06,"1,299.24",5.0,no
+C0190,two year,42,104.23,"4,377.66",3.0,no
+C0191,month-to-month,63,95.37,"6,008.31",2.0,no
+C0192,month-to-month,24,30.58,733.92,4.0,no
+C0193,two year,20,25.38,507.60,1.0,yes
+C0194,month-to-month,34,95.12,"3,234.08",3.0,yes
+C0195,month-to-month,14,34.02,476.28,3.0,no
+C0196,one year,70,68.14,"4,769.80",,no
+C0197,two year,13,102.42,"1,331.46",1.0,yes
+C0198,month-to-month,34,71.07,"2,416.38",5.0,no
+C0199,month-to-month,37,55.75,"2,062.75",2.0,no
+C0200,one year,4,60.05,240.20,4.0,no
+C0201,TWO YEAR,33,25.68,847.44,4.0,no
+C0202,month-to-month,32,107.19,"3,430.08",2.0,yes
+C0203,month-to-month,18,47.96,863.28,1.0,no
+C0204,month-to-month,9,37.04,333.36,2.0,yes
+C0205,MONTH-TO-MONTH,3,45.74,137.22,5.0,yes
+C0206,month-to-month,0,106.79, ,5.0,yes
+C0207,one year,34,28.49,968.66,5.0,no
+C0208,month-to-month,6,98.06,588.36,2.0,yes
+C0209,month-to-month,69,83.71,"5,775.99",4.0,no
+C0210,ONE YEAR,17,94.7,"1,609.90",1.0,no
+C0211,one year,46,107.83,"4,960.18",4.0,no
+C0212,month-to-month,48,95.79,"4,597.92",3.0,no
+C0213,two year,35,104.9,"3,671.50",4.0,no
+C0214,one year,63,31.42,"1,979.46",,no
+C0215,one year,7,91.62,641.34,5.0,no
+C0216,month-to-month,16,69.11,"1,105.76",3.0,yes
+C0217,month-to-month,18,68.91,"1,240.38",2.0,no
+C0218,two year,9,100.9,908.10,,no
+C0219,month-to-month,21,107.46,"2,256.66",1.0,no
+C0220,month-to-month,22,83.44,"1,835.68",1.0,no
+C0221,month-to-month,55,63.46,"3,490.30",3.0,no
+C0222,one year,21,61.08,"1,282.68",5.0,no
+C0223,two year,63,54.77,"3,450.51",3.0,no
+C0224,month-to-month,55,52.54,"2,889.70",4.0,no
+C0225,two year,64,55.24,"3,535.36",1.0,no
+C0226,MONTH-TO-MONTH,7,28.08,196.56,3.0,no
+C0227,one year,70,26.97,"1,887.90",,no
+C0228,one year,44,90.19,"3,968.36",2.0,no
+C0229,month-to-month,70,60.15,"4,210.50",1.0,yes
+C0230,month-to-month,25,103.76,"2,594.00",,yes
+C0231,month-to-month,68,75.1,"5,106.80",5.0,no
+C0232,two year,42,23.17,973.14,4.0,no
+C0233,one year,5,34.18,170.90,2.0,no
+C0234,TWO YEAR,29,38.52,"1,117.08",2.0,no
+C0235,two year,9,107.82,970.38,,yes
+C0236,month-to-month,67,39.68,"2,658.56",5.0,no
+C0237,one year,21,66.42,"1,394.82",1.0,yes
+C0238,month-to-month,16,104.26,"1,668.16",4.0,no
+C0239,MONTH-TO-MONTH,39,107.95,"4,210.05",2.0,yes
+C0240,TWO YEAR,30,41.27,"1,238.10",2.0,no
+C0241,one year,6,24.42,146.52,2.0,no
+C0242,month-to-month,58,33.82,"1,961.56",5.0,no
+C0243,month-to-month,60,25.7,"1,542.00",1.0,no
+C0244,one year,53,37.56,"1,990.68",2.0,no
+C0245,two year,44,71.17,"3,131.48",2.0,no
+C0246,one year,28,102.12,"2,859.36",2.0,no
+C0247,MONTH-TO-MONTH,39,68.35,"2,665.65",1.0,no
+C0248,month-to-month,37,76.34,"2,824.58",5.0,no
+C0249,month-to-month,11,38.17,419.87,2.0,no
+C0250,ONE YEAR,5,92.05,460.25,3.0,no
+C0251,two year,18,75.6,"1,360.80",2.0,no
+C0252,month-to-month,32,97.77,"3,128.64",5.0,no
+C0253,month-to-month,11,105.4,"1,159.40",2.0,yes
+C0254,month-to-month,7,51.31,359.17,2.0,yes
+C0255,one year,61,28.15,"1,717.15",2.0,no
+C0256,TWO YEAR,26,40.33,"1,048.58",2.0,no
+C0257,month-to-month,42,59.41,"2,495.22",,no
+C0258,month-to-month,37,105.11,"3,889.07",4.0,yes
+C0259,one year,52,54.05,"2,810.60",1.0,no
+C0260,month-to-month,53,89.37,"4,736.61",2.0,no
+C0261,two year,21,68.64,"1,441.44",2.0,no
+C0262,month-to-month,61,36.45,"2,223.45",2.0,no
+C0263,month-to-month,26,48.87,"1,270.62",4.0,yes
+C0264,two year,60,78.79,"4,727.40",3.0,no
+C0265,MONTH-TO-MONTH,29,80.56,"2,336.24",5.0,no
+C0266,month-to-month,7,59.13,413.91,2.0,no
+C0267,month-to-month,54,40.58,"2,191.32",,yes
+C0268,month-to-month,2,84.97,169.94,1.0,yes
+C0269,MONTH-TO-MONTH,55,35.2,"1,936.00",3.0,no
+C0270,month-to-month,3,104.3,312.90,4.0,yes
+C0271,month-to-month,14,36.91,516.74,3.0,no
+C0272,month-to-month,43,29.66,"1,275.38",5.0,no
+C0273,one year,67,64.79,"4,340.93",2.0,no
+C0274,one year,29,66.76,"1,936.04",,no
+C0275,month-to-month,8,65.74,525.92,4.0,yes
+C0276,month-to-month,16,59.3,948.80,,yes
+C0277,month-to-month,64,109.53,"7,009.92",4.0,no
+C0278,two year,52,63.77,"3,316.04",4.0,no
+C0279,two year,7,63.02,441.14,5.0,no
+C0280,month-to-month,27,57.96,"1,564.92",3.0,no
+C0281,month-to-month,19,26.01,494.19,5.0,no
+C0282,month-to-month,12,73.37,880.44,1.0,yes
+C0283,month-to-month,60,40.52,"2,431.20",3.0,no
+C0284,one year,44,77.38,"3,404.72",1.0,no
+C0285,month-to-month,12,24.58,294.96,4.0,no
+C0286,MONTH-TO-MONTH,46,108.32,"4,982.72",4.0,yes
+C0287,month-to-month,29,62.21,"1,804.09",5.0,no
+C0288,month-to-month,4,100.71,402.84,4.0,yes
+C0289,month-to-month,32,62.8,"2,009.60",2.0,no
+C0290,two year,13,25.43,330.59,1.0,no
+C0291,month-to-month,17,94.0,"1,598.00",5.0,yes
+C0292,two year,63,78.34,"4,935.42",3.0,no
+C0293,month-to-month,51,90.36,"4,608.36",1.0,no
+C0294,two year,9,58.54,526.86,5.0,no
+C0295,two year,61,77.41,"4,722.01",5.0,no
+C0296,two year,41,97.06,"3,979.46",3.0,no
+C0297,two year,62,76.8,"4,761.60",4.0,yes
+C0298,one year,53,51.29,"2,718.37",1.0,no
+C0299,one year,24,79.63,"1,911.12",1.0,no
+C0300,one year,38,80.47,"3,057.86",2.0,no
+C0301,month-to-month,38,106.45,"4,045.10",4.0,no
+C0302,month-to-month,51,53.38,"2,722.38",1.0,no
+C0303,month-to-month,17,58.26,990.42,1.0,no
+C0304,two year,23,93.09,"2,141.07",4.0,no
+C0305,month-to-month,17,65.52,"1,113.84",4.0,no
+C0306,MONTH-TO-MONTH,21,86.29,"1,812.09",4.0,no
+C0307,one year,11,61.37,675.07,4.0,no
+C0308,month-to-month,2,39.39,78.78,5.0,yes
+C0309,month-to-month,67,87.07,"5,833.69",4.0,no
+C0310,month-to-month,5,31.8,159.00,3.0,no
+C0311,month-to-month,63,37.87,"2,385.81",5.0,no
+C0312,month-to-month,0,76.41, ,2.0,yes
+C0313,month-to-month,55,87.25,"4,798.75",,yes
+C0314,month-to-month,23,100.52,"2,311.96",4.0,no
+C0315,month-to-month,37,44.53,"1,647.61",2.0,yes
+C0316,month-to-month,20,29.97,599.40,5.0,no
+C0317,one year,35,106.04,"3,711.40",3.0,no
+C0318,MONTH-TO-MONTH,32,33.9,"1,084.80",5.0,yes
+C0319,two year,38,37.79,"1,436.02",1.0,no
+C0320,two year,28,46.22,"1,294.16",4.0,no
+C0321,month-to-month,38,67.65,"2,570.70",3.0,no
+C0322,month-to-month,59,99.45,"5,867.55",3.0,no
+C0323,month-to-month,31,88.45,"2,741.95",2.0,yes
+C0324,two year,26,83.73,"2,176.98",5.0,no
+C0325,one year,9,35.77,321.93,2.0,no
+C0326,two year,25,52.19,"1,304.75",5.0,no
+C0327,month-to-month,9,63.06,567.54,3.0,yes
+C0328,one year,13,33.27,432.51,1.0,no
+C0329,MONTH-TO-MONTH,68,44.61,"3,033.48",5.0,no
+C0330,one year,6,47.75,286.50,1.0,yes
+C0331,month-to-month,34,31.45,"1,069.30",2.0,yes
+C0332,one year,60,69.52,"4,171.20",5.0,no
+C0333,two year,68,83.45,"5,674.60",5.0,no
+C0334,month-to-month,10,26.29,262.90,5.0,yes
+C0335,one year,11,63.3,696.30,3.0,no
+C0336,month-to-month,26,90.4,"2,350.40",4.0,yes
+C0337,one year,39,87.32,"3,405.48",2.0,no
+C0338,MONTH-TO-MONTH,69,93.36,"6,441.84",4.0,no
+C0339,two year,14,60.34,844.76,3.0,no
+C0340,month-to-month,11,93.85,"1,032.35",1.0,yes
+C0341,two year,18,41.67,750.06,3.0,no
+C0342,two year,62,52.47,"3,253.14",3.0,no
+C0343,one year,2,35.87,71.74,2.0,no
+C0344,one year,27,62.07,"1,675.89",2.0,no
+C0345,one year,8,55.29,442.32,3.0,no
+C0346,two year,11,41.68,458.48,1.0,yes
+C0347,month-to-month,66,87.66,"5,785.56",1.0,yes
+C0348,one year,0,48.25, ,4.0,no
+C0349,month-to-month,23,44.55,"1,024.65",2.0,yes
+C0350,ONE YEAR,65,31.78,"2,065.70",4.0,no
+C0351,month-to-month,43,59.49,"2,558.07",3.0,no
+C0352,ONE YEAR,5,47.27,236.35,3.0,no
+C0353,ONE YEAR,33,53.23,"1,756.59",3.0,yes
+C0354,month-to-month,69,41.24,"2,845.56",3.0,no
+C0355,MONTH-TO-MONTH,28,88.68,"2,483.04",5.0,no
+C0356,ONE YEAR,38,103.7,"3,940.60",5.0,no
+C0357,one year,38,64.81,"2,462.78",2.0,no
+C0358,month-to-month,47,77.87,"3,659.89",4.0,no
+C0359,one year,13,98.05,"1,274.65",5.0,no
+C0360,two year,60,109.89,"6,593.40",1.0,no
+C0361,month-to-month,71,75.22,"5,340.62",4.0,no
+C0362,month-to-month,10,100.08,"1,000.80",3.0,yes
+C0363,month-to-month,58,101.77,"5,902.66",5.0,no
+C0364,one year,58,91.23,"5,291.34",3.0,yes
+C0365,month-to-month,53,61.48,"3,258.44",5.0,no
+C0366,one year,26,27.3,709.80,1.0,no
+C0367,one year,33,21.42,706.86,1.0,no
+C0368,month-to-month,60,62.95,"3,777.00",5.0,no
+C0369,two year,11,64.49,709.39,3.0,no
+C0370,one year,59,56.66,"3,342.94",,no
+C0371,month-to-month,66,71.14,"4,695.24",1.0,no
+C0372,MONTH-TO-MONTH,49,69.69,"3,414.81",2.0,no
+C0373,MONTH-TO-MONTH,24,95.3,"2,287.20",5.0,yes
+C0374,month-to-month,40,29.78,"1,191.20",2.0,no
+C0375,MONTH-TO-MONTH,3,40.27,120.81,3.0,yes
+C0376,TWO YEAR,67,91.37,"6,121.79",2.0,no
+C0377,month-to-month,24,96.31,"2,311.44",2.0,yes
+C0378,MONTH-TO-MONTH,4,109.53,438.12,1.0,yes
+C0379,one year,57,98.56,"5,617.92",5.0,no
+C0380,one year,47,100.09,"4,704.23",5.0,no
+C0381,two year,44,48.29,"2,124.76",1.0,yes
+C0382,one year,3,56.15,168.45,2.0,no
+C0383,month-to-month,54,44.13,"2,383.02",3.0,no
+C0384,month-to-month,45,74.57,"3,355.65",2.0,yes
+C0385,two year,57,104.49,"5,955.93",4.0,no
+C0386,ONE YEAR,59,51.02,"3,010.18",,no
+C0387,two year,15,70.13,"1,051.95",1.0,no
+C0388,month-to-month,15,46.67,700.05,2.0,no
+C0389,two year,66,35.28,"2,328.48",3.0,no
+C0390,one year,38,37.57,"1,427.66",1.0,no
+C0391,month-to-month,31,25.22,781.82,5.0,yes
+C0392,one year,20,105.44,"2,108.80",1.0,no
+C0393,ONE YEAR,46,56.26,"2,587.96",,no
+C0394,month-to-month,54,95.07,"5,133.78",3.0,no
+C0395,month-to-month,0,81.32, ,3.0,yes
+C0396,two year,39,37.27,"1,453.53",2.0,no
+C0397,month-to-month,71,35.79,"2,541.09",,no
+C0398,month-to-month,20,93.08,"1,861.60",1.0,yes
+C0399,month-to-month,20,43.82,876.40,4.0,no
+C0400,month-to-month,63,102.2,"6,438.60",2.0,no
+C0401,two year,4,32.6,130.40,1.0,no
+C0402,one year,28,80.99,"2,267.72",2.0,yes
+C0403,month-to-month,32,93.3,"2,985.60",5.0,no
+C0404,two year,57,41.17,"2,346.69",2.0,no
+C0405,two year,9,44.86,403.74,5.0,no
+C0406,MONTH-TO-MONTH,31,106.81,"3,311.11",2.0,yes
+C0407,two year,10,43.81,438.10,1.0,no
+C0408,month-to-month,56,58.7,"3,287.20",2.0,yes
+C0409,two year,45,58.93,"2,651.85",2.0,no
+C0410,one year,35,42.77,"1,496.95",1.0,yes
+C0411,one year,28,89.82,"2,514.96",3.0,no
+C0412,month-to-month,11,89.47,984.17,2.0,yes
+C0413,two year,66,54.05,"3,567.30",4.0,no
+C0414,month-to-month,46,95.16,"4,377.36",3.0,yes
+C0415,MONTH-TO-MONTH,22,39.18,861.96,3.0,no
+C0416,month-to-month,29,20.39,591.31,3.0,no
+C0417,one year,52,71.41,"3,713.32",1.0,no
+C0418,MONTH-TO-MONTH,51,109.47,"5,582.97",4.0,no
+C0419,two year,33,23.48,774.84,1.0,no
+C0420,one year,21,38.72,813.12,4.0,no
+C0421,month-to-month,47,66.7,"3,134.90",5.0,no
+C0422,month-to-month,47,92.89,"4,365.83",,yes
+C0423,month-to-month,43,28.01,"1,204.43",3.0,no
+C0424,one year,5,55.57,277.85,2.0,no
+C0425,two year,34,87.24,"2,966.16",5.0,no
+C0426,month-to-month,44,53.44,"2,351.36",2.0,no
+C0427,two year,68,37.0,"2,516.00",3.0,no
+C0428,month-to-month,37,37.59,"1,390.83",4.0,no
+C0429,two year,24,56.9,"1,365.60",5.0,no
+C0430,two year,40,63.15,"2,526.00",5.0,no
+C0431,ONE YEAR,12,97.56,"1,170.72",1.0,no
+C0432,one year,6,77.8,466.80,5.0,no
+C0433,two year,48,82.14,"3,942.72",1.0,no
+C0434,month-to-month,71,108.47,"7,701.37",3.0,no
+C0435,month-to-month,60,57.07,"3,424.20",5.0,no
+C0436,month-to-month,42,56.3,"2,364.60",4.0,no
+C0437,month-to-month,2,103.1,206.20,5.0,yes
+C0438,one year,71,42.13,"2,991.23",2.0,no
+C0439,one year,32,85.68,"2,741.76",2.0,yes
+C0440,two year,20,87.91,"1,758.20",2.0,no
+C0441,month-to-month,64,28.8,"1,843.20",2.0,no
+C0442,one year,53,62.14,"3,293.42",4.0,no
+C0443,month-to-month,53,38.05,"2,016.65",3.0,no
+C0444,MONTH-TO-MONTH,19,36.68,696.92,4.0,yes
+C0445,one year,71,61.74,"4,383.54",3.0,no
+C0446,two year,32,46.05,"1,473.60",2.0,no
+C0447,one year,38,91.65,"3,482.70",1.0,yes
+C0448,month-to-month,54,101.68,"5,490.72",3.0,no
+C0449,one year,47,92.24,"4,335.28",5.0,no
+C0450,month-to-month,12,43.94,527.28,5.0,no
+C0451,two year,21,44.67,938.07,2.0,no
+C0452,one year,26,42.93,"1,116.18",3.0,no
+C0453,month-to-month,68,32.15,"2,186.20",,no
+C0454,month-to-month,51,104.94,"5,351.94",4.0,no
+C0455,month-to-month,26,56.18,"1,460.68",1.0,no
+C0456,two year,52,40.22,"2,091.44",3.0,no
+C0457,month-to-month,53,96.2,"5,098.60",1.0,yes
+C0458,one year,28,55.93,"1,566.04",1.0,no
+C0459,one year,29,23.16,671.64,4.0,no
+C0460,one year,64,34.57,"2,212.48",1.0,no
+C0461,month-to-month,40,77.53,"3,101.20",2.0,no
+C0462,two year,10,90.46,904.60,3.0,no
+C0463,month-to-month,51,38.98,"1,987.98",4.0,yes
+C0464,one year,42,102.57,"4,307.94",3.0,no
+C0465,one year,36,96.59,"3,477.24",1.0,yes
+C0466,ONE YEAR,52,96.35,"5,010.20",4.0,no
+C0467,two year,65,40.49,"2,631.85",5.0,no
+C0468,month-to-month,23,24.55,564.65,5.0,no
+C0469,month-to-month,30,98.07,"2,942.10",4.0,yes
+C0470,month-to-month,13,47.52,617.76,3.0,no
+C0471,MONTH-TO-MONTH,46,75.7,"3,482.20",5.0,no
+C0472,month-to-month,28,88.4,"2,475.20",3.0,yes
+C0473,MONTH-TO-MONTH,24,31.55,757.20,,yes
+C0474,MONTH-TO-MONTH,50,90.28,"4,514.00",5.0,yes
+C0475,month-to-month,29,104.47,"3,029.63",2.0,yes
+C0476,month-to-month,33,85.55,"2,823.15",5.0,yes
+C0477,one year,31,59.71,"1,851.01",,no
+C0478,one year,18,98.9,"1,780.20",5.0,no
+C0479,MONTH-TO-MONTH,9,67.47,607.23,3.0,yes
+C0480,MONTH-TO-MONTH,59,87.03,"5,134.77",3.0,yes
+C0481,month-to-month,6,93.85,563.10,2.0,yes
+C0482,one year,23,87.44,"2,011.12",5.0,no
+C0483,month-to-month,48,45.91,"2,203.68",1.0,yes
+C0484,month-to-month,9,30.61,275.49,3.0,no
+C0485,month-to-month,47,41.45,"1,948.15",,yes
+C0486,month-to-month,52,65.26,"3,393.52",3.0,yes
+C0487,month-to-month,47,65.47,"3,077.09",2.0,no
+C0488,one year,21,72.44,"1,521.24",4.0,yes
+C0489,one year,1,55.56,55.56,2.0,yes
+C0490,ONE YEAR,63,90.82,"5,721.66",1.0,no
+C0491,one year,23,102.18,"2,350.14",1.0,no
+C0492,one year,57,42.21,"2,405.97",4.0,no
+C0493,MONTH-TO-MONTH,14,86.29,"1,208.06",2.0,yes
+C0494,one year,11,81.02,891.22,2.0,no
+C0495,month-to-month,56,67.08,"3,756.48",4.0,yes
+C0496,month-to-month,67,36.97,"2,476.99",2.0,no
+C0497,one year,61,91.57,"5,585.77",2.0,no
+C0498,month-to-month,54,106.46,"5,748.84",2.0,no
+C0499,month-to-month,17,84.97,"1,444.49",2.0,yes
+C0500,one year,65,102.61,"6,669.65",4.0,no
+C0501,two year,48,108.58,"5,211.84",3.0,no
+C0502,TWO YEAR,12,51.68,620.16,5.0,no
+C0503,month-to-month,9,77.44,696.96,4.0,no
+C0504,month-to-month,62,62.65,"3,884.30",1.0,no
+C0505,one year,19,108.8,"2,067.20",2.0,no
+C0506,month-to-month,55,28.44,"1,564.20",2.0,no
+C0507,two year,9,57.11,513.99,3.0,yes
+C0508,month-to-month,20,98.8,"1,976.00",2.0,no
+C0509,month-to-month,20,45.56,911.20,5.0,no
+C0510,month-to-month,20,90.9,"1,818.00",2.0,no
+C0511,two year,48,54.45,"2,613.60",3.0,no
+C0512,month-to-month,65,108.2,"7,033.00",1.0,no
+C0513,month-to-month,65,99.52,"6,468.80",5.0,no
+C0514,MONTH-TO-MONTH,53,47.12,"2,497.36",5.0,no
+C0515,month-to-month,14,89.32,"1,250.48",4.0,yes
+C0516,month-to-month,69,50.32,"3,472.08",2.0,no
+C0517,ONE YEAR,39,74.57,"2,908.23",,no
+C0518,month-to-month,39,79.26,"3,091.14",4.0,yes
+C0519,two year,50,94.66,"4,733.00",3.0,no
+C0520,two year,55,22.2,"1,221.00",5.0,no
+C0521,month-to-month,68,39.81,"2,707.08",4.0,yes
+C0522,month-to-month,41,84.07,"3,446.87",3.0,yes
+C0523,one year,43,70.72,"3,040.96",5.0,no
+C0524,month-to-month,53,64.6,"3,423.80",5.0,yes
+C0525,month-to-month,18,24.97,449.46,3.0,no
+C0526,two year,22,51.34,"1,129.48",1.0,no
+C0527,two year,45,97.86,"4,403.70",1.0,no
+C0528,one year,4,22.78,91.12,3.0,no
+C0529,month-to-month,23,55.68,"1,280.64",3.0,no
+C0530,one year,51,105.06,"5,358.06",1.0,no
+C0531,one year,70,24.58,"1,720.60",1.0,no
+C0532,month-to-month,37,87.47,"3,236.39",4.0,no
+C0533,one year,28,43.19,"1,209.32",4.0,no
+C0534,month-to-month,31,97.99,"3,037.69",1.0,no
+C0535,month-to-month,49,87.15,"4,270.35",,no
+C0536,month-to-month,39,99.71,"3,888.69",1.0,yes
+C0537,month-to-month,1,39.43,39.43,,yes
+C0538,month-to-month,38,67.82,"2,577.16",5.0,yes
+C0539,two year,28,90.13,"2,523.64",5.0,yes
+C0540,two year,50,42.11,"2,105.50",3.0,no
+C0541,one year,63,40.77,"2,568.51",4.0,no
+C0542,two year,69,22.45,"1,549.05",5.0,no
+C0543,two year,43,106.27,"4,569.61",4.0,no
+C0544,month-to-month,26,83.9,"2,181.40",3.0,yes
+C0545,month-to-month,31,77.2,"2,393.20",4.0,no
+C0546,month-to-month,12,86.96,"1,043.52",3.0,yes
+C0547,MONTH-TO-MONTH,67,67.85,"4,545.95",5.0,no
+C0548,one year,61,62.85,"3,833.85",,no
+C0549,month-to-month,61,60.46,"3,688.06",5.0,no
+C0550,month-to-month,23,77.64,"1,785.72",1.0,yes
+C0551,MONTH-TO-MONTH,23,38.14,877.22,1.0,no
+C0552,month-to-month,61,99.93,"6,095.73",1.0,yes
+C0553,two year,39,93.06,"3,629.34",,no
+C0554,month-to-month,50,51.46,"2,573.00",4.0,no
+C0555,month-to-month,35,72.07,"2,522.45",2.0,yes
+C0556,month-to-month,31,32.69,"1,013.39",1.0,yes
+C0557,month-to-month,45,107.51,"4,837.95",5.0,yes
+C0558,ONE YEAR,58,101.26,"5,873.08",4.0,no
+C0559,month-to-month,24,102.97,"2,471.28",4.0,no
+C0560,month-to-month,58,49.89,"2,893.62",3.0,no
+C0561,month-to-month,17,35.22,598.74,3.0,no
+C0562,two year,29,39.06,"1,132.74",1.0,yes
+C0563,one year,65,28.1,"1,826.50",1.0,no
+C0564,one year,68,30.81,"2,095.08",5.0,no
+C0565,one year,66,26.42,"1,743.72",,no
+C0566,one year,22,109.08,"2,399.76",4.0,no
+C0567,month-to-month,60,26.67,"1,600.20",4.0,no
+C0568,MONTH-TO-MONTH,67,31.93,"2,139.31",2.0,no
+C0569,month-to-month,70,94.45,"6,611.50",2.0,yes
+C0570,month-to-month,1,72.22,72.22,4.0,yes
+C0571,two year,53,89.7,"4,754.10",1.0,no
+C0572,month-to-month,71,76.78,"5,451.38",3.0,yes
+C0573,one year,55,99.4,"5,467.00",5.0,no
+C0574,two year,16,77.46,"1,239.36",4.0,no
+C0575,month-to-month,54,66.99,"3,617.46",4.0,no
+C0576,two year,7,84.15,589.05,1.0,no
+C0577,one year,34,60.27,"2,049.18",,no
+C0578,two year,45,51.15,"2,301.75",2.0,no
+C0579,month-to-month,32,62.09,"1,986.88",2.0,no
+C0580,month-to-month,50,35.27,"1,763.50",1.0,no
+C0581,month-to-month,17,91.69,"1,558.73",5.0,yes
+C0582,month-to-month,43,43.46,"1,868.78",1.0,yes
+C0583,month-to-month,46,33.82,"1,555.72",4.0,no
+C0584,two year,45,42.17,"1,897.65",3.0,no
+C0585,one year,20,95.79,"1,915.80",4.0,no
+C0586,MONTH-TO-MONTH,21,49.72,"1,044.12",2.0,yes
+C0587,month-to-month,18,81.74,"1,471.32",2.0,yes
+C0588,month-to-month,33,97.08,"3,203.64",4.0,yes
+C0589,month-to-month,42,27.0,"1,134.00",2.0,no
+C0590,two year,26,88.85,"2,310.10",4.0,no
+C0591,month-to-month,29,47.69,"1,383.01",1.0,no
+C0592,month-to-month,20,39.5,790.00,1.0,yes
+C0593,one year,15,82.0,"1,230.00",4.0,no
+C0594,month-to-month,47,101.88,"4,788.36",4.0,no
+C0595,month-to-month,58,46.55,"2,699.90",1.0,no
+C0596,ONE YEAR,20,71.2,"1,424.00",5.0,no
+C0597,one year,61,46.09,"2,811.49",,no
+C0598,two year,41,69.89,"2,865.49",5.0,no
+C0599,one year,12,75.97,911.64,4.0,yes
+C0600,MONTH-TO-MONTH,26,74.93,"1,948.18",5.0,no
+C0601,one year,0,76.12, ,5.0,no
+C0602,two year,2,32.16,64.32,2.0,no
+C0603,one year,24,82.42,"1,978.08",4.0,no
+C0604,two year,32,80.73,"2,583.36",2.0,yes
+C0605,one year,57,81.43,"4,641.51",,no
+C0606,two year,9,26.67,240.03,2.0,no
+C0607,month-to-month,60,60.22,"3,613.20",3.0,yes
+C0608,one year,16,56.81,908.96,5.0,yes
+C0609,month-to-month,9,27.8,250.20,3.0,no
+C0610,one year,50,40.01,"2,000.50",1.0,no
+C0611,one year,55,59.69,"3,282.95",2.0,no
+C0612,two year,43,86.86,"3,734.98",4.0,no
+C0613,two year,8,41.34,330.72,3.0,no
+C0614,month-to-month,8,94.68,757.44,3.0,yes
+C0615,one year,28,69.12,"1,935.36",3.0,no
+C0616,one year,32,88.44,"2,830.08",2.0,no
+C0617,month-to-month,71,62.53,"4,439.63",3.0,yes
+C0618,month-to-month,20,64.93,"1,298.60",4.0,yes
+C0619,month-to-month,13,75.77,985.01,5.0,yes
+C0620,one year,68,103.52,"7,039.36",4.0,no
+C0621,month-to-month,11,64.26,706.86,5.0,no
+C0622,two year,1,67.58,67.58,5.0,no
+C0623,month-to-month,30,74.18,"2,225.40",,yes
+C0624,two year,28,86.38,"2,418.64",2.0,no
+C0625,month-to-month,44,26.47,"1,164.68",2.0,yes
+C0626,one year,63,66.41,"4,183.83",1.0,no
+C0627,month-to-month,67,63.34,"4,243.78",1.0,no
+C0628,one year,20,102.95,"2,059.00",4.0,no
+C0629,two year,70,64.42,"4,509.40",2.0,no
+C0630,TWO YEAR,45,62.15,"2,796.75",1.0,no
+C0631,two year,5,106.6,533.00,2.0,yes
+C0632,month-to-month,67,60.55,"4,056.85",2.0,no
+C0633,month-to-month,9,36.28,326.52,1.0,yes
+C0634,month-to-month,42,39.52,"1,659.84",1.0,no
+C0635,month-to-month,56,28.57,"1,599.92",,no
+C0636,one year,17,20.05,340.85,,no
+C0637,one year,19,58.88,"1,118.72",3.0,yes
+C0638,one year,34,89.23,"3,033.82",4.0,no
+C0639,two year,63,86.01,"5,418.63",,no
+C0640,one year,16,22.89,366.24,5.0,no
+C0641,two year,47,71.3,"3,351.10",1.0,no
+C0642,month-to-month,32,33.89,"1,084.48",5.0,no
+C0643,month-to-month,8,104.7,837.60,1.0,yes
+C0644,one year,51,35.06,"1,788.06",1.0,no
+C0645,two year,59,76.4,"4,507.60",3.0,no
+C0646,month-to-month,41,49.36,"2,023.76",4.0,no
+C0647,month-to-month,12,77.74,932.88,1.0,yes
+C0648,one year,11,57.1,628.10,2.0,no
+C0649,month-to-month,30,88.37,"2,651.10",2.0,yes
+C0650,month-to-month,36,40.76,"1,467.36",2.0,no
+C0651,two year,39,101.52,"3,959.28",5.0,yes
+C0652,one year,17,65.02,"1,105.34",,no
+C0653,month-to-month,36,88.05,"3,169.80",2.0,no
+C0654,two year,21,96.48,"2,026.08",1.0,no
+C0655,month-to-month,49,109.89,"5,384.61",1.0,yes
+C0656,two year,57,40.16,"2,289.12",1.0,no
+C0657,month-to-month,46,45.82,"2,107.72",,yes
+C0658,one year,0,42.54, ,3.0,no
+C0659,month-to-month,71,43.66,"3,099.86",3.0,no
+C0660,month-to-month,1,72.42,72.42,5.0,no
+C0661,two year,71,109.42,"7,768.82",3.0,no
+C0662,month-to-month,2,109.13,218.26,1.0,yes
+C0663,month-to-month,37,67.41,"2,494.17",2.0,no
+C0664,month-to-month,7,77.51,542.57,2.0,yes
+C0665,one year,6,97.4,584.40,5.0,no
+C0666,two year,49,103.96,"5,094.04",2.0,no
+C0667,two year,52,38.35,"1,994.20",1.0,no
+C0668,month-to-month,8,67.57,540.56,4.0,no
+C0669,month-to-month,70,94.96,"6,647.20",3.0,no
+C0670,MONTH-TO-MONTH,23,47.29,"1,087.67",1.0,yes
+C0671,one year,22,59.58,"1,310.76",4.0,no
+C0672,two year,21,108.71,"2,282.91",2.0,no
+C0673,one year,33,108.65,"3,585.45",5.0,no
+C0674,one year,12,101.55,"1,218.60",5.0,no
+C0675,month-to-month,30,91.86,"2,755.80",2.0,no
+C0676,two year,15,44.22,663.30,3.0,no
+C0677,MONTH-TO-MONTH,3,48.88,146.64,3.0,no
+C0678,month-to-month,26,69.26,"1,800.76",4.0,no
+C0679,month-to-month,48,70.47,"3,382.56",1.0,yes
+C0680,month-to-month,54,65.5,"3,537.00",2.0,yes
+C0681,month-to-month,25,77.3,"1,932.50",1.0,yes
+C0682,month-to-month,23,56.75,"1,305.25",4.0,no
+C0683,month-to-month,56,87.43,"4,896.08",,no
+C0684,ONE YEAR,49,50.02,"2,450.98",3.0,no
+C0685,MONTH-TO-MONTH,59,49.76,"2,935.84",4.0,no
+C0686,month-to-month,65,31.45,"2,044.25",,no
+C0687,two year,59,36.98,"2,181.82",2.0,no
+C0688,one year,67,96.55,"6,468.85",1.0,no
+C0689,month-to-month,29,60.17,"1,744.93",4.0,no
+C0690,month-to-month,28,40.51,"1,134.28",1.0,no
+C0691,two year,23,88.34,"2,031.82",1.0,no
+C0692,month-to-month,16,69.86,"1,117.76",5.0,no
+C0693,MONTH-TO-MONTH,53,21.9,"1,160.70",5.0,no
+C0694,two year,51,48.47,"2,471.97",4.0,no
+C0695,month-to-month,57,35.93,"2,048.01",5.0,yes
+C0696,one year,12,79.03,948.36,,yes
+C0697,one year,35,44.75,"1,566.25",1.0,no
+C0698,one year,15,25.85,387.75,2.0,no
+C0699,month-to-month,64,24.94,"1,596.16",1.0,yes
+C0700,MONTH-TO-MONTH,19,72.36,"1,374.84",5.0,no
+C0701,month-to-month,10,21.96,219.60,1.0,yes
+C0702,month-to-month,41,96.39,"3,951.99",3.0,no
+C0703,two year,63,33.99,"2,141.37",5.0,no
+C0704,month-to-month,65,74.59,"4,848.35",4.0,no
+C0705,one year,6,60.02,360.12,2.0,no
+C0706,ONE YEAR,23,59.86,"1,376.78",3.0,no
+C0707,one year,11,26.46,291.06,3.0,no
+C0708,month-to-month,22,92.25,"2,029.50",4.0,yes
+C0709,month-to-month,38,100.37,"3,814.06",3.0,no
+C0710,two year,20,20.99,419.80,2.0,no
+C0711,one year,4,36.07,144.28,4.0,no
+C0712,two year,36,101.35,"3,648.60",5.0,no
+C0713,two year,3,69.45,208.35,3.0,no
+C0714,one year,16,33.5,536.00,1.0,no
+C0715,month-to-month,0,38.25, ,3.0,no
+C0716,one year,6,79.4,476.40,5.0,yes
+C0717,month-to-month,31,85.23,"2,642.13",5.0,no
+C0718,one year,61,73.95,"4,510.95",3.0,no
+C0719,two year,55,105.78,"5,817.90",1.0,no
+C0720,month-to-month,7,64.47,451.29,3.0,yes
+C0721,month-to-month,2,47.02,94.04,5.0,yes
+C0722,month-to-month,24,62.95,"1,510.80",5.0,yes
+C0723,two year,46,52.37,"2,409.02",1.0,no
+C0724,month-to-month,53,40.2,"2,130.60",2.0,yes
+C0725,month-to-month,59,24.14,"1,424.26",3.0,no
+C0726,month-to-month,24,51.7,"1,240.80",1.0,no
+C0727,month-to-month,12,84.03,"1,008.36",5.0,yes
+C0728,month-to-month,1,21.66,21.66,1.0,no
+C0729,month-to-month,10,59.53,595.30,4.0,no
+C0730,month-to-month,4,77.96,311.84,5.0,yes
+C0731,month-to-month,61,74.94,"4,571.34",4.0,no
+C0732,MONTH-TO-MONTH,19,89.9,"1,708.10",4.0,yes
+C0733,month-to-month,59,92.95,"5,484.05",2.0,yes
+C0734,month-to-month,39,84.05,"3,277.95",5.0,no
+C0735,one year,38,29.25,"1,111.50",3.0,no
+C0736,month-to-month,32,62.75,"2,008.00",1.0,no
+C0737,MONTH-TO-MONTH,58,74.31,"4,309.98",2.0,yes
+C0738,month-to-month,3,42.1,126.30,2.0,no
+C0739,month-to-month,6,23.83,142.98,3.0,yes
+C0740,month-to-month,30,40.12,"1,203.60",2.0,yes
+C0741,month-to-month,28,60.94,"1,706.32",3.0,yes
+C0742,TWO YEAR,39,57.25,"2,232.75",,no
+C0743,month-to-month,53,35.9,"1,902.70",2.0,yes
+C0744,month-to-month,42,94.2,"3,956.40",,no
+C0745,MONTH-TO-MONTH,18,103.31,"1,859.58",2.0,yes
+C0746,MONTH-TO-MONTH,23,38.12,876.76,4.0,no
+C0747,month-to-month,54,103.66,"5,597.64",2.0,no
+C0748,one year,14,21.61,302.54,,no
+C0749,two year,36,103.25,"3,717.00",2.0,yes
+C0750,month-to-month,38,105.67,"4,015.46",1.0,yes
+C0751,month-to-month,54,21.08,"1,138.32",1.0,no
+C0752,month-to-month,51,88.67,"4,522.17",5.0,no
+C0753,month-to-month,33,107.32,"3,541.56",5.0,yes
+C0754,one year,22,101.53,"2,233.66",2.0,yes
+C0755,month-to-month,26,107.36,"2,791.36",4.0,yes
+C0756,month-to-month,29,69.53,"2,016.37",3.0,yes
+C0757,two year,15,27.03,405.45,1.0,yes
+C0758,month-to-month,45,96.48,"4,341.60",3.0,no
+C0759,month-to-month,15,75.24,"1,128.60",4.0,yes
+C0760,one year,46,75.33,"3,465.18",5.0,no
+C0761,month-to-month,54,57.55,"3,107.70",5.0,no
+C0762,month-to-month,69,71.47,"4,931.43",1.0,yes
+C0763,month-to-month,8,33.82,270.56,2.0,no
+C0764,two year,54,86.58,"4,675.32",3.0,no
+C0765,month-to-month,6,26.75,160.50,,no
+C0766,month-to-month,24,85.68,"2,056.32",3.0,yes
+C0767,month-to-month,12,96.41,"1,156.92",1.0,yes
+C0768,month-to-month,11,62.52,687.72,1.0,yes
+C0769,one year,12,65.88,790.56,1.0,no
+C0770,month-to-month,3,48.1,144.30,2.0,no
+C0771,one year,59,107.25,"6,327.75",4.0,no
+C0772,one year,4,85.98,343.92,1.0,no
+C0773,two year,28,53.21,"1,489.88",5.0,no
+C0774,month-to-month,50,35.73,"1,786.50",2.0,no
+C0775,two year,71,39.76,"2,822.96",1.0,yes
+C0776,one year,61,61.75,"3,766.75",2.0,no
+C0777,month-to-month,9,104.83,943.47,4.0,yes
+C0778,one year,71,86.07,"6,110.97",,yes
+C0779,TWO YEAR,47,39.37,"1,850.39",1.0,no
+C0780,month-to-month,12,97.36,"1,168.32",5.0,no
+C0781,two year,32,54.04,"1,729.28",3.0,no
+C0782,month-to-month,66,96.65,"6,378.90",2.0,no
+C0783,one year,28,41.75,"1,169.00",,no
+C0784,two year,13,75.68,983.84,5.0,yes
+C0785,month-to-month,63,103.4,"6,514.20",2.0,yes
+C0786,two year,68,43.21,"2,938.28",3.0,no
+C0787,month-to-month,70,82.36,"5,765.20",1.0,no
+C0788,ONE YEAR,68,108.86,"7,402.48",2.0,no
+C0789,one year,62,33.55,"2,080.10",3.0,no
+C0790,month-to-month,32,27.96,894.72,1.0,yes
+C0791,month-to-month,13,80.68,"1,048.84",5.0,yes
+C0792,month-to-month,44,50.58,"2,225.52",5.0,no
+C0793,month-to-month,15,26.41,396.15,2.0,no
+C0794,month-to-month,34,62.78,"2,134.52",2.0,no
+C0795,month-to-month,47,87.84,"4,128.48",1.0,yes
+C0796,MONTH-TO-MONTH,68,45.66,"3,104.88",3.0,no
+C0797,month-to-month,20,50.15,"1,003.00",,yes
+C0798,one year,18,96.11,"1,729.98",2.0,yes
+C0799,one year,52,66.81,"3,474.12",3.0,no
+C0008,month-to-month,17,43.42,738.14,1.0,yes
+C0510,month-to-month,20,90.9,"1,818.00",2.0,no
+C0175,month-to-month,9,27.27,245.43,2.0,no
+C0735,one year,38,29.25,"1,111.50",3.0,no

@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# project-reproduction-teamX · configuration
+# All hyperparameters, seeds and model IDs used across the pipeline live here.
+# The backend reads this file once at startup (backend/config.py).
+# ─────────────────────────────────────────────────────────────────────────────
+
+project:
+  name: "AutoML Aster multi-agent reproduction (Groq + Qwen)"
+  seed: 42                 # data generation seed (customer_churn.csv)
+
+data:
+  sample: "data/customer_churn.csv"   # bundled demo dataset (800 synthetic rows)
+  rows: 800
+
+evaluation:
+  datasets:                       # before/after and ablation runs
+    - {path: "data/customer_churn.csv", goal: "predict churn"}
+    - {path: "data/churn_train.csv", goal: "predict churn"}
+    - {path: "data/loan_default.csv", goal: "predict default"}
+    - {path: "data/heart_disease.csv", goal: "predict heart_disease"}
+
+llm:
+  provider: "groq"          # API-backed LLM — nothing is downloaded on this machine
+  model: "qwen/qwen3.8-27b"   # Qwen model id on Groq (user-selectable in the UI)
+  temperature: 0.0
+  max_tokens: 900
+  api_key_env: "GROQ_API_KEY"     # env var fallback; the UI /api/settings overrides it
+  fallback_to_rules: true         # when no key is set, agents run in offline-rule mode
+
+pipeline:
+  test_size: 0.2
+  cv_folds: 5
+  random_state_split: 42          # sklearn split / folds seed
+  random_state_model: 42          # model random_state
+  random_state_review_shuffle: 43  # StratifiedKFold inner shuffle
+  tpe_seed: 42                    # Optuna TPE sampler seed
+  n_trials: 20                    # Optuna tuning trials
+  plan_count: 3                   # candidate plans compared by the planning agent
+  retrieval: true                 # retrieve knowledge notes and past cases
+  max_reroutes_base: 3            # reviewer corrections, base pipeline
+  max_reroutes: 2                 # reviewer corrections, improved pipeline
+  baseline_margin: 0.02           # improved model must beat the dummy baseline by this
+  min_rows_validation: 30         # minimum usable rows before training
+  min_class_count: 8              # minimum rows per class for classification
+  threshold_grid: [0.1, 0.9, 81]  # optimal-threshold search (start, stop, points)
+  leakage_corr_threshold: 0.98    # DropLeaky correlation cutoff
+  gap_overfit_threshold: 0.15     # train - validation gap that triggers an overfit reroute
+
+server:
+  host: "127.0.0.1"
+  port: 5000
+  max_upload_mb: 5

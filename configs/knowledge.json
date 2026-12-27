@@ -1,0 +1,50 @@
+[
+ {
+  "when": [
+   "classification",
+   "imbalanced"
+  ],
+  "plan": "balanced",
+  "weight": 1.0,
+  "source": "project note: class imbalance",
+  "text": "Class weights can help when one class is uncommon."
+ },
+ {
+  "when": [
+   "missing"
+  ],
+  "plan": "indicator",
+  "weight": 0.8,
+  "source": "project note: missing data",
+  "text": "Whether a value is missing can itself carry information."
+ },
+ {
+  "when": [
+   "numeric"
+  ],
+  "plan": "engineered",
+  "weight": 0.9,
+  "source": "project note: interactions",
+  "text": "Linear models cannot use interactions unless they are built as features."
+ },
+ {
+  "when": [
+   "skewed"
+  ],
+  "plan": "engineered",
+  "weight": 0.5,
+  "source": "project note: skewed values",
+  "text": "A log transform can make a long-tailed amount easier to model."
+ },
+ {
+  "when": [
+   "classification",
+   "imbalanced",
+   "numeric"
+  ],
+  "plan": "balanced_engineered",
+  "weight": 0.6,
+  "source": "project note: imbalance with numeric data",
+  "text": "Class weights and interaction features can be combined."
+ }
+]
