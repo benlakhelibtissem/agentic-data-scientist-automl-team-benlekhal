@@ -1,0 +1,14 @@
+supervisor: classification on 'claim_filed'
+planner: plan: classification on 'claim_filed'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'vehicle_age_years': 1013, 'annual_km': 613, 'annual_premium': 190}
+features: dropped ids ['policy_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'LogisticRegression': 0.8001, 'RandomForest': 0.7687, 'GradientBoosting': 0.7933, 'XGBoost': 0.793} -> LogisticRegression
+planning: 5 items retrieved; standard=0.8001, balanced=0.8001, indicator=0.8008 -> standard / LogisticRegression
+tuning: {'C': 0.01641087165740579}
+evaluation: validation (development data only, thresholds per fold [0.59, 0.64, 0.59, 0.61, 0.63]): {'accuracy': 0.7981, 'f1': 0.495, 'precision': 0.4345, 'recall': 0.575, 'roc_auc': 0.8}
+evaluator: {'baseline': 0.5, 'validation': 0.8, 'train': 0.802, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.8055, 'precision': 0.4512, 'recall': 0.6047, 'f1': 0.5168, 'roc_auc': 0.8118, 'threshold': 0.61, 'baseline_accuracy': 0.828}
+narrative: LogisticRegression predicts claim_filed. Holdout metrics: {'accuracy': 0.8055, 'precision': 0.4512, 'recall': 0.6047, 'f1': 0.5168, 'roc_auc': 0.8118, 'threshold': 0.61, 'baseline_accuracy': 0.828}. Main drivers: ['previous_claims', 'annual_km', 'traffic_violations', 'years_licensed', 'driver_age', 'area', 'vehicle_type', 'annual_premium'].
+report: saved report.pdf

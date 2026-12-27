@@ -1,0 +1,14 @@
+supervisor: classification on 'is_fraud'
+planner: plan: classification on 'is_fraud'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'hour_of_day': 1028, 'distance_from_home_km': 606, 'account_age_months': 203}
+features: dropped ids ['transaction_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'LogisticRegression': 0.8603, 'RandomForest': 0.8275, 'GradientBoosting': 0.8518, 'XGBoost': 0.8544} -> LogisticRegression
+planning: 3 items retrieved; standard=0.8603, balanced=0.8603, indicator=0.8609 -> standard / LogisticRegression
+tuning: {'C': 0.01641087165740579}
+evaluation: validation (development data only, thresholds per fold [0.78, 0.75, 0.77, 0.76, 0.74]): {'accuracy': 0.9167, 'f1': 0.4101, 'precision': 0.36, 'recall': 0.4763, 'roc_auc': 0.8604}
+evaluator: {'baseline': 0.5, 'validation': 0.861, 'train': 0.865, 'beats_baseline': 1.0, 'gap': 0.004}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.9205, 'precision': 0.377, 'recall': 0.4733, 'f1': 0.4197, 'roc_auc': 0.8865, 'threshold': 0.77, 'baseline_accuracy': 0.9393}
+narrative: LogisticRegression predicts is_fraud. Holdout metrics: {'accuracy': 0.9205, 'precision': 0.377, 'recall': 0.4733, 'f1': 0.4197, 'roc_auc': 0.8865, 'threshold': 0.77, 'baseline_accuracy': 0.9393}. Main drivers: ['amount', 'foreign_country', 'distance_from_home_km', 'channel', 'new_device', 'transactions_last_24h', 'merchant_category', 'account_age_months'].
+report: saved report.pdf

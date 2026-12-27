@@ -1,0 +1,62 @@
+[
+  {
+    "node": "supervisor",
+    "status": "done",
+    "seconds": 0.11
+  },
+  {
+    "node": "cleaning",
+    "status": "done",
+    "seconds": 7.31
+  },
+  {
+    "node": "eda",
+    "status": "done",
+    "seconds": 2.8
+  },
+  {
+    "node": "features",
+    "status": "done",
+    "seconds": 0.05
+  },
+  {
+    "node": "model_selection",
+    "status": "done",
+    "seconds": 28.7
+  },
+  {
+    "node": "planning",
+    "status": "done",
+    "seconds": 48.26
+  },
+  {
+    "node": "tuning",
+    "status": "done",
+    "seconds": 8.19
+  },
+  {
+    "node": "evaluation",
+    "status": "done",
+    "seconds": 6.05
+  },
+  {
+    "node": "reviewer",
+    "status": "done",
+    "seconds": 0.07
+  },
+  {
+    "node": "final_test",
+    "status": "done",
+    "seconds": 2.57
+  },
+  {
+    "node": "narrative",
+    "status": "done",
+    "seconds": 0.11
+  },
+  {
+    "node": "report",
+    "status": "done",
+    "seconds": 1.24
+  }
+]

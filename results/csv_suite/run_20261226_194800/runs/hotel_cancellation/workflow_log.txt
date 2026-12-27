@@ -1,0 +1,14 @@
+supervisor: classification on 'canceled'
+planner: plan: classification on 'canceled'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'nights': 1001, 'adults': 614, 'price_per_night': 206}
+features: dropped ids ['booking_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'LogisticRegression': 0.797, 'RandomForest': 0.7571, 'GradientBoosting': 0.7929, 'XGBoost': 0.7928} -> LogisticRegression
+planning: 4 items retrieved; standard=0.7970, indicator=0.7969, balanced=0.7970 -> standard / LogisticRegression
+tuning: {'C': 0.04550798143438566}
+evaluation: validation (development data only, thresholds per fold [0.51, 0.47, 0.52, 0.51, 0.51]): {'accuracy': 0.7235, 'f1': 0.6072, 'precision': 0.5309, 'recall': 0.7092, 'roc_auc': 0.7969}
+evaluator: {'baseline': 0.5, 'validation': 0.797, 'train': 0.798, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.7252, 'precision': 0.5319, 'recall': 0.7328, 'f1': 0.6164, 'roc_auc': 0.8045, 'threshold': 0.48, 'baseline_accuracy': 0.6987}
+narrative: LogisticRegression predicts canceled. Holdout metrics: {'accuracy': 0.7252, 'precision': 0.5319, 'recall': 0.7328, 'f1': 0.6164, 'roc_auc': 0.8045, 'threshold': 0.48, 'baseline_accuracy': 0.6987}. Main drivers: ['lead_time_days', 'previous_cancellations', 'special_requests', 'booking_source', 'deposit_type', 'price_per_night', 'hotel_type', 'nights'].
+report: saved report.pdf

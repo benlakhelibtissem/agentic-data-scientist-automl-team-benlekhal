@@ -1,0 +1,7 @@
+{
+  "baseline": 0.5,
+  "validation": 0.838382000459409,
+  "train": 0.8392426585784577,
+  "beats_baseline": true,
+  "gap": 0.000860658119048674
+}

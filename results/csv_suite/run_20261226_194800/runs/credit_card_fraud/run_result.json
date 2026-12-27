@@ -1,0 +1,396 @@
+{
+  "id": "f272ecb094c5",
+  "name": "credit_card_fraud_train.csv",
+  "goal": "Predict whether a financial transaction is fraudulent using transaction characteristics. Target column: is_fraud.",
+  "profile": [
+    [
+      "transaction_id",
+      "object",
+      0,
+      20000,
+      "TX00001"
+    ],
+    [
+      "amount",
+      "float64",
+      0,
+      13252,
+      "215.18"
+    ],
+    [
+      "hour_of_day",
+      "float64",
+      1028,
+      24,
+      "23.0"
+    ],
+    [
+      "merchant_category",
+      "object",
+      0,
+      5,
+      "online_retail"
+    ],
+    [
+      "channel",
+      "object",
+      0,
+      3,
+      "contactless"
+    ],
+    [
+      "distance_from_home_km",
+      "float64",
+      606,
+      1381,
+      "10.0"
+    ],
+    [
+      "foreign_country",
+      "object",
+      0,
+      2,
+      "yes"
+    ],
+    [
+      "transactions_last_24h",
+      "int64",
+      0,
+      11,
+      "3"
+    ],
+    [
+      "account_age_months",
+      "float64",
+      203,
+      152,
+      "1.0"
+    ],
+    [
+      "new_device",
+      "object",
+      0,
+      2,
+      "yes"
+    ],
+    [
+      "is_fraud",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'is_fraud'",
+    "planner: plan: classification on 'is_fraud'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'hour_of_day': 1028, 'distance_from_home_km': 606, 'account_age_months': 203}",
+    "features: dropped ids ['transaction_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'LogisticRegression': 0.8603, 'RandomForest': 0.8275, 'GradientBoosting': 0.8518, 'XGBoost': 0.8544} -> LogisticRegression",
+    "planning: 3 items retrieved; standard=0.8603, balanced=0.8603, indicator=0.8609 -> standard / LogisticRegression",
+    "tuning: {'C': 0.01641087165740579}",
+    "evaluation: validation (development data only, thresholds per fold [0.78, 0.75, 0.77, 0.76, 0.74]): {'accuracy': 0.9167, 'f1': 0.4101, 'precision': 0.36, 'recall': 0.4763, 'roc_auc': 0.8604}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.861, 'train': 0.865, 'beats_baseline': 1.0, 'gap': 0.004}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.9205, 'precision': 0.377, 'recall': 0.4733, 'f1': 0.4197, 'roc_auc': 0.8865, 'threshold': 0.77, 'baseline_accuracy': 0.9393}",
+    "narrative: LogisticRegression predicts is_fraud. Holdout metrics: {'accuracy': 0.9205, 'precision': 0.377, 'recall': 0.4733, 'f1': 0.4197, 'roc_auc': 0.8865, 'threshold': 0.77, 'baseline_accuracy': 0.9393}. Main drivers: ['amount', 'foreign_country', 'distance_from_home_km', 'channel', 'new_device', 'transactions_last_24h', 'merchant_category', 'account_age_months'].",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "transaction_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "amount",
+      "potential outliers",
+      1344,
+      6.7,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "hour_of_day",
+      "missing values",
+      1028,
+      5.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "distance_from_home_km",
+      "missing values",
+      606,
+      3.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "distance_from_home_km",
+      "potential outliers",
+      1858,
+      9.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "transactions_last_24h",
+      "potential outliers",
+      101,
+      0.5,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "account_age_months",
+      "missing values",
+      203,
+      1.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "account_age_months",
+      "potential outliers",
+      64,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-26 19:48",
+  "status": "completed",
+  "target": "is_fraud",
+  "task": "classification",
+  "best": "LogisticRegression",
+  "scores": {
+    "LogisticRegression": 0.8603389988752733,
+    "RandomForest": 0.8274566044396956,
+    "GradientBoosting": 0.8517998038010266,
+    "XGBoost": 0.85436775050456
+  },
+  "metrics": {
+    "accuracy": 0.9205,
+    "precision": 0.377,
+    "recall": 0.4733,
+    "f1": 0.4197,
+    "roc_auc": 0.8865,
+    "threshold": 0.77,
+    "baseline_accuracy": 0.9393
+  },
+  "narrative": "LogisticRegression predicts is_fraud. Holdout metrics: {'accuracy': 0.9205, 'precision': 0.377, 'recall': 0.4733, 'f1': 0.4197, 'roc_auc': 0.8865, 'threshold': 0.77, 'baseline_accuracy': 0.9393}. Main drivers: ['amount', 'foreign_country', 'distance_from_home_km', 'channel', 'new_device', 'transactions_last_24h', 'merchant_category', 'account_age_months'].",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.8606005324561423,
+    "train": 0.8646295550652979,
+    "beats_baseline": true,
+    "gap": 0.004029022609155608
+  },
+  "params": {
+    "C": 0.01641087165740579
+  },
+  "plan": {
+    "target": "is_fraud",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "0",
+      18785
+    ],
+    [
+      "1",
+      1215
+    ]
+  ],
+  "importance": {
+    "amount": 0.0683,
+    "foreign_country": 0.059,
+    "distance_from_home_km": 0.0544,
+    "channel": 0.0407,
+    "new_device": 0.0403,
+    "transactions_last_24h": 0.0247,
+    "merchant_category": 0.0218,
+    "account_age_months": 0.0154
+  },
+  "validation": {
+    "accuracy": 0.9167,
+    "f1": 0.4101,
+    "precision": 0.36,
+    "recall": 0.4763,
+    "roc_auc": 0.8604
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 7397661597118273814,
+        "rows": 20000,
+        "features": [
+          "amount",
+          "hour_of_day",
+          "merchant_category",
+          "channel",
+          "distance_from_home_km",
+          "foreign_country",
+          "transactions_last_24h",
+          "account_age_months",
+          "new_device"
+        ],
+        "models": [
+          "GradientBoosting",
+          "LogisticRegression",
+          "RandomForest",
+          "XGBoost"
+        ],
+        "validation": {
+          "accuracy": 0.9167,
+          "f1": 0.4101,
+          "precision": 0.36,
+          "recall": 0.4763,
+          "roc_auc": 0.8604
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.9167,
+        "f1": 0.4101,
+        "precision": 0.36,
+        "recall": 0.4763,
+        "roc_auc": 0.8604
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with is_fraud = 1: 6%.",
+        "amount (little difference between groups):",
+        "  2.78 to 44.81: 4% (5002 rows)",
+        "  44.83 to 81.02: 4% (4998 rows)",
+        "  81.06 to 145.86: 5% (5000 rows)",
+        "  145.87 to 2774.33: 11% (5000 rows)",
+        "distance_from_home_km (little difference between groups):",
+        "  0 to 3.8: 4% (4915 rows)",
+        "  3.9 to 8.9: 4% (4818 rows)",
+        "  9 to 21.1: 5% (4824 rows)",
+        "  21.2 to 1546.9: 11% (4837 rows)",
+        "transactions_last_24h (little difference between groups):",
+        "  0 to 1: 4% (8035 rows)",
+        "  2: 6% (5430 rows)",
+        "  3: 7% (3670 rows)",
+        "  4 to 11: 11% (2865 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'is_fraud' cases in the test data, the model found 47%.",
+        "Of the cases it flagged, 38% were correct.",
+        "Overall it was right 92% of the time; always guessing the common answer gives 94%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Imbalanced classes: judge recall and precision, not accuracy.",
+    "Class counts: {0: 18785, 1: 1215}. Test confusion matrix (rows actual, columns predicted): [[3567, 190], [128, 115]].",
+    "Recall is 115 of 243 positive test cases. Average precision (area under the precision-recall curve): 0.391."
+  ],
+  "inputs": {
+    "amount": "number",
+    "hour_of_day": "number",
+    "merchant_category": "text",
+    "channel": "text",
+    "distance_from_home_km": "number",
+    "foreign_country": "number",
+    "transactions_last_24h": "number",
+    "account_age_months": "number",
+    "new_device": "number"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.15
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 11.61
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 2.81
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.16
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 21.19
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 41.49
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 8.81
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 6.76
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.05
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 3.02
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.12
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 1.51
+    }
+  ]
+}

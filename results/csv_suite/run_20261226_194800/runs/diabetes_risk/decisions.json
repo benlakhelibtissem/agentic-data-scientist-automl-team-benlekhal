@@ -1,0 +1,44 @@
+[
+  {
+    "before": {
+      "data_hash": 6913399338571283354,
+      "rows": 20000,
+      "features": [
+        "age",
+        "sex",
+        "bmi",
+        "fasting_glucose",
+        "blood_pressure",
+        "family_history",
+        "activity_level",
+        "sleep_hours",
+        "sugary_drinks_per_week"
+      ],
+      "models": [
+        "GradientBoosting",
+        "LogisticRegression",
+        "RandomForest",
+        "XGBoost"
+      ],
+      "validation": {
+        "accuracy": 0.8557,
+        "f1": 0.5441,
+        "precision": 0.5136,
+        "recall": 0.5785,
+        "roc_auc": 0.8595
+      }
+    },
+    "effect": "none (no rerun)",
+    "round": 1,
+    "verdict": "approve",
+    "next": "final_test",
+    "reason": "no new fixable problem; proceed to the final test",
+    "validation": {
+      "accuracy": 0.8557,
+      "f1": 0.5441,
+      "precision": 0.5136,
+      "recall": 0.5785,
+      "roc_auc": 0.8595
+    }
+  }
+]

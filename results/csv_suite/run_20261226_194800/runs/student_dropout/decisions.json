@@ -1,0 +1,44 @@
+[
+  {
+    "before": {
+      "data_hash": 13606440849737427945,
+      "rows": 20000,
+      "features": [
+        "age",
+        "program",
+        "gpa",
+        "attendance_rate",
+        "study_hours_per_week",
+        "failed_courses",
+        "scholarship",
+        "part_time_job",
+        "distance_to_campus_km"
+      ],
+      "models": [
+        "GradientBoosting",
+        "LogisticRegression",
+        "RandomForest",
+        "XGBoost"
+      ],
+      "validation": {
+        "accuracy": 0.7864,
+        "f1": 0.559,
+        "precision": 0.4826,
+        "recall": 0.6642,
+        "roc_auc": 0.8333
+      }
+    },
+    "effect": "none (no rerun)",
+    "round": 1,
+    "verdict": "approve",
+    "next": "final_test",
+    "reason": "no new fixable problem; proceed to the final test",
+    "validation": {
+      "accuracy": 0.7864,
+      "f1": 0.559,
+      "precision": 0.4826,
+      "recall": 0.6642,
+      "roc_auc": 0.8333
+    }
+  }
+]

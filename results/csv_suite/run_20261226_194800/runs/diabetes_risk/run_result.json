@@ -1,0 +1,410 @@
+{
+  "id": "504ea17e162f",
+  "name": "diabetes_risk_train.csv",
+  "goal": "Predict whether a patient has diabetes using demographic and health measurements. Target column: diabetes.",
+  "profile": [
+    [
+      "patient_id",
+      "object",
+      0,
+      20000,
+      "DB00001"
+    ],
+    [
+      "age",
+      "int64",
+      0,
+      68,
+      "60"
+    ],
+    [
+      "sex",
+      "object",
+      0,
+      2,
+      "female"
+    ],
+    [
+      "bmi",
+      "float64",
+      0,
+      283,
+      "26.0"
+    ],
+    [
+      "fasting_glucose",
+      "int64",
+      0,
+      104,
+      "65"
+    ],
+    [
+      "blood_pressure",
+      "float64",
+      985,
+      99,
+      "138.0"
+    ],
+    [
+      "family_history",
+      "object",
+      0,
+      2,
+      "yes"
+    ],
+    [
+      "activity_level",
+      "object",
+      0,
+      3,
+      "high"
+    ],
+    [
+      "sleep_hours",
+      "float64",
+      616,
+      81,
+      "8.1"
+    ],
+    [
+      "sugary_drinks_per_week",
+      "float64",
+      211,
+      17,
+      "0.0"
+    ],
+    [
+      "diabetes",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'diabetes'",
+    "planner: plan: classification on 'diabetes'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'blood_pressure': 985, 'sleep_hours': 616, 'sugary_drinks_per_week': 211}",
+    "features: dropped ids ['patient_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'LogisticRegression': 0.8596, 'RandomForest': 0.8401, 'GradientBoosting': 0.8517, 'XGBoost': 0.8521} -> LogisticRegression",
+    "planning: 4 items retrieved; standard=0.8596, balanced=0.8596, indicator=0.8594 -> standard / LogisticRegression",
+    "tuning: {'C': 0.014156083740367876}",
+    "evaluation: validation (development data only, thresholds per fold [0.67, 0.69, 0.7, 0.71, 0.7]): {'accuracy': 0.8557, 'f1': 0.5441, 'precision': 0.5136, 'recall': 0.5785, 'roc_auc': 0.8595}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.86, 'train': 0.861, 'beats_baseline': 1.0, 'gap': 0.001}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.844, 'precision': 0.4767, 'recall': 0.4975, 'f1': 0.4868, 'roc_auc': 0.8335, 'threshold': 0.71, 'baseline_accuracy': 0.8513}",
+    "narrative: LogisticRegression predicts diabetes. Holdout metrics: {'accuracy': 0.844, 'precision': 0.4767, 'recall': 0.4975, 'f1': 0.4868, 'roc_auc': 0.8335, 'threshold': 0.71, 'baseline_accuracy': 0.8513}. Main drivers: ['fasting_glucose', 'bmi', 'age', 'family_history', 'activity_level', 'blood_pressure', 'sugary_drinks_per_week', 'sleep_hours'].",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "patient_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "age",
+      "potential outliers",
+      83,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "bmi",
+      "potential outliers",
+      75,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "fasting_glucose",
+      "potential outliers",
+      86,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "blood_pressure",
+      "missing values",
+      985,
+      4.9,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "blood_pressure",
+      "potential outliers",
+      146,
+      0.7,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "sleep_hours",
+      "missing values",
+      616,
+      3.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "sleep_hours",
+      "potential outliers",
+      200,
+      1.0,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "sugary_drinks_per_week",
+      "missing values",
+      211,
+      1.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "sugary_drinks_per_week",
+      "potential outliers",
+      49,
+      0.2,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-26 19:49",
+  "status": "completed",
+  "target": "diabetes",
+  "task": "classification",
+  "best": "LogisticRegression",
+  "scores": {
+    "LogisticRegression": 0.8595557229960058,
+    "RandomForest": 0.8400731874783745,
+    "GradientBoosting": 0.8517312127053757,
+    "XGBoost": 0.8521004750578742
+  },
+  "metrics": {
+    "accuracy": 0.844,
+    "precision": 0.4767,
+    "recall": 0.4975,
+    "f1": 0.4868,
+    "roc_auc": 0.8335,
+    "threshold": 0.71,
+    "baseline_accuracy": 0.8513
+  },
+  "narrative": "LogisticRegression predicts diabetes. Holdout metrics: {'accuracy': 0.844, 'precision': 0.4767, 'recall': 0.4975, 'f1': 0.4868, 'roc_auc': 0.8335, 'threshold': 0.71, 'baseline_accuracy': 0.8513}. Main drivers: ['fasting_glucose', 'bmi', 'age', 'family_history', 'activity_level', 'blood_pressure', 'sugary_drinks_per_week', 'sleep_hours'].",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.8595957249431867,
+    "train": 0.8606339281276656,
+    "beats_baseline": true,
+    "gap": 0.001038203184478892
+  },
+  "params": {
+    "C": 0.014156083740367876
+  },
+  "plan": {
+    "target": "diabetes",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "no",
+      17023
+    ],
+    [
+      "yes",
+      2977
+    ]
+  ],
+  "importance": {
+    "fasting_glucose": 0.1924,
+    "bmi": 0.0621,
+    "age": 0.0321,
+    "family_history": 0.0174,
+    "activity_level": 0.0093,
+    "blood_pressure": 0.0068,
+    "sugary_drinks_per_week": 0.0068,
+    "sleep_hours": 0.0039
+  },
+  "validation": {
+    "accuracy": 0.8557,
+    "f1": 0.5441,
+    "precision": 0.5136,
+    "recall": 0.5785,
+    "roc_auc": 0.8595
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 6913399338571283354,
+        "rows": 20000,
+        "features": [
+          "age",
+          "sex",
+          "bmi",
+          "fasting_glucose",
+          "blood_pressure",
+          "family_history",
+          "activity_level",
+          "sleep_hours",
+          "sugary_drinks_per_week"
+        ],
+        "models": [
+          "GradientBoosting",
+          "LogisticRegression",
+          "RandomForest",
+          "XGBoost"
+        ],
+        "validation": {
+          "accuracy": 0.8557,
+          "f1": 0.5441,
+          "precision": 0.5136,
+          "recall": 0.5785,
+          "roc_auc": 0.8595
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.8557,
+        "f1": 0.5441,
+        "precision": 0.5136,
+        "recall": 0.5785,
+        "roc_auc": 0.8595
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with diabetes = yes: 15%.",
+        "fasting_glucose (clear difference between groups):",
+        "  65 to 89: 3% (5190 rows)",
+        "  90 to 101: 8% (5003 rows)",
+        "  102 to 113: 16% (4867 rows)",
+        "  114 to 176: 34% (4940 rows)",
+        "bmi (clear difference between groups):",
+        "  16 to 24.2: 7% (5001 rows)",
+        "  24.3 to 27.6: 11% (5081 rows)",
+        "  27.7 to 30.9: 17% (4944 rows)",
+        "  31 to 48.5: 24% (4974 rows)",
+        "age (clear difference between groups):",
+        "  18 to 39: 9% (5416 rows)",
+        "  40 to 48: 12% (4798 rows)",
+        "  49 to 57: 16% (4810 rows)",
+        "  58 to 85: 22% (4976 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'diabetes' cases in the test data, the model found 50%.",
+        "Of the cases it flagged, 48% were correct.",
+        "Overall it was right 84% of the time; always guessing the common answer gives 85%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Imbalanced classes: judge recall and precision, not accuracy.",
+    "Class counts: {'no': 17023, 'yes': 2977}. Test confusion matrix (rows actual, columns predicted): [[3080, 325], [299, 296]].",
+    "Recall is 296 of 595 positive test cases. Average precision (area under the precision-recall curve): 0.513."
+  ],
+  "inputs": {
+    "age": "number",
+    "sex": "text",
+    "bmi": "number",
+    "fasting_glucose": "number",
+    "blood_pressure": "number",
+    "family_history": "text",
+    "activity_level": "text",
+    "sleep_hours": "number",
+    "sugary_drinks_per_week": "number"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.18
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 5.36
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 3.56
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.02
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 19.58
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 39.76
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 7.52
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 6.18
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.07
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 2.72
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.12
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 1.23
+    }
+  ]
+}

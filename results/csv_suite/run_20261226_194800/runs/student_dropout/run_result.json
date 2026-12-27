@@ -1,0 +1,407 @@
+{
+  "id": "fa0c0f865cda",
+  "name": "student_dropout_train.csv",
+  "goal": "Predict whether a student will drop out using academic and student characteristics. Target column: dropout.",
+  "profile": [
+    [
+      "student_id",
+      "object",
+      0,
+      20000,
+      "ST00001"
+    ],
+    [
+      "age",
+      "int64",
+      0,
+      17,
+      "23"
+    ],
+    [
+      "program",
+      "object",
+      0,
+      5,
+      "business"
+    ],
+    [
+      "gpa",
+      "float64",
+      0,
+      297,
+      "3.28"
+    ],
+    [
+      "attendance_rate",
+      "float64",
+      1056,
+      547,
+      "91.1"
+    ],
+    [
+      "study_hours_per_week",
+      "float64",
+      636,
+      44,
+      "12.0"
+    ],
+    [
+      "failed_courses",
+      "int64",
+      0,
+      7,
+      "2"
+    ],
+    [
+      "scholarship",
+      "object",
+      0,
+      2,
+      "yes"
+    ],
+    [
+      "part_time_job",
+      "object",
+      0,
+      2,
+      "no"
+    ],
+    [
+      "distance_to_campus_km",
+      "float64",
+      195,
+      667,
+      "18.3"
+    ],
+    [
+      "dropout",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'dropout'",
+    "planner: plan: classification on 'dropout'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'attendance_rate': 1056, 'study_hours_per_week': 636, 'distance_to_campus_km': 195}",
+    "features: dropped ids ['student_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'LogisticRegression': 0.8333, 'RandomForest': 0.8034, 'GradientBoosting': 0.8266, 'XGBoost': 0.8254} -> LogisticRegression",
+    "planning: 5 items retrieved; standard=0.8333, balanced=0.8333, indicator=0.8333 -> standard / LogisticRegression",
+    "tuning: {'C': 13.195488560342474}",
+    "evaluation: validation (development data only, thresholds per fold [0.54, 0.6, 0.59, 0.64, 0.54]): {'accuracy': 0.7864, 'f1': 0.559, 'precision': 0.4826, 'recall': 0.6642, 'roc_auc': 0.8333}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.833, 'train': 0.835, 'beats_baseline': 1.0, 'gap': 0.001}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.7873, 'precision': 0.4844, 'recall': 0.6859, 'f1': 0.5678, 'roc_auc': 0.8339, 'threshold': 0.57, 'baseline_accuracy': 0.7963}",
+    "narrative: LogisticRegression predicts dropout. Holdout metrics: {'accuracy': 0.7873, 'precision': 0.4844, 'recall': 0.6859, 'f1': 0.5678, 'roc_auc': 0.8339, 'threshold': 0.57, 'baseline_accuracy': 0.7963}. Main drivers: ['gpa', 'attendance_rate', 'failed_courses', 'study_hours_per_week', 'scholarship', 'distance_to_campus_km', 'part_time_job', 'program'].",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "student_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "age",
+      "potential outliers",
+      52,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "gpa",
+      "potential outliers",
+      70,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "attendance_rate",
+      "missing values",
+      1056,
+      5.3,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "attendance_rate",
+      "potential outliers",
+      68,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "study_hours_per_week",
+      "missing values",
+      636,
+      3.2,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "study_hours_per_week",
+      "potential outliers",
+      25,
+      0.1,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "failed_courses",
+      "potential outliers",
+      954,
+      4.8,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "distance_to_campus_km",
+      "missing values",
+      195,
+      1.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "distance_to_campus_km",
+      "potential outliers",
+      1207,
+      6.0,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-26 20:03",
+  "status": "completed",
+  "target": "dropout",
+  "task": "classification",
+  "best": "LogisticRegression",
+  "scores": {
+    "LogisticRegression": 0.8332873175903662,
+    "RandomForest": 0.8033632163285065,
+    "GradientBoosting": 0.826596281829697,
+    "XGBoost": 0.825380412507498
+  },
+  "metrics": {
+    "accuracy": 0.7873,
+    "precision": 0.4844,
+    "recall": 0.6859,
+    "f1": 0.5678,
+    "roc_auc": 0.8339,
+    "threshold": 0.57,
+    "baseline_accuracy": 0.7963
+  },
+  "narrative": "LogisticRegression predicts dropout. Holdout metrics: {'accuracy': 0.7873, 'precision': 0.4844, 'recall': 0.6859, 'f1': 0.5678, 'roc_auc': 0.8339, 'threshold': 0.57, 'baseline_accuracy': 0.7963}. Main drivers: ['gpa', 'attendance_rate', 'failed_courses', 'study_hours_per_week', 'scholarship', 'distance_to_campus_km', 'part_time_job', 'program'].",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.8332963480573945,
+    "train": 0.8345388330138428,
+    "beats_baseline": true,
+    "gap": 0.0012424849564482976
+  },
+  "params": {
+    "C": 13.195488560342474
+  },
+  "plan": {
+    "target": "dropout",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "no",
+      15924
+    ],
+    [
+      "yes",
+      4076
+    ]
+  ],
+  "importance": {
+    "gpa": 0.1668,
+    "attendance_rate": 0.0629,
+    "failed_courses": 0.0574,
+    "study_hours_per_week": 0.0173,
+    "scholarship": 0.0165,
+    "distance_to_campus_km": 0.0058,
+    "part_time_job": 0.0052,
+    "program": 0.0047
+  },
+  "validation": {
+    "accuracy": 0.7864,
+    "f1": 0.559,
+    "precision": 0.4826,
+    "recall": 0.6642,
+    "roc_auc": 0.8333
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 13606440849737427945,
+        "rows": 20000,
+        "features": [
+          "age",
+          "program",
+          "gpa",
+          "attendance_rate",
+          "study_hours_per_week",
+          "failed_courses",
+          "scholarship",
+          "part_time_job",
+          "distance_to_campus_km"
+        ],
+        "models": [
+          "GradientBoosting",
+          "LogisticRegression",
+          "RandomForest",
+          "XGBoost"
+        ],
+        "validation": {
+          "accuracy": 0.7864,
+          "f1": 0.559,
+          "precision": 0.4826,
+          "recall": 0.6642,
+          "roc_auc": 0.8333
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.7864,
+        "f1": 0.559,
+        "precision": 0.4826,
+        "recall": 0.6642,
+        "roc_auc": 0.8333
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with dropout = yes: 20%.",
+        "gpa (clear difference between groups):",
+        "  0.19 to 2.52: 41% (5034 rows)",
+        "  2.53 to 2.89: 21% (5051 rows)",
+        "  2.9 to 3.27: 13% (5028 rows)",
+        "  3.28 to 4: 6% (4887 rows)",
+        "attendance_rate (clear difference between groups):",
+        "  37.2 to 74: 32% (4736 rows)",
+        "  74.1 to 81.9: 22% (4737 rows)",
+        "  82 to 90.2: 16% (4763 rows)",
+        "  90.3 to 100: 11% (4708 rows)",
+        "failed_courses (clear difference between groups):",
+        "  0 to 1: 17% (16167 rows)",
+        "  2 to 6: 35% (3833 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'dropout' cases in the test data, the model found 69%.",
+        "Of the cases it flagged, 48% were correct.",
+        "Overall it was right 79% of the time; always guessing the common answer gives 80%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Class counts: {'no': 15924, 'yes': 4076}. Test confusion matrix (rows actual, columns predicted): [[2590, 595], [256, 559]].",
+    "Recall is 559 of 815 positive test cases. Average precision (area under the precision-recall curve): 0.596."
+  ],
+  "inputs": {
+    "age": "number",
+    "program": "text",
+    "gpa": "number",
+    "attendance_rate": "number",
+    "study_hours_per_week": "number",
+    "failed_courses": "number",
+    "scholarship": "text",
+    "part_time_job": "text",
+    "distance_to_campus_km": "number"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.14
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 4.76
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 1.74
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.02
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 22.87
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 43.81
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 7.42
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 5.55
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.05
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 2.58
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.12
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 1.31
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "target": "heart_disease",
+  "task": "classification",
+  "steps": [
+    "clean",
+    "analyse",
+    "features",
+    "train",
+    "tune",
+    "evaluate",
+    "review",
+    "test",
+    "report"
+  ]
+}

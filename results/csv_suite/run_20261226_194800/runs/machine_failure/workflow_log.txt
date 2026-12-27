@@ -1,0 +1,14 @@
+supervisor: classification on 'failure'
+planner: plan: classification on 'failure'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'pressure_bar': 933, 'rotation_rpm': 638, 'hours_since_maintenance': 203}
+features: dropped ids ['machine_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'LogisticRegression': 0.8566, 'RandomForest': 0.8331, 'GradientBoosting': 0.8449, 'XGBoost': 0.8454} -> LogisticRegression
+planning: 5 items retrieved; standard=0.8566, balanced=0.8566, indicator=0.8563 -> standard / LogisticRegression
+tuning: {'C': 0.00753079376539473}
+evaluation: validation (development data only, thresholds per fold [0.72, 0.72, 0.73, 0.72, 0.72]): {'accuracy': 0.8859, 'f1': 0.482, 'precision': 0.4433, 'recall': 0.528, 'roc_auc': 0.8568}
+evaluator: {'baseline': 0.5, 'validation': 0.857, 'train': 0.858, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.8815, 'precision': 0.4259, 'recall': 0.5149, 'f1': 0.4662, 'roc_auc': 0.8591, 'threshold': 0.73, 'baseline_accuracy': 0.8995}
+narrative: LogisticRegression predicts failure. Holdout metrics: {'accuracy': 0.8815, 'precision': 0.4259, 'recall': 0.5149, 'f1': 0.4662, 'roc_auc': 0.8591, 'threshold': 0.73, 'baseline_accuracy': 0.8995}. Main drivers: ['vibration_mm_s', 'temperature_c', 'hours_since_maintenance', 'error_count_30d', 'machine_age_years', 'machine_type', 'pressure_bar', 'rotation_rpm'].
+report: saved report.pdf

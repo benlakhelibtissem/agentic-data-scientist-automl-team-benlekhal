@@ -1,0 +1,417 @@
+{
+  "id": "0fa817a2c952",
+  "name": "marketing_response_train.csv",
+  "goal": "Predict whether a customer will respond to a marketing campaign using customer and campaign features. Target column: responded.",
+  "profile": [
+    [
+      "customer_id",
+      "object",
+      0,
+      20000,
+      "MK00001"
+    ],
+    [
+      "age",
+      "int64",
+      0,
+      63,
+      "54"
+    ],
+    [
+      "channel",
+      "object",
+      0,
+      4,
+      "social"
+    ],
+    [
+      "annual_income",
+      "int64",
+      0,
+      16698,
+      "44693"
+    ],
+    [
+      "past_purchases",
+      "int64",
+      0,
+      13,
+      "3"
+    ],
+    [
+      "days_since_last_purchase",
+      "int64",
+      0,
+      212,
+      "89"
+    ],
+    [
+      "avg_order_value",
+      "float64",
+      1014,
+      8995,
+      "5.0"
+    ],
+    [
+      "email_open_rate",
+      "float64",
+      618,
+      98,
+      "0.38"
+    ],
+    [
+      "loyalty_member",
+      "object",
+      0,
+      2,
+      "no"
+    ],
+    [
+      "discount_offered_pct",
+      "float64",
+      192,
+      39,
+      "20.0"
+    ],
+    [
+      "responded",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'responded'",
+    "planner: plan: classification on 'responded'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'avg_order_value': 1014, 'email_open_rate': 618, 'discount_offered_pct': 192}",
+    "features: dropped ids ['customer_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'LogisticRegression': 0.7947, 'RandomForest': 0.7619, 'GradientBoosting': 0.7842, 'XGBoost': 0.7822} -> LogisticRegression",
+    "planning: 5 items retrieved; standard=0.7947, balanced=0.7947, indicator=0.7947 -> standard / LogisticRegression",
+    "tuning: {'C': 0.0891440104147679}",
+    "evaluation: validation (development data only, thresholds per fold [0.66, 0.67, 0.68, 0.67, 0.66]): {'accuracy': 0.8259, 'f1': 0.442, 'precision': 0.3983, 'recall': 0.4964, 'roc_auc': 0.7947}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.795, 'train': 0.796, 'beats_baseline': 1.0, 'gap': 0.002}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.8373, 'precision': 0.4218, 'recall': 0.4667, 'f1': 0.4431, 'roc_auc': 0.7991, 'threshold': 0.69, 'baseline_accuracy': 0.8612}",
+    "narrative: The classification model using LogisticRegression achieved an accuracy of 0.8373, which is lower than the baseline accuracy of 0.8612. The model's performance on the positive class was modest, with a precision of 0.4218 and a recall of 0.4667, resulting in an F1 score of 0.4431. The ROC AUC score was 0.7991, and the optimal threshold was set at 0.69. The most influential features were days_since_last_purchase at 0.0777, email_open_rate at 0.0704, and past_purchases at 0.0686.",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "customer_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "age",
+      "potential outliers",
+      59,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "annual_income",
+      "potential outliers",
+      61,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "past_purchases",
+      "potential outliers",
+      226,
+      1.1,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "days_since_last_purchase",
+      "potential outliers",
+      70,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "avg_order_value",
+      "missing values",
+      1014,
+      5.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "avg_order_value",
+      "potential outliers",
+      52,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "email_open_rate",
+      "missing values",
+      618,
+      3.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "email_open_rate",
+      "potential outliers",
+      63,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "discount_offered_pct",
+      "missing values",
+      192,
+      1.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "discount_offered_pct",
+      "potential outliers",
+      33,
+      0.2,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-26 20:01",
+  "status": "completed",
+  "target": "responded",
+  "task": "classification",
+  "best": "LogisticRegression",
+  "scores": {
+    "LogisticRegression": 0.7946532065014991,
+    "RandomForest": 0.7619229185886324,
+    "GradientBoosting": 0.7841901733207941,
+    "XGBoost": 0.7822238188359059
+  },
+  "metrics": {
+    "accuracy": 0.8373,
+    "precision": 0.4218,
+    "recall": 0.4667,
+    "f1": 0.4431,
+    "roc_auc": 0.7991,
+    "threshold": 0.69,
+    "baseline_accuracy": 0.8612
+  },
+  "narrative": "The classification model using LogisticRegression achieved an accuracy of 0.8373, which is lower than the baseline accuracy of 0.8612. The model's performance on the positive class was modest, with a precision of 0.4218 and a recall of 0.4667, resulting in an F1 score of 0.4431. The ROC AUC score was 0.7991, and the optimal threshold was set at 0.69. The most influential features were days_since_last_purchase at 0.0777, email_open_rate at 0.0704, and past_purchases at 0.0686.",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.7946680444343821,
+    "train": 0.7962321839898923,
+    "beats_baseline": true,
+    "gap": 0.0015641395555101578
+  },
+  "params": {
+    "C": 0.0891440104147679
+  },
+  "plan": {
+    "target": "responded",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "no",
+      17223
+    ],
+    [
+      "yes",
+      2777
+    ]
+  ],
+  "importance": {
+    "days_since_last_purchase": 0.0777,
+    "email_open_rate": 0.0704,
+    "past_purchases": 0.0686,
+    "loyalty_member": 0.0285,
+    "discount_offered_pct": 0.0237,
+    "annual_income": 0.0124,
+    "channel": 0.0062,
+    "avg_order_value": 0.0048
+  },
+  "validation": {
+    "accuracy": 0.8259,
+    "f1": 0.442,
+    "precision": 0.3983,
+    "recall": 0.4964,
+    "roc_auc": 0.7947
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 3246452514380033281,
+        "rows": 20000,
+        "features": [
+          "age",
+          "channel",
+          "annual_income",
+          "past_purchases",
+          "days_since_last_purchase",
+          "avg_order_value",
+          "email_open_rate",
+          "loyalty_member",
+          "discount_offered_pct"
+        ],
+        "models": [
+          "GradientBoosting",
+          "LogisticRegression",
+          "RandomForest",
+          "XGBoost"
+        ],
+        "validation": {
+          "accuracy": 0.8259,
+          "f1": 0.442,
+          "precision": 0.3983,
+          "recall": 0.4964,
+          "roc_auc": 0.7947
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.8259,
+        "f1": 0.442,
+        "precision": 0.3983,
+        "recall": 0.4964,
+        "roc_auc": 0.7947
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with responded = yes: 14%.",
+        "days_since_last_purchase (clear difference between groups):",
+        "  0 to 29: 23% (5056 rows)",
+        "  30 to 60: 15% (5055 rows)",
+        "  61 to 90: 10% (4918 rows)",
+        "  91 to 233: 6% (4971 rows)",
+        "email_open_rate (clear difference between groups):",
+        "  0 to 0.18: 7% (5133 rows)",
+        "  0.19 to 0.3: 11% (4934 rows)",
+        "  0.31 to 0.42: 15% (4666 rows)",
+        "  0.43 to 1: 24% (4649 rows)",
+        "past_purchases (clear difference between groups):",
+        "  0 to 2: 9% (8472 rows)",
+        "  3: 12% (4501 rows)",
+        "  4: 17% (3376 rows)",
+        "  5 to 12: 25% (3651 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'responded' cases in the test data, the model found 47%.",
+        "Of the cases it flagged, 42% were correct.",
+        "Overall it was right 84% of the time; always guessing the common answer gives 86%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Imbalanced classes: judge recall and precision, not accuracy.",
+    "Class counts: {'no': 17223, 'yes': 2777}. Test confusion matrix (rows actual, columns predicted): [[3090, 355], [296, 259]].",
+    "Recall is 259 of 555 positive test cases. Average precision (area under the precision-recall curve): 0.436."
+  ],
+  "inputs": {
+    "age": "number",
+    "channel": "text",
+    "annual_income": "number",
+    "past_purchases": "number",
+    "days_since_last_purchase": "number",
+    "avg_order_value": "number",
+    "email_open_rate": "number",
+    "loyalty_member": "text",
+    "discount_offered_pct": "number"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.12
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 5.51
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 2.96
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.03
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 25.71
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 48.75
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 7.51
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 5.0
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.05
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 2.4
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.87
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 0.99
+    }
+  ]
+}

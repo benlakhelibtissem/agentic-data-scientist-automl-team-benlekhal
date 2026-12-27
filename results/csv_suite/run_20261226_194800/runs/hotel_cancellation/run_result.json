@@ -1,0 +1,408 @@
+{
+  "id": "961a0e755bd3",
+  "name": "hotel_cancellation_train.csv",
+  "goal": "Predict whether a hotel booking will be canceled using booking characteristics. Target column: canceled.",
+  "profile": [
+    [
+      "booking_id",
+      "object",
+      0,
+      20000,
+      "BK00001"
+    ],
+    [
+      "hotel_type",
+      "object",
+      0,
+      2,
+      "city"
+    ],
+    [
+      "lead_time_days",
+      "int64",
+      0,
+      271,
+      "64"
+    ],
+    [
+      "nights",
+      "float64",
+      1001,
+      10,
+      "1.0"
+    ],
+    [
+      "adults",
+      "float64",
+      614,
+      4,
+      "2.0"
+    ],
+    [
+      "price_per_night",
+      "float64",
+      206,
+      10599,
+      "104.16"
+    ],
+    [
+      "deposit_type",
+      "object",
+      0,
+      3,
+      "partial"
+    ],
+    [
+      "booking_source",
+      "object",
+      0,
+      3,
+      "online_agency"
+    ],
+    [
+      "previous_cancellations",
+      "int64",
+      0,
+      5,
+      "0"
+    ],
+    [
+      "special_requests",
+      "int64",
+      0,
+      7,
+      "0"
+    ],
+    [
+      "canceled",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'canceled'",
+    "planner: plan: classification on 'canceled'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'nights': 1001, 'adults': 614, 'price_per_night': 206}",
+    "features: dropped ids ['booking_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'LogisticRegression': 0.797, 'RandomForest': 0.7571, 'GradientBoosting': 0.7929, 'XGBoost': 0.7928} -> LogisticRegression",
+    "planning: 4 items retrieved; standard=0.7970, indicator=0.7969, balanced=0.7970 -> standard / LogisticRegression",
+    "tuning: {'C': 0.04550798143438566}",
+    "evaluation: validation (development data only, thresholds per fold [0.51, 0.47, 0.52, 0.51, 0.51]): {'accuracy': 0.7235, 'f1': 0.6072, 'precision': 0.5309, 'recall': 0.7092, 'roc_auc': 0.7969}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.797, 'train': 0.798, 'beats_baseline': 1.0, 'gap': 0.001}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.7252, 'precision': 0.5319, 'recall': 0.7328, 'f1': 0.6164, 'roc_auc': 0.8045, 'threshold': 0.48, 'baseline_accuracy': 0.6987}",
+    "narrative: LogisticRegression predicts canceled. Holdout metrics: {'accuracy': 0.7252, 'precision': 0.5319, 'recall': 0.7328, 'f1': 0.6164, 'roc_auc': 0.8045, 'threshold': 0.48, 'baseline_accuracy': 0.6987}. Main drivers: ['lead_time_days', 'previous_cancellations', 'special_requests', 'booking_source', 'deposit_type', 'price_per_night', 'hotel_type', 'nights'].",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "booking_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "lead_time_days",
+      "potential outliers",
+      70,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "nights",
+      "missing values",
+      1001,
+      5.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "nights",
+      "potential outliers",
+      242,
+      1.2,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "adults",
+      "missing values",
+      614,
+      3.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "adults",
+      "potential outliers",
+      53,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "price_per_night",
+      "missing values",
+      206,
+      1.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "price_per_night",
+      "potential outliers",
+      54,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "previous_cancellations",
+      "potential outliers",
+      3617,
+      18.1,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "special_requests",
+      "potential outliers",
+      989,
+      4.9,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-26 19:54",
+  "status": "completed",
+  "target": "canceled",
+  "task": "classification",
+  "best": "LogisticRegression",
+  "scores": {
+    "LogisticRegression": 0.7970377249131864,
+    "RandomForest": 0.7571330260603724,
+    "GradientBoosting": 0.7928510747072911,
+    "XGBoost": 0.7928077658442856
+  },
+  "metrics": {
+    "accuracy": 0.7252,
+    "precision": 0.5319,
+    "recall": 0.7328,
+    "f1": 0.6164,
+    "roc_auc": 0.8045,
+    "threshold": 0.48,
+    "baseline_accuracy": 0.6987
+  },
+  "narrative": "LogisticRegression predicts canceled. Holdout metrics: {'accuracy': 0.7252, 'precision': 0.5319, 'recall': 0.7328, 'f1': 0.6164, 'roc_auc': 0.8045, 'threshold': 0.48, 'baseline_accuracy': 0.6987}. Main drivers: ['lead_time_days', 'previous_cancellations', 'special_requests', 'booking_source', 'deposit_type', 'price_per_night', 'hotel_type', 'nights'].",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.7970437589926238,
+    "train": 0.7978658304888745,
+    "beats_baseline": true,
+    "gap": 0.000822071496250687
+  },
+  "params": {
+    "C": 0.04550798143438566
+  },
+  "plan": {
+    "target": "canceled",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "no",
+      13973
+    ],
+    [
+      "yes",
+      6027
+    ]
+  ],
+  "importance": {
+    "lead_time_days": 0.1253,
+    "previous_cancellations": 0.0845,
+    "special_requests": 0.0456,
+    "booking_source": 0.0249,
+    "deposit_type": 0.0225,
+    "price_per_night": 0.0101,
+    "hotel_type": 0.0053,
+    "nights": 0.0013
+  },
+  "validation": {
+    "accuracy": 0.7235,
+    "f1": 0.6072,
+    "precision": 0.5309,
+    "recall": 0.7092,
+    "roc_auc": 0.7969
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 7924673812248574053,
+        "rows": 20000,
+        "features": [
+          "hotel_type",
+          "lead_time_days",
+          "nights",
+          "adults",
+          "price_per_night",
+          "deposit_type",
+          "booking_source",
+          "previous_cancellations",
+          "special_requests"
+        ],
+        "models": [
+          "GradientBoosting",
+          "LogisticRegression",
+          "RandomForest",
+          "XGBoost"
+        ],
+        "validation": {
+          "accuracy": 0.7235,
+          "f1": 0.6072,
+          "precision": 0.5309,
+          "recall": 0.7092,
+          "roc_auc": 0.7969
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.7235,
+        "f1": 0.6072,
+        "precision": 0.5309,
+        "recall": 0.7092,
+        "roc_auc": 0.7969
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with canceled = yes: 30%.",
+        "previous_cancellations (clear difference between groups):",
+        "  0: 25% (16383 rows)",
+        "  1: 52% (3270 rows)",
+        "  2: 75% (315 rows)",
+        "  3: 97% (30 rows)",
+        "  4: 100% (2 rows, too few to trust)",
+        "lead_time_days (clear difference between groups):",
+        "  0 to 30: 15% (5073 rows)",
+        "  31 to 70: 23% (4961 rows)",
+        "  71 to 111: 31% (4991 rows)",
+        "  112 to 376: 51% (4975 rows)",
+        "special_requests (clear difference between groups):",
+        "  0 to 1: 33% (16122 rows)",
+        "  2 to 6: 18% (3878 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'canceled' cases in the test data, the model found 73%.",
+        "Of the cases it flagged, 53% were correct.",
+        "Overall it was right 73% of the time; always guessing the common answer gives 70%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Class counts: {'no': 13973, 'yes': 6027}. Test confusion matrix (rows actual, columns predicted): [[2018, 777], [322, 883]].",
+    "Recall is 883 of 1205 positive test cases. Average precision (area under the precision-recall curve): 0.663."
+  ],
+  "inputs": {
+    "hotel_type": "text",
+    "lead_time_days": "number",
+    "nights": "number",
+    "adults": "number",
+    "price_per_night": "number",
+    "deposit_type": "text",
+    "booking_source": "text",
+    "previous_cancellations": "number",
+    "special_requests": "number"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.15
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 4.27
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 1.62
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.02
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 19.07
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 46.0
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 8.48
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 6.97
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.07
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 3.42
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.12
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 1.48
+    }
+  ]
+}

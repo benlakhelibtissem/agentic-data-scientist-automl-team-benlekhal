@@ -1,0 +1,45 @@
+[
+  {
+    "before": {
+      "data_hash": 1606674442772647747,
+      "rows": 20000,
+      "features": [
+        "age",
+        "sex",
+        "chest_pain_type",
+        "resting_bp",
+        "cholesterol",
+        "max_heart_rate",
+        "bmi",
+        "smoker",
+        "diabetic",
+        "exercise_days_per_week"
+      ],
+      "models": [
+        "GradientBoosting",
+        "LogisticRegression",
+        "RandomForest",
+        "XGBoost"
+      ],
+      "validation": {
+        "accuracy": 0.7595,
+        "f1": 0.5391,
+        "precision": 0.4655,
+        "recall": 0.6403,
+        "roc_auc": 0.8012
+      }
+    },
+    "effect": "none (no rerun)",
+    "round": 1,
+    "verdict": "approve",
+    "next": "final_test",
+    "reason": "no new fixable problem; proceed to the final test",
+    "validation": {
+      "accuracy": 0.7595,
+      "f1": 0.5391,
+      "precision": 0.4655,
+      "recall": 0.6403,
+      "roc_auc": 0.8012
+    }
+  }
+]

@@ -1,0 +1,419 @@
+{
+  "id": "16fc925c995c",
+  "name": "employee_attrition_train.csv",
+  "goal": "Predict whether an employee will leave the company using employment and satisfaction information. Target column: left_company.",
+  "profile": [
+    [
+      "employee_id",
+      "object",
+      0,
+      20000,
+      "EM00001"
+    ],
+    [
+      "age",
+      "int64",
+      0,
+      44,
+      "42"
+    ],
+    [
+      "department",
+      "object",
+      0,
+      5,
+      "hr"
+    ],
+    [
+      "job_level",
+      "object",
+      0,
+      3,
+      "junior"
+    ],
+    [
+      "monthly_salary",
+      "int64",
+      0,
+      6227,
+      "3348"
+    ],
+    [
+      "years_at_company",
+      "int64",
+      0,
+      21,
+      "2"
+    ],
+    [
+      "overtime",
+      "object",
+      0,
+      2,
+      "yes"
+    ],
+    [
+      "job_satisfaction",
+      "float64",
+      1003,
+      10,
+      "6.0"
+    ],
+    [
+      "commute_km",
+      "float64",
+      590,
+      411,
+      "12.3"
+    ],
+    [
+      "promotions_last_5y",
+      "int64",
+      0,
+      6,
+      "0"
+    ],
+    [
+      "training_hours",
+      "float64",
+      213,
+      89,
+      "41.0"
+    ],
+    [
+      "left_company",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'left_company'",
+    "planner: plan: classification on 'left_company'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'job_satisfaction': 1003, 'commute_km': 590, 'training_hours': 213}",
+    "features: dropped ids ['employee_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'LogisticRegression': 0.7925, 'RandomForest': 0.7678, 'GradientBoosting': 0.7858, 'XGBoost': 0.7869} -> LogisticRegression",
+    "planning: 5 items retrieved; standard=0.7925, balanced=0.7925, indicator=0.7924 -> standard / LogisticRegression",
+    "tuning: {'C': 3.0240503427727154}",
+    "evaluation: validation (development data only, thresholds per fold [0.62, 0.62, 0.61, 0.65, 0.64]): {'accuracy': 0.7945, 'f1': 0.4629, 'precision': 0.4007, 'recall': 0.548, 'roc_auc': 0.7923}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.792, 'train': 0.794, 'beats_baseline': 1.0, 'gap': 0.001}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.8053, 'precision': 0.4156, 'recall': 0.5023, 'f1': 0.4549, 'roc_auc': 0.7845, 'threshold': 0.65, 'baseline_accuracy': 0.8382}",
+    "narrative: LogisticRegression predicts left_company. Holdout metrics: {'accuracy': 0.8053, 'precision': 0.4156, 'recall': 0.5023, 'f1': 0.4549, 'roc_auc': 0.7845, 'threshold': 0.65, 'baseline_accuracy': 0.8382}. Main drivers: ['job_satisfaction', 'overtime', 'monthly_salary', 'job_level', 'years_at_company', 'commute_km', 'promotions_last_5y', 'age'].",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "employee_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "age",
+      "potential outliers",
+      64,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "monthly_salary",
+      "potential outliers",
+      90,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "years_at_company",
+      "potential outliers",
+      114,
+      0.6,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "job_satisfaction",
+      "missing values",
+      1003,
+      5.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "commute_km",
+      "missing values",
+      590,
+      3.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "commute_km",
+      "potential outliers",
+      59,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "promotions_last_5y",
+      "potential outliers",
+      675,
+      3.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "training_hours",
+      "missing values",
+      213,
+      1.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "training_hours",
+      "potential outliers",
+      75,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-26 19:51",
+  "status": "completed",
+  "target": "left_company",
+  "task": "classification",
+  "best": "LogisticRegression",
+  "scores": {
+    "LogisticRegression": 0.7924806294348387,
+    "RandomForest": 0.7678187275081335,
+    "GradientBoosting": 0.7857997406489803,
+    "XGBoost": 0.7868559089508405
+  },
+  "metrics": {
+    "accuracy": 0.8053,
+    "precision": 0.4156,
+    "recall": 0.5023,
+    "f1": 0.4549,
+    "roc_auc": 0.7845,
+    "threshold": 0.65,
+    "baseline_accuracy": 0.8382
+  },
+  "narrative": "LogisticRegression predicts left_company. Holdout metrics: {'accuracy': 0.8053, 'precision': 0.4156, 'recall': 0.5023, 'f1': 0.4549, 'roc_auc': 0.7845, 'threshold': 0.65, 'baseline_accuracy': 0.8382}. Main drivers: ['job_satisfaction', 'overtime', 'monthly_salary', 'job_level', 'years_at_company', 'commute_km', 'promotions_last_5y', 'age'].",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.7924852413187773,
+    "train": 0.7937140520812366,
+    "beats_baseline": true,
+    "gap": 0.001228810762459287
+  },
+  "params": {
+    "C": 3.0240503427727154
+  },
+  "plan": {
+    "target": "left_company",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "no",
+      16767
+    ],
+    [
+      "yes",
+      3233
+    ]
+  ],
+  "importance": {
+    "job_satisfaction": 0.0877,
+    "overtime": 0.052,
+    "monthly_salary": 0.0323,
+    "job_level": 0.0268,
+    "years_at_company": 0.0223,
+    "commute_km": 0.0136,
+    "promotions_last_5y": 0.012,
+    "age": 0.0107
+  },
+  "validation": {
+    "accuracy": 0.7945,
+    "f1": 0.4629,
+    "precision": 0.4007,
+    "recall": 0.548,
+    "roc_auc": 0.7923
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 11793390601916677747,
+        "rows": 20000,
+        "features": [
+          "age",
+          "department",
+          "job_level",
+          "monthly_salary",
+          "years_at_company",
+          "overtime",
+          "job_satisfaction",
+          "commute_km",
+          "promotions_last_5y",
+          "training_hours"
+        ],
+        "models": [
+          "GradientBoosting",
+          "LogisticRegression",
+          "RandomForest",
+          "XGBoost"
+        ],
+        "validation": {
+          "accuracy": 0.7945,
+          "f1": 0.4629,
+          "precision": 0.4007,
+          "recall": 0.548,
+          "roc_auc": 0.7923
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.7945,
+        "f1": 0.4629,
+        "precision": 0.4007,
+        "recall": 0.548,
+        "roc_auc": 0.7923
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with left_company = yes: 16%.",
+        "job_satisfaction (clear difference between groups):",
+        "  1 to 5: 28% (5526 rows)",
+        "  6: 17% (4008 rows)",
+        "  7 to 8: 10% (6905 rows)",
+        "  9 to 10: 6% (2558 rows)",
+        "monthly_salary (clear difference between groups):",
+        "  1500 to 3672: 23% (5000 rows)",
+        "  3673 to 4820: 16% (5001 rows)",
+        "  4821 to 5940: 15% (5000 rows)",
+        "  5941 to 11332: 10% (4999 rows)",
+        "years_at_company (clear difference between groups):",
+        "  0 to 2: 22% (5874 rows)",
+        "  3 to 5: 17% (5802 rows)",
+        "  6 to 7: 14% (3636 rows)",
+        "  8 to 22: 10% (4688 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'left_company' cases in the test data, the model found 50%.",
+        "Of the cases it flagged, 42% were correct.",
+        "Overall it was right 81% of the time; always guessing the common answer gives 84%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Imbalanced classes: judge recall and precision, not accuracy.",
+    "Class counts: {'no': 16767, 'yes': 3233}. Test confusion matrix (rows actual, columns predicted): [[2896, 457], [322, 325]].",
+    "Recall is 325 of 647 positive test cases. Average precision (area under the precision-recall curve): 0.443."
+  ],
+  "inputs": {
+    "age": "number",
+    "department": "text",
+    "job_level": "text",
+    "monthly_salary": "number",
+    "years_at_company": "number",
+    "overtime": "text",
+    "job_satisfaction": "number",
+    "commute_km": "number",
+    "promotions_last_5y": "number",
+    "training_hours": "number"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.15
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 4.05
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 1.81
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.03
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 22.89
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 44.61
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 7.7
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 5.15
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.06
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 2.31
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.15
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 1.06
+    }
+  ]
+}

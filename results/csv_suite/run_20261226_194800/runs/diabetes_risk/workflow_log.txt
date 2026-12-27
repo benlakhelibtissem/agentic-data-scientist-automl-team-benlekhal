@@ -1,0 +1,14 @@
+supervisor: classification on 'diabetes'
+planner: plan: classification on 'diabetes'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'blood_pressure': 985, 'sleep_hours': 616, 'sugary_drinks_per_week': 211}
+features: dropped ids ['patient_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'LogisticRegression': 0.8596, 'RandomForest': 0.8401, 'GradientBoosting': 0.8517, 'XGBoost': 0.8521} -> LogisticRegression
+planning: 4 items retrieved; standard=0.8596, balanced=0.8596, indicator=0.8594 -> standard / LogisticRegression
+tuning: {'C': 0.014156083740367876}
+evaluation: validation (development data only, thresholds per fold [0.67, 0.69, 0.7, 0.71, 0.7]): {'accuracy': 0.8557, 'f1': 0.5441, 'precision': 0.5136, 'recall': 0.5785, 'roc_auc': 0.8595}
+evaluator: {'baseline': 0.5, 'validation': 0.86, 'train': 0.861, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.844, 'precision': 0.4767, 'recall': 0.4975, 'f1': 0.4868, 'roc_auc': 0.8335, 'threshold': 0.71, 'baseline_accuracy': 0.8513}
+narrative: LogisticRegression predicts diabetes. Holdout metrics: {'accuracy': 0.844, 'precision': 0.4767, 'recall': 0.4975, 'f1': 0.4868, 'roc_auc': 0.8335, 'threshold': 0.71, 'baseline_accuracy': 0.8513}. Main drivers: ['fasting_glucose', 'bmi', 'age', 'family_history', 'activity_level', 'blood_pressure', 'sugary_drinks_per_week', 'sleep_hours'].
+report: saved report.pdf

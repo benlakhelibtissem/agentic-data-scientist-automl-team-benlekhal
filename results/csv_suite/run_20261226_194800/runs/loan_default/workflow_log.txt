@@ -1,0 +1,14 @@
+supervisor: classification on 'default'
+planner: plan: classification on 'default'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'credit_score': 945, 'debt_to_income': 612, 'employment_years': 210}
+features: dropped ids ['application_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'LogisticRegression': 0.8384, 'RandomForest': 0.8149, 'GradientBoosting': 0.8295, 'XGBoost': 0.8288} -> LogisticRegression
+planning: 5 items retrieved; standard=0.8384, balanced=0.8384, indicator=0.8387 -> standard / LogisticRegression
+tuning: {'C': 0.31846816717563103}
+evaluation: validation (development data only, thresholds per fold [0.62, 0.64, 0.63, 0.62, 0.63]): {'accuracy': 0.8144, 'f1': 0.5512, 'precision': 0.492, 'recall': 0.6266, 'roc_auc': 0.8384}
+evaluator: {'baseline': 0.5, 'validation': 0.838, 'train': 0.839, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.81, 'precision': 0.4825, 'recall': 0.6058, 'f1': 0.5371, 'roc_auc': 0.8385, 'threshold': 0.64, 'baseline_accuracy': 0.818}
+narrative: LogisticRegression predicts default. Holdout metrics: {'accuracy': 0.81, 'precision': 0.4825, 'recall': 0.6058, 'f1': 0.5371, 'roc_auc': 0.8385, 'threshold': 0.64, 'baseline_accuracy': 0.818}. Main drivers: ['credit_score', 'previous_defaults', 'annual_income', 'debt_to_income', 'loan_amount', 'loan_purpose', 'home_ownership', 'employment_years'].
+report: saved report.pdf

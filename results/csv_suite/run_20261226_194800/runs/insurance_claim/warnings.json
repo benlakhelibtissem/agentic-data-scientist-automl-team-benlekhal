@@ -1,0 +1,5 @@
+[
+  "Imbalanced classes: judge recall and precision, not accuracy.",
+  "Class counts: {'no': 16559, 'yes': 3441}. Test confusion matrix (rows actual, columns predicted): [[2806, 506], [272, 416]].",
+  "Recall is 416 of 688 positive test cases. Average precision (area under the precision-recall curve): 0.537."
+]
