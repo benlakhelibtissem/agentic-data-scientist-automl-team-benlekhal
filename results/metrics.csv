@@ -1,0 +1,3 @@
+method,tool_correct,answer_correct,answered_unanswerable,error,seconds,tool_correct_95ci,answer_correct_95ci
+baseline_v6,0.4,0.467,0.0,0.0,0.002,0.20 to 0.64,0.25 to 0.70
+tool_based,1.0,1.0,0.0,0.0,0.004,0.80 to 1.00,0.80 to 1.00

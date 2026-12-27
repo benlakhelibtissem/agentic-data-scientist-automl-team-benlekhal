@@ -1,0 +1,15 @@
+dataset,variant,rows,model,cv_score,test_roc_auc,test_f1,test_accuracy,review,seconds,peak_memory_mb,llm_ok_calls,llm_failed_calls
+customer_churn,base,800,LogisticRegression,0.7472,0.8102,0.5649,0.6438,approve,20.55,436,0,0
+customer_churn,ameliorated,800,LogisticRegression,0.7472,0.8102,0.5649,0.6438,approve,19.97,436,0,0
+churn_train,base,20000,LogisticRegression,0.8041,0.8115,0.6756,0.7167,approve,102.35,527,0,0
+churn_train,ameliorated,20000,LogisticRegression,0.8041,0.8115,0.6756,0.7167,approve,96.44,565,0,0
+loan_default,base,20000,LogisticRegression,0.8385,0.8387,0.5388,0.81,approve,94.9,499,0,0
+loan_default,ameliorated,20000,LogisticRegression,0.8385,0.8387,0.5388,0.81,approve,95.67,498,0,0
+heart_disease,base,20000,LogisticRegression,0.8013,0.8037,0.5343,0.752,approve,83.4,505,0,0
+heart_disease,ameliorated,20000,LogisticRegression,0.8013,0.8037,0.5343,0.752,approve,86.52,500,0,0
+stress_noise,base,400,RandomForest,0.5747,0.555,0.625,0.475,warn,81.88,455,0,0
+stress_noise,ameliorated,400,LogisticRegression,0.5276,0.5607,0.6325,0.4625,warn,87.54,455,0,0
+stress_wide,base,120,GradientBoosting,0.7072,0.8392,0.8148,0.7917,approve,44.02,474,0,0
+stress_wide,ameliorated,120,LogisticRegression,0.542,0.4755,0.6452,0.5417,warn,46.9,474,0,0
+stress_leaky,base,600,LogisticRegression,0.7552,0.7372,0.6446,0.6417,approve,16.68,439,0,0
+stress_leaky,ameliorated,600,LogisticRegression,0.7552,0.7372,0.6446,0.6417,approve,17.0,438,0,0

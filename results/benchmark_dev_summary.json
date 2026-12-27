@@ -1,0 +1,1 @@
+{"baseline_v6":{"tool_correct":0.4,"answer_correct":0.467,"answered_unanswerable":0.0,"error":0.0,"seconds":0.002,"tool_correct_95ci":"0.20 to 0.64","answer_correct_95ci":"0.25 to 0.70"},"tool_based":{"tool_correct":1.0,"answer_correct":1.0,"answered_unanswerable":0.0,"error":0.0,"seconds":0.004,"tool_correct_95ci":"0.80 to 1.00","answer_correct_95ci":"0.80 to 1.00"}}
