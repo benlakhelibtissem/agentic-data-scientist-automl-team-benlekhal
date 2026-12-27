@@ -1,0 +1,449 @@
+[
+  {
+    "dataset": "credit_card_fraud",
+    "target_expected": "is_fraud",
+    "train_csv": ".\\csv test\\credit_card_fraud\\credit_card_fraud_train.csv",
+    "prediction_csv": ".\\csv test\\credit_card_fraud\\credit_card_fraud_prediction_test.csv",
+    "status": "completed",
+    "run_id": "f272ecb094c5",
+    "detected_target": "is_fraud",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.9205,
+      "precision": 0.377,
+      "recall": 0.4733,
+      "f1": 0.4197,
+      "roc_auc": 0.8865,
+      "threshold": 0.77,
+      "baseline_accuracy": 0.9393
+    },
+    "scores": {
+      "LogisticRegression": 0.8603389988752733,
+      "RandomForest": 0.8274566044396956,
+      "GradientBoosting": 0.8517998038010266,
+      "XGBoost": 0.85436775050456
+    },
+    "validation": {
+      "accuracy": 0.9167,
+      "f1": 0.4101,
+      "precision": 0.36,
+      "recall": 0.4763,
+      "roc_auc": 0.8604
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {0: 18785, 1: 1215}. Test confusion matrix (rows actual, columns predicted): [[3567, 190], [128, 115]].",
+      "Recall is 115 of 243 positive test cases. Average precision (area under the precision-recall curve): 0.391."
+    ],
+    "elapsed_seconds": 100.29,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "diabetes_risk",
+    "target_expected": "diabetes",
+    "train_csv": ".\\csv test\\diabetes_risk\\diabetes_risk_train.csv",
+    "prediction_csv": ".\\csv test\\diabetes_risk\\diabetes_risk_prediction_test.csv",
+    "status": "completed",
+    "run_id": "504ea17e162f",
+    "detected_target": "diabetes",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.844,
+      "precision": 0.4767,
+      "recall": 0.4975,
+      "f1": 0.4868,
+      "roc_auc": 0.8335,
+      "threshold": 0.71,
+      "baseline_accuracy": 0.8513
+    },
+    "scores": {
+      "LogisticRegression": 0.8595557229960058,
+      "RandomForest": 0.8400731874783745,
+      "GradientBoosting": 0.8517312127053757,
+      "XGBoost": 0.8521004750578742
+    },
+    "validation": {
+      "accuracy": 0.8557,
+      "f1": 0.5441,
+      "precision": 0.5136,
+      "recall": 0.5785,
+      "roc_auc": 0.8595
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 17023, 'yes': 2977}. Test confusion matrix (rows actual, columns predicted): [[3080, 325], [299, 296]].",
+      "Recall is 296 of 595 positive test cases. Average precision (area under the precision-recall curve): 0.513."
+    ],
+    "elapsed_seconds": 87.99,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "employee_attrition",
+    "target_expected": "left_company",
+    "train_csv": ".\\csv test\\employee_attrition\\employee_attrition_train.csv",
+    "prediction_csv": ".\\csv test\\employee_attrition\\employee_attrition_prediction_test.csv",
+    "status": "completed",
+    "run_id": "16fc925c995c",
+    "detected_target": "left_company",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.8053,
+      "precision": 0.4156,
+      "recall": 0.5023,
+      "f1": 0.4549,
+      "roc_auc": 0.7845,
+      "threshold": 0.65,
+      "baseline_accuracy": 0.8382
+    },
+    "scores": {
+      "LogisticRegression": 0.7924806294348387,
+      "RandomForest": 0.7678187275081335,
+      "GradientBoosting": 0.7857997406489803,
+      "XGBoost": 0.7868559089508405
+    },
+    "validation": {
+      "accuracy": 0.7945,
+      "f1": 0.4629,
+      "precision": 0.4007,
+      "recall": 0.548,
+      "roc_auc": 0.7923
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 16767, 'yes': 3233}. Test confusion matrix (rows actual, columns predicted): [[2896, 457], [322, 325]].",
+      "Recall is 325 of 647 positive test cases. Average precision (area under the precision-recall curve): 0.443."
+    ],
+    "elapsed_seconds": 90.74,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "heart_disease",
+    "target_expected": "heart_disease",
+    "train_csv": ".\\csv test\\heart_disease\\heart_disease_train.csv",
+    "prediction_csv": ".\\csv test\\heart_disease\\heart_disease_prediction_test.csv",
+    "status": "completed",
+    "run_id": "43d9c17abd26",
+    "detected_target": "heart_disease",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.7485,
+      "precision": 0.4504,
+      "recall": 0.6553,
+      "f1": 0.5338,
+      "roc_auc": 0.8036,
+      "threshold": 0.55,
+      "baseline_accuracy": 0.7802
+    },
+    "scores": {
+      "LogisticRegression": 0.8015329329137435,
+      "RandomForest": 0.7755740853788037,
+      "GradientBoosting": 0.7920842626600647,
+      "XGBoost": 0.7912252206849861
+    },
+    "validation": {
+      "accuracy": 0.7595,
+      "f1": 0.5391,
+      "precision": 0.4655,
+      "recall": 0.6403,
+      "roc_auc": 0.8012
+    },
+    "review": "approve",
+    "warnings": [
+      "Class counts: {'no': 15607, 'yes': 4393}. Test confusion matrix (rows actual, columns predicted): [[2418, 703], [303, 576]].",
+      "Recall is 576 of 879 positive test cases. Average precision (area under the precision-recall curve): 0.554."
+    ],
+    "elapsed_seconds": 87.77,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "hotel_cancellation",
+    "target_expected": "canceled",
+    "train_csv": ".\\csv test\\hotel_cancellation\\hotel_cancellation_train.csv",
+    "prediction_csv": ".\\csv test\\hotel_cancellation\\hotel_cancellation_prediction_test.csv",
+    "status": "completed",
+    "run_id": "961a0e755bd3",
+    "detected_target": "canceled",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.7252,
+      "precision": 0.5319,
+      "recall": 0.7328,
+      "f1": 0.6164,
+      "roc_auc": 0.8045,
+      "threshold": 0.48,
+      "baseline_accuracy": 0.6987
+    },
+    "scores": {
+      "LogisticRegression": 0.7970377249131864,
+      "RandomForest": 0.7571330260603724,
+      "GradientBoosting": 0.7928510747072911,
+      "XGBoost": 0.7928077658442856
+    },
+    "validation": {
+      "accuracy": 0.7235,
+      "f1": 0.6072,
+      "precision": 0.5309,
+      "recall": 0.7092,
+      "roc_auc": 0.7969
+    },
+    "review": "approve",
+    "warnings": [
+      "Class counts: {'no': 13973, 'yes': 6027}. Test confusion matrix (rows actual, columns predicted): [[2018, 777], [322, 883]].",
+      "Recall is 883 of 1205 positive test cases. Average precision (area under the precision-recall curve): 0.663."
+    ],
+    "elapsed_seconds": 93.96,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "insurance_claim",
+    "target_expected": "claim_filed",
+    "train_csv": ".\\csv test\\insurance_claim\\insurance_claim_train.csv",
+    "prediction_csv": ".\\csv test\\insurance_claim\\insurance_claim_prediction_test.csv",
+    "status": "completed",
+    "run_id": "678f7a5b54d7",
+    "detected_target": "claim_filed",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.8055,
+      "precision": 0.4512,
+      "recall": 0.6047,
+      "f1": 0.5168,
+      "roc_auc": 0.8118,
+      "threshold": 0.61,
+      "baseline_accuracy": 0.828
+    },
+    "scores": {
+      "LogisticRegression": 0.8000625092973179,
+      "RandomForest": 0.7687346151687516,
+      "GradientBoosting": 0.7932459125165134,
+      "XGBoost": 0.7930452103408083
+    },
+    "validation": {
+      "accuracy": 0.7981,
+      "f1": 0.495,
+      "precision": 0.4345,
+      "recall": 0.575,
+      "roc_auc": 0.8
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 16559, 'yes': 3441}. Test confusion matrix (rows actual, columns predicted): [[2806, 506], [272, 416]].",
+      "Recall is 416 of 688 positive test cases. Average precision (area under the precision-recall curve): 0.537."
+    ],
+    "elapsed_seconds": 127.35,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "loan_default",
+    "target_expected": "default",
+    "train_csv": ".\\csv test\\loan_default\\loan_default_train.csv",
+    "prediction_csv": ".\\csv test\\loan_default\\loan_default_prediction_test.csv",
+    "status": "completed",
+    "run_id": "d702e2806b41",
+    "detected_target": "default",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.81,
+      "precision": 0.4825,
+      "recall": 0.6058,
+      "f1": 0.5371,
+      "roc_auc": 0.8385,
+      "threshold": 0.64,
+      "baseline_accuracy": 0.818
+    },
+    "scores": {
+      "LogisticRegression": 0.8383813436266685,
+      "RandomForest": 0.8149255976813858,
+      "GradientBoosting": 0.8295154379038792,
+      "XGBoost": 0.8288067061546368
+    },
+    "validation": {
+      "accuracy": 0.8144,
+      "f1": 0.5512,
+      "precision": 0.492,
+      "recall": 0.6266,
+      "roc_auc": 0.8384
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 16361, 'yes': 3639}. Test confusion matrix (rows actual, columns predicted): [[2799, 473], [287, 441]].",
+      "Recall is 441 of 728 positive test cases. Average precision (area under the precision-recall curve): 0.567."
+    ],
+    "elapsed_seconds": 108.77,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "machine_failure",
+    "target_expected": "failure",
+    "train_csv": ".\\csv test\\machine_failure\\machine_failure_train.csv",
+    "prediction_csv": ".\\csv test\\machine_failure\\machine_failure_prediction_test.csv",
+    "status": "completed",
+    "run_id": "7f38e32c6d66",
+    "detected_target": "failure",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.8815,
+      "precision": 0.4259,
+      "recall": 0.5149,
+      "f1": 0.4662,
+      "roc_auc": 0.8591,
+      "threshold": 0.73,
+      "baseline_accuracy": 0.8995
+    },
+    "scores": {
+      "LogisticRegression": 0.8566480917294259,
+      "RandomForest": 0.8331203316692015,
+      "GradientBoosting": 0.8449353519313407,
+      "XGBoost": 0.845361341882608
+    },
+    "validation": {
+      "accuracy": 0.8859,
+      "f1": 0.482,
+      "precision": 0.4433,
+      "recall": 0.528,
+      "roc_auc": 0.8568
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 17990, 'yes': 2010}. Test confusion matrix (rows actual, columns predicted): [[3319, 279], [195, 207]].",
+      "Recall is 207 of 402 positive test cases. Average precision (area under the precision-recall curve): 0.492."
+    ],
+    "elapsed_seconds": 108.7,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "marketing_response",
+    "target_expected": "responded",
+    "train_csv": ".\\csv test\\marketing_response\\marketing_response_train.csv",
+    "prediction_csv": ".\\csv test\\marketing_response\\marketing_response_prediction_test.csv",
+    "status": "completed",
+    "run_id": "0fa817a2c952",
+    "detected_target": "responded",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.8373,
+      "precision": 0.4218,
+      "recall": 0.4667,
+      "f1": 0.4431,
+      "roc_auc": 0.7991,
+      "threshold": 0.69,
+      "baseline_accuracy": 0.8612
+    },
+    "scores": {
+      "LogisticRegression": 0.7946532065014991,
+      "RandomForest": 0.7619229185886324,
+      "GradientBoosting": 0.7841901733207941,
+      "XGBoost": 0.7822238188359059
+    },
+    "validation": {
+      "accuracy": 0.8259,
+      "f1": 0.442,
+      "precision": 0.3983,
+      "recall": 0.4964,
+      "roc_auc": 0.7947
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 17223, 'yes': 2777}. Test confusion matrix (rows actual, columns predicted): [[3090, 355], [296, 259]].",
+      "Recall is 259 of 555 positive test cases. Average precision (area under the precision-recall curve): 0.436."
+    ],
+    "elapsed_seconds": 102.8,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "student_dropout",
+    "target_expected": "dropout",
+    "train_csv": ".\\csv test\\student_dropout\\student_dropout_train.csv",
+    "prediction_csv": ".\\csv test\\student_dropout\\student_dropout_prediction_test.csv",
+    "status": "completed",
+    "run_id": "fa0c0f865cda",
+    "detected_target": "dropout",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.7873,
+      "precision": 0.4844,
+      "recall": 0.6859,
+      "f1": 0.5678,
+      "roc_auc": 0.8339,
+      "threshold": 0.57,
+      "baseline_accuracy": 0.7963
+    },
+    "scores": {
+      "LogisticRegression": 0.8332873175903662,
+      "RandomForest": 0.8033632163285065,
+      "GradientBoosting": 0.826596281829697,
+      "XGBoost": 0.825380412507498
+    },
+    "validation": {
+      "accuracy": 0.7864,
+      "f1": 0.559,
+      "precision": 0.4826,
+      "recall": 0.6642,
+      "roc_auc": 0.8333
+    },
+    "review": "approve",
+    "warnings": [
+      "Class counts: {'no': 15924, 'yes': 4076}. Test confusion matrix (rows actual, columns predicted): [[2590, 595], [256, 559]].",
+      "Recall is 559 of 815 positive test cases. Average precision (area under the precision-recall curve): 0.596."
+    ],
+    "elapsed_seconds": 93.72,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  }
+]

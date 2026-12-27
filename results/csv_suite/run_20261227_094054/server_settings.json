@@ -1,0 +1,9 @@
+{
+  "configured": true,
+  "override_from_env": false,
+  "key_source": "file",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "message": "Groq connected",
+  "error": null
+}

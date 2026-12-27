@@ -1,0 +1,8 @@
+{
+  "base_url": "http://127.0.0.1:5001",
+  "docker_required": true,
+  "docker_image": "ds-sandbox",
+  "datasets_root": ".\\csv test",
+  "output_root": ".\\results\\csv_suite\\run_20261226_194800",
+  "note": "The runner sends CSVs to the host Flask API. Docker is used by the server for sandboxed code execution."
+}

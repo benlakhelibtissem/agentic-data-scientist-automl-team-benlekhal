@@ -1,0 +1,449 @@
+[
+  {
+    "dataset": "credit_card_fraud",
+    "target_expected": "is_fraud",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\credit_card_fraud\\credit_card_fraud_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\credit_card_fraud\\credit_card_fraud_prediction_test.csv",
+    "status": "completed",
+    "run_id": "b923ca381df4",
+    "detected_target": "is_fraud",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.9205,
+      "precision": 0.377,
+      "recall": 0.4733,
+      "f1": 0.4197,
+      "roc_auc": 0.8865,
+      "threshold": 0.77,
+      "baseline_accuracy": 0.9393
+    },
+    "scores": {
+      "logistic_regression": 0.8603389988752733,
+      "random_forest": 0.8262626699022431,
+      "gradient_boosting": 0.8517987305102916,
+      "xgboost": 0.8153671224052437
+    },
+    "validation": {
+      "accuracy": 0.9167,
+      "f1": 0.4101,
+      "precision": 0.36,
+      "recall": 0.4763,
+      "roc_auc": 0.8604
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {0: 18785, 1: 1215}. Test confusion matrix (rows actual, columns predicted): [[3567, 190], [128, 115]].",
+      "Recall is 115 of 243 positive test cases. Average precision (area under the precision-recall curve): 0.391."
+    ],
+    "elapsed_seconds": 133.8,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "diabetes_risk",
+    "target_expected": "diabetes",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\diabetes_risk\\diabetes_risk_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\diabetes_risk\\diabetes_risk_prediction_test.csv",
+    "status": "completed",
+    "run_id": "2273f05bb5a9",
+    "detected_target": "diabetes",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.8435,
+      "precision": 0.4757,
+      "recall": 0.5092,
+      "f1": 0.4919,
+      "roc_auc": 0.8334,
+      "threshold": 0.3,
+      "baseline_accuracy": 0.8513
+    },
+    "scores": {
+      "logistic_regression": 0.8596625412579065,
+      "random_forest": 0.8358591761123721,
+      "gradient_boosting": 0.8517144006133416,
+      "xgboost": 0.8332403987426767
+    },
+    "validation": {
+      "accuracy": 0.8512,
+      "f1": 0.5411,
+      "precision": 0.5002,
+      "recall": 0.5894,
+      "roc_auc": 0.8596
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 17023, 'yes': 2977}. Test confusion matrix (rows actual, columns predicted): [[3071, 334], [292, 303]].",
+      "Recall is 303 of 595 positive test cases. Average precision (area under the precision-recall curve): 0.514."
+    ],
+    "elapsed_seconds": 97.19,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "employee_attrition",
+    "target_expected": "left_company",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\employee_attrition\\employee_attrition_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\employee_attrition\\employee_attrition_prediction_test.csv",
+    "status": "completed",
+    "run_id": "9619eff8ba47",
+    "detected_target": "left_company",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.7812,
+      "precision": 0.3812,
+      "recall": 0.5657,
+      "f1": 0.4555,
+      "roc_auc": 0.7845,
+      "threshold": 0.23,
+      "baseline_accuracy": 0.8382
+    },
+    "scores": {
+      "logistic_regression": 0.7924877952976181,
+      "random_forest": 0.7625593980938855,
+      "gradient_boosting": 0.7857892151755322,
+      "xgboost": 0.7526075996449457
+    },
+    "validation": {
+      "accuracy": 0.7916,
+      "f1": 0.4603,
+      "precision": 0.3958,
+      "recall": 0.5499,
+      "roc_auc": 0.7923
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {0: 16767, 1: 3233}. Test confusion matrix (rows actual, columns predicted): [[2759, 594], [281, 366]].",
+      "Recall is 366 of 647 positive test cases. Average precision (area under the precision-recall curve): 0.444."
+    ],
+    "elapsed_seconds": 72.77,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "heart_disease",
+    "target_expected": "heart_disease",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\heart_disease\\heart_disease_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\heart_disease\\heart_disease_prediction_test.csv",
+    "status": "completed",
+    "run_id": "e97897045f19",
+    "detected_target": "heart_disease",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.752,
+      "precision": 0.4548,
+      "recall": 0.6473,
+      "f1": 0.5343,
+      "roc_auc": 0.8037,
+      "threshold": 0.26,
+      "baseline_accuracy": 0.7802
+    },
+    "scores": {
+      "logistic_regression": 0.8015861862663115,
+      "random_forest": 0.7713782892785171,
+      "gradient_boosting": 0.7920848329168401,
+      "xgboost": 0.758987759555624
+    },
+    "validation": {
+      "accuracy": 0.7546,
+      "f1": 0.5409,
+      "precision": 0.4591,
+      "recall": 0.6582,
+      "roc_auc": 0.8013
+    },
+    "review": "approve",
+    "warnings": [
+      "Class counts: {'no': 15607, 'yes': 4393}. Test confusion matrix (rows actual, columns predicted): [[2439, 682], [310, 569]].",
+      "Recall is 569 of 879 positive test cases. Average precision (area under the precision-recall curve): 0.554."
+    ],
+    "elapsed_seconds": 103.12,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "hotel_cancellation",
+    "target_expected": "canceled",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\hotel_cancellation\\hotel_cancellation_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\hotel_cancellation\\hotel_cancellation_prediction_test.csv",
+    "status": "completed",
+    "run_id": "62ea49d419ee",
+    "detected_target": "canceled",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.7332,
+      "precision": 0.5439,
+      "recall": 0.7095,
+      "f1": 0.6158,
+      "roc_auc": 0.8045,
+      "threshold": 0.3,
+      "baseline_accuracy": 0.6987
+    },
+    "scores": {
+      "logistic_regression": 0.7971063633292841,
+      "random_forest": 0.7570435474438824,
+      "gradient_boosting": 0.7928486622237786,
+      "xgboost": 0.7664074211093255
+    },
+    "validation": {
+      "accuracy": 0.7241,
+      "f1": 0.6075,
+      "precision": 0.5317,
+      "recall": 0.7086,
+      "roc_auc": 0.7969
+    },
+    "review": "approve",
+    "warnings": [
+      "Class counts: {False: 13973, True: 6027}. Test confusion matrix (rows actual, columns predicted): [[2078, 717], [350, 855]].",
+      "Recall is 855 of 1205 positive test cases. Average precision (area under the precision-recall curve): 0.663."
+    ],
+    "elapsed_seconds": 66.85,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "insurance_claim",
+    "target_expected": "claim_filed",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\insurance_claim\\insurance_claim_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\insurance_claim\\insurance_claim_prediction_test.csv",
+    "status": "completed",
+    "run_id": "6c7b171c1aa0",
+    "detected_target": "claim_filed",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.8073,
+      "precision": 0.4538,
+      "recall": 0.593,
+      "f1": 0.5142,
+      "roc_auc": 0.8117,
+      "threshold": 0.25,
+      "baseline_accuracy": 0.828
+    },
+    "scores": {
+      "logistic_regression": 0.8002302650750017,
+      "random_forest": 0.7635556048638501,
+      "gradient_boosting": 0.7932471382332734,
+      "xgboost": 0.760674486856318
+    },
+    "validation": {
+      "accuracy": 0.7979,
+      "f1": 0.4962,
+      "precision": 0.4345,
+      "recall": 0.5783,
+      "roc_auc": 0.8002
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {False: 16559, True: 3441}. Test confusion matrix (rows actual, columns predicted): [[2821, 491], [280, 408]].",
+      "Recall is 408 of 688 positive test cases. Average precision (area under the precision-recall curve): 0.536."
+    ],
+    "elapsed_seconds": 69.74,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "loan_default",
+    "target_expected": "default",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\loan_default\\loan_default_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\loan_default\\loan_default_prediction_test.csv",
+    "status": "completed",
+    "run_id": "5260914ee358",
+    "detected_target": "default",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.81,
+      "precision": 0.4826,
+      "recall": 0.6099,
+      "f1": 0.5388,
+      "roc_auc": 0.8387,
+      "threshold": 0.28,
+      "baseline_accuracy": 0.818
+    },
+    "scores": {
+      "logistic_regression": 0.8383905520656677,
+      "random_forest": 0.8130254802881929,
+      "gradient_boosting": 0.8295053307682414,
+      "xgboost": 0.7998668821569255
+    },
+    "validation": {
+      "accuracy": 0.8154,
+      "f1": 0.5517,
+      "precision": 0.4942,
+      "recall": 0.6245,
+      "roc_auc": 0.8385
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 16361, 'yes': 3639}. Test confusion matrix (rows actual, columns predicted): [[2796, 476], [284, 444]].",
+      "Recall is 444 of 728 positive test cases. Average precision (area under the precision-recall curve): 0.567."
+    ],
+    "elapsed_seconds": 78.8,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "machine_failure",
+    "target_expected": "failure",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\machine_failure\\machine_failure_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\machine_failure\\machine_failure_prediction_test.csv",
+    "status": "completed",
+    "run_id": "e1abfdce688d",
+    "detected_target": "failure",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.883,
+      "precision": 0.431,
+      "recall": 0.5124,
+      "f1": 0.4682,
+      "roc_auc": 0.8592,
+      "threshold": 0.25,
+      "baseline_accuracy": 0.8995
+    },
+    "scores": {
+      "logistic_regression": 0.8568105765812172,
+      "random_forest": 0.8237320262243282,
+      "gradient_boosting": 0.8450022518587833,
+      "xgboost": 0.8118039144730617
+    },
+    "validation": {
+      "accuracy": 0.8875,
+      "f1": 0.4836,
+      "precision": 0.4489,
+      "recall": 0.5243,
+      "roc_auc": 0.8569
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {'no': 17990, 'yes': 2010}. Test confusion matrix (rows actual, columns predicted): [[3326, 272], [196, 206]].",
+      "Recall is 206 of 402 positive test cases. Average precision (area under the precision-recall curve): 0.493."
+    ],
+    "elapsed_seconds": 81.8,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "marketing_response",
+    "target_expected": "responded",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\marketing_response\\marketing_response_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\marketing_response\\marketing_response_prediction_test.csv",
+    "status": "completed",
+    "run_id": "00f25d5eb3e4",
+    "detected_target": "responded",
+    "task": "classification",
+    "best_model": "logistic_regression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.8385,
+      "precision": 0.4243,
+      "recall": 0.4595,
+      "f1": 0.4412,
+      "roc_auc": 0.7995,
+      "threshold": 0.27,
+      "baseline_accuracy": 0.8612
+    },
+    "scores": {
+      "logistic_regression": 0.7947559935512238,
+      "random_forest": 0.755059222273928,
+      "gradient_boosting": 0.7842012720780487,
+      "xgboost": 0.7495063934805064
+    },
+    "validation": {
+      "accuracy": 0.8224,
+      "f1": 0.4426,
+      "precision": 0.3923,
+      "recall": 0.5077,
+      "roc_auc": 0.7947
+    },
+    "review": "approve",
+    "warnings": [
+      "Imbalanced classes: judge recall and precision, not accuracy.",
+      "Class counts: {False: 17223, True: 2777}. Test confusion matrix (rows actual, columns predicted): [[3099, 346], [300, 255]].",
+      "Recall is 255 of 555 positive test cases. Average precision (area under the precision-recall curve): 0.436."
+    ],
+    "elapsed_seconds": 78.66,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  },
+  {
+    "dataset": "student_dropout",
+    "target_expected": "dropout",
+    "train_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\student_dropout\\student_dropout_train.csv",
+    "prediction_csv": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test\\student_dropout\\student_dropout_prediction_test.csv",
+    "status": "completed",
+    "run_id": "b4f8391c7dc0",
+    "detected_target": "dropout",
+    "task": "classification",
+    "best_model": "LogisticRegression",
+    "metric": "roc_auc",
+    "metrics": {
+      "accuracy": 0.7778,
+      "precision": 0.4696,
+      "recall": 0.7018,
+      "f1": 0.5627,
+      "roc_auc": 0.8339,
+      "threshold": 0.24,
+      "baseline_accuracy": 0.7963
+    },
+    "scores": {
+      "LogisticRegression": 0.8333511943424918,
+      "RandomForestClassifier": 0.8025117568717594,
+      "GradientBoostingClassifier": 0.8265920773048947,
+      "XGBClassifier": 0.7983742245731447
+    },
+    "validation": {
+      "accuracy": 0.7902,
+      "f1": 0.5608,
+      "precision": 0.489,
+      "recall": 0.6572,
+      "roc_auc": 0.8333
+    },
+    "review": "approve",
+    "warnings": [
+      "Class counts: {0: 15924, 1: 4076}. Test confusion matrix (rows actual, columns predicted): [[2539, 646], [243, 572]].",
+      "Recall is 572 of 815 positive test cases. Average precision (area under the precision-recall curve): 0.596."
+    ],
+    "elapsed_seconds": 75.67,
+    "needs_input_resolved": false,
+    "prediction_rows": 25,
+    "error": "",
+    "prediction_error": ""
+  }
+]
