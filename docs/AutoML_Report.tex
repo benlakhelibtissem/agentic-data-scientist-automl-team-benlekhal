@@ -1,0 +1,340 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=1.7cm,columnsep=0.7cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathptmx,amsmath,amssymb,booktabs,graphicx,tikz,enumitem,caption,titlesec,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.2ex}{0.7ex}\titlespacing*{\subsection}{0pt}{1ex}{0.5ex}
+\setlist{nosep,leftmargin=*}
+\newcommand{\head}[1]{\textbf{#1.}}
+\emergencystretch=1.5em
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\twocolumn[{\centering
+{\LARGE\bfseries Multi-Agent AutoML for Tabular Data:\\ A Partial Reproduction and Extension of AutoML-Agent\par}\vspace{8pt}
+{\large TeamX: Benlakhal Ibtissem\par}
+Generative AI Course, 5th Year Engineering, Academic Year 2026\par\vspace{8pt}
+\begin{minipage}{0.86\textwidth}\small
+\textbf{Abstract.} We study AutoML-Agent (Trirat et al., ICML 2025) and build a smaller, CPU-only LangGraph pipeline for tabular data that can use a hosted Qwen model. It covers part of the paper's design: specialised stages, sandboxed code generation, a reviewer loop and a simplified form of retrieval-augmented planning with several candidate plans. In a study of 150 runs (ten datasets, five seeds, three variants, rule mode) mean ROC-AUC was 0.825 and mean F1 0.509; neither multiple plans nor retrieval gave a meaningful gain. A tool-based question-answering path raised answer correctness from 0.467 to 1.000 on a 15-question development set. Our reviewer upgrade gave no gain on real data and lowered test ROC-AUC on one stress test. We report both as negative results.
+\end{minipage}\par\vspace{14pt}}]
+
+\section{Problem and Paper Summary}
+\head{Problem} Building a usable model needs data loading, cleaning, feature work, model choice, hyperparameter optimisation (HPO), evaluation and deployment. Many LLM-based tools automate only some of these steps. AutoML-Agent [1] takes a natural-language request and aims to return a deployment-ready model.
+
+\head{Method} An Agent Manager coordinates Prompt, Data, Model and Operation agents. The request is verified and parsed into a requirement object $R$. Retrieval-augmented planning (RAP, \S3.4) devises $P$ independent plans:
+\begin{equation}\mathbf{P}=\{\mathbf{p}_1,\dots,\mathbf{p}_P\}=A_{mgr}(\mathrm{RAP}(R)).\end{equation}
+Each plan is decomposed per agent (\S3.5), and the Model Agent sees the Data Agent's output $O^d_i$:
+\begin{equation}s^d_i=\mathrm{PD}(R,A_d,\mathbf{p}_i),\quad s^m_i=\mathrm{PD}(R,A_m,\mathbf{p}_i,O^d_i).\end{equation}
+The agents \emph{simulate} these sub-tasks by prompting (training-free search). Request, execution and implementation verification (\S3.6) accept the result or trigger plan revision; only the best plan is turned into code.
+
+\head{Metrics} With success rate SR in $[0,1]$ and normalised performance NPS (raw accuracy or F1; $1/(1+s)$ for a loss $s$):
+\begin{equation}\mathrm{CS}=0.5\,\mathrm{SR}+0.5\,\mathrm{NPS}.\end{equation}
+
+\section{Reimplementation Details}
+\head{Design lineage} Our pipeline is a commented port of a notebook LangGraph pipeline whose design follows an existing public project. AutoML-Agent is our scientific reference. Our system is therefore \emph{not} a faithful reimplementation of the paper (Table 1).
+
+\head{Backbone} \texttt{qwen/qwen3.8-27b} through the Groq API (temperature 0, 900 output tokens); no local model and no fine-tuning. The paper uses GPT-4o plus a LoRA-tuned Mixtral-8x7B parser. Without an API key every agent falls back to deterministic rules.
+
+\begin{table}[h]\centering\small\caption{Paper component coverage.}
+\begin{tabularx}{\columnwidth}{@{}p{2.5cm}p{1.3cm}Y@{}}\toprule
+Component & Status & In our code\\\midrule
+Request checks & Partial & target and class-count checks; ask user\\
+Prompt Agent & Missing & no instruction tuning\\
+RAP, $P$ plans & Partial & 3 of 5 fixed plans; local notes and past cases; no web search\\
+Plan decomposition & Partial & fixed graph nodes\\
+Parallel agents & Missing & agents run in turn; only candidate plans are scored in parallel\\
+Code generation & Partial & LLM writes cleaning and model code\\
+Verification & Partial & sandbox retry, reviewer loop\\
+Deployment & Partial & local Flask endpoint\\
+Modalities & Partial & tabular only\\\bottomrule
+\end{tabularx}\end{table}
+
+\head{Sandbox} Generated code passes an AST allow-list and runs in a subprocess with a 600\,s limit, or in a Docker container without network. In Docker mode the run now stops if Docker or the image is unavailable instead of running locally. A failed block is returned to the model with its error, for at most three attempts, then trusted default code runs. The non-Docker path inherits the environment, so it is not a security boundary.
+
+\head{Modelling} Numeric columns get median imputation and scaling; categorical columns get mode imputation and one-hot encoding. A leakage filter fitted inside each fold drops numeric feature $x_j$ when
+\begin{equation}|\mathrm{corr}(x_j,y)|>0.98.\end{equation}
+The default candidates are logistic regression (or ridge), random forest, gradient boosting and XGBoost, without class weights. The best cross-validation (CV) score selects one.
+
+\head{Planning} The agent then compares three plans with the candidate models on development data only: the standard plan and two of class weights, missing-value indicators, engineered features (log of skewed columns, pairwise products) and class weights with engineered features. Retrieval ranks them using local notes and similar past cases. A non-standard plan must beat the standard score by more than 0.001. Optuna TPE then tunes the chosen model. For binary tasks the decision threshold maximises F1 on out-of-fold probabilities over an 81-point grid:
+\begin{equation}t^*=\arg\max_{t\in[0.1,0.9]}F_1\!\left(y,\mathbf{1}[\hat p_{oof}\ge t]\right).\end{equation}
+The evaluator computes the train--validation gap $g$ and compares validation score $v$ with a dummy score $v_0$. The reviewer switches to the first (simplest) candidate if $g>0.15$, and rejects the model if $v\le v_0+0.02$.
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}[b/.style={draw,rounded corners=2pt,font=\scriptsize,align=center,minimum height=8mm,fill=blue!8},g/.style={b,fill=green!10},node distance=3.5mm,>={Stealth[length=1.5mm]}]
+\node[b](a1){User\\request};\node[b,right=of a1](a2){Request\\verification};\node[b,right=of a2](a3){Prompt Agent\\JSON $R$};\node[b,right=of a3](a4){RAP: web/arXiv\\$\to$ $P{=}3$ plans};\node[b,right=of a4](a5){Data + Model\\agents (parallel)};\node[b,right=of a5](a6){Execution\\verification};\node[b,right=of a6](a7){Operation Agent:\\code, deploy};
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7} \draw[->](a\i)--(a\j);
+\draw[->,orange](a6.north)--++(0,3mm)-|node[pos=.25,above,font=\scriptsize]{plan revision}(a4.north);
+\node[above=1mm of a1.north west,anchor=south west,font=\scriptsize\bfseries]{(a) AutoML-Agent [1]};
+\node[g,below=13mm of a1](b1){CSV +\\goal};\node[g,right=of b1](b2){Supervisor /\\planner};\node[g,right=of b2](b3){Cleaning $\to$\\EDA $\to$ features};\node[g,right=of b3](b4){4 models,\\5-fold CV};\node[g,right=of b4](b5){3 plans +\\retrieval};\node[g,right=of b5](b6){Optuna\\20 trials};\node[g,right=of b6](b7){Evaluator +\\reviewer};\node[g,right=of b7](b8){Test, report,\\\texttt{/predict}};
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/8} \draw[->](b\i)--(b\j);
+\draw[->,orange](b7.south)--++(0,-3mm)-|node[pos=.25,below,font=\scriptsize]{bounded reroute}(b3.south);
+\node[above=1mm of b1.north west,anchor=south west,font=\scriptsize\bfseries]{(b) This work};
+\end{tikzpicture}
+\caption{Data flow of the paper's framework and of our implementation (drawn from the paper text and our code).}
+\end{figure*}
+
+\head{Settings} 80/20 stratified split, 5 folds, 20 trials, split and TPE seed 42 (42--46 in the five-seed study), at most 2 reroutes (3 in the base pipeline).
+
+\head{Data} Offline experiments use four CSV files (800 to 20\,000 rows after cleaning) and three seeded synthetic stress sets: pure noise (400 rows), wide (120 rows, 60 features) and a near-copy of the target (600 rows). The interface suite uses ten binary-classification CSVs. These are proxies, not the paper's 14 datasets.
+
+\head{Hardware} First runs: Windows 11 x64, Python 3.14, CPU only. Runs added in this version: Linux, CPU only, pinned library versions. The paper used eight NVIDIA A100 GPUs.
+
+\subsection{Paper-to-code mapping}
+\begin{table}[h]\centering\small\caption{Where each mechanism lives.}
+\begin{tabularx}{\columnwidth}{@{}p{3cm}Y@{}}\toprule
+Paper stage & Function (file)\\\midrule
+Manager, request check & \texttt{supervisor}, \texttt{escalate} (model.py)\\
+Planning (\S3.4) & \texttt{planning} (planning.py); \texttt{Engineer} (features.py)\\
+Data Agent (\S3.5) & \texttt{cleaning}, \texttt{eda}, \texttt{features}\\
+Model Agent (\S3.5) & \texttt{model\_selection}, \texttt{tuning}\\
+Exec.\ verification (\S3.6) & \texttt{evaluation}, \texttt{reviewer}\\
+Impl.\ verification (\S3.6) & \texttt{write\_code} retry (llm.py), \texttt{sandbox.execute}\\
+Operation Agent & \texttt{final\_test}, \texttt{report}, app.py\\
+Scores & \texttt{success\_rate}, \texttt{nps}, \texttt{cs} (scoring.py)\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Orchestration and state}
+The stages are nodes of a LangGraph \texttt{StateGraph}. A typed state carries the goal, target, task, scores, parameters, validation metrics, decisions and feedback. Intermediate tables are pickled into one folder per run. If the supervisor cannot identify the target (confidence below 0.6), the graph interrupts and asks the user. After review, a conditional edge returns to cleaning, features, model selection or evaluation, or proceeds to the final test. Each rerun records a before/after snapshot, so a revision with no effect is reported as such.
+
+\subsection{Compute adaptations and deviations}
+Unlike the paper, which searches without training and then implements the best plan, we train every candidate with cross-validation: for small tabular data this is cheap and gives measured scores instead of predicted ones. Plans are fixed preprocessing recipes, not LLM-written. One hosted model replaces the GPT-4o and Mixtral pair. Candidate code is limited to an allow-list of scikit-learn and XGBoost classes. There is no dataset retrieval: the user uploads the CSV. The web server limits uploads to 5\,MB and runs one pipeline at a time.
+
+\subsection{Reproduction commands}
+From the project root:
+{\scriptsize\begin{verbatim}
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m src.baseline_eval
+.venv\Scripts\python run_server.py
+.venv\Scripts\python scripts\run_csv_suite.py
+   --datasets-dir "..\csv test"
+.venv\Scripts\python scripts\run_ablation.py
+   data\suite\loan_default.csv:default
+   --seeds 5 --out results\ablation\study
+\end{verbatim}}
+The last command takes one \texttt{path:target} argument per dataset. \texttt{scripts/summarise\_ablation.py} then builds the tables.
+
+\section{Benchmark Reproduction}
+\subsection{Paper versus our system}
+Table 3 is \textbf{not a like-for-like comparison}: datasets, backbone, task coverage and search protocol differ.
+\begin{table}[h]\centering\small\caption{Paper (constraint-free, 14 datasets) vs.\ our runs (10 datasets). NPS is F1 in our rows.}
+\begin{tabular}{@{}lcccl@{}}\toprule
+System & SR & NPS & CS & Source\\\midrule
+AutoML-Agent & 1.000 & 0.804 & 0.902 & paper\\
+DS-Agent & 0.457 & -- & 0.394 & paper\\
+GPT-4 & 0.314 & -- & 0.266 & paper\\\midrule
+Ours, LLM, 1 seed & 1.000 & 0.503 & 0.752 & first run\\
+Ours, rules, 5 seeds & 1.000 & 0.509 & 0.754 & new code\\\bottomrule
+\end{tabular}\end{table}
+In the first row of ours, SR applies the paper's constraint-free rubric by hand (every completed run returned predictions from a local endpoint). In the second, the code computes SR with a \emph{project} rubric (completed, model saved, outputs saved, beats the dummy baseline). In the constraint-aware setting the paper reports SR 0.871, NPS 0.810 and CS 0.841. Its tabular F1 is 0.987 on Banana Quality and 0.664 on Software Defects, which shows how strongly F1 depends on the dataset. We did not run those datasets.
+
+\head{Why the gap} (i) Our suite is mostly imbalanced (6\% to about 30\% positives), which lowers F1. (ii) Plans and candidates are few and fixed. (iii) Our SR is measured on an easier tabular harness with a trusted fallback, so SR 1.000 does not show parity.
+
+\subsection{Ten-dataset results}
+Table 4 is the first LLM-enabled run, made before planning was added. Table 5 is the new five-seed study in rule mode. They differ in code and mode, so they should not be read as a before/after test.
+\begin{table}[h]\centering\small\caption{First run: untouched test set, LLM enabled. Logistic regression won on all ten. Maj.\ = majority-class accuracy.}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Dataset & AUC & F1 & Acc. & Maj.\\\midrule
+Credit-card fraud & 0.883 & 0.409 & 0.912 & 0.939\\
+Diabetes risk & 0.833 & 0.492 & 0.844 & 0.851\\
+Employee attrition & 0.785 & 0.456 & 0.781 & 0.838\\
+Heart disease & 0.804 & 0.534 & 0.752 & 0.780\\
+Hotel cancellation & 0.805 & 0.616 & 0.733 & 0.699\\
+Insurance claim & 0.812 & 0.514 & 0.807 & 0.828\\
+Loan default & 0.839 & 0.539 & 0.810 & 0.818\\
+Machine failure & 0.859 & 0.468 & 0.883 & 0.900\\
+Marketing response & 0.800 & 0.441 & 0.839 & 0.861\\
+Student dropout & 0.834 & 0.563 & 0.778 & 0.796\\\midrule
+Mean & 0.825 & 0.503 & 0.814 & 0.831\\\bottomrule
+\end{tabular}\end{table}
+\begin{table}[h]\centering\footnotesize\caption{New code, 3 plans with retrieval, mean $\pm$ standard deviation over seeds 42--46, rule mode. Logistic regression won in all 150 runs of the study.}
+\begin{tabular}{@{}l@{\hskip 4pt}c@{\hskip 4pt}c@{\hskip 4pt}c@{\hskip 4pt}c@{}}\toprule
+Dataset & AUC & F1 & Prec. & Rec.\\\midrule
+Credit-card fraud & 0.871 $\pm$ 0.017 & 0.417 $\pm$ 0.028 & 0.366 & 0.486\\
+Diabetes risk & 0.853 $\pm$ 0.011 & 0.532 $\pm$ 0.023 & 0.501 & 0.568\\
+Employee attrition & 0.786 $\pm$ 0.010 & 0.456 $\pm$ 0.010 & 0.391 & 0.551\\
+Heart disease & 0.804 $\pm$ 0.007 & 0.541 $\pm$ 0.006 & 0.459 & 0.660\\
+Hotel cancellation & 0.803 $\pm$ 0.006 & 0.613 $\pm$ 0.007 & 0.549 & 0.694\\
+Insurance claim & 0.804 $\pm$ 0.009 & 0.500 $\pm$ 0.013 & 0.447 & 0.567\\
+Loan default & 0.835 $\pm$ 0.004 & 0.542 $\pm$ 0.007 & 0.482 & 0.620\\
+Machine failure & 0.859 $\pm$ 0.010 & 0.481 $\pm$ 0.025 & 0.427 & 0.551\\
+Marketing response & 0.802 $\pm$ 0.014 & 0.443 $\pm$ 0.018 & 0.418 & 0.473\\
+Student dropout & 0.834 $\pm$ 0.011 & 0.561 $\pm$ 0.018 & 0.483 & 0.672\\
+\midrule
+Mean & 0.825 & 0.509 & 0.452 & 0.584\\
+\bottomrule
+\end{tabular}\end{table}
+In the first run, mean wall time was 55.5\,s per dataset (42.5 to 90.8\,s); stage times are in Table 6. The paper reports about 525\,s and 0.30 USD per model search; we did not record token cost. Each dataset also had 25 unlabeled prediction rows, so no external test metric can be computed from them.
+\begin{table}[h]\centering\small\caption{Stage times over the ten first-run datasets (seconds).}
+\begin{tabular}{@{}lccc@{}}\toprule
+Stage & Mean & Min & Max\\\midrule
+Model selection (LLM code + CV) & 28.29 & 19.12 & 58.82\\
+Cleaning (LLM code + sandbox) & 8.59 & 3.07 & 44.02\\
+Tuning & 6.85 & 5.88 & 8.24\\
+Validation & 4.86 & 4.33 & 6.27\\
+Final test & 2.10 & 1.88 & 2.69\\
+EDA & 1.71 & 1.31 & 2.19\\
+Report, narrative, other & 1.76 & -- & --\\\bottomrule
+\end{tabular}\end{table}
+\head{New code with the LLM} So far one dataset has finished in an LLM-enabled suite run with the new code (credit-card fraud). The planner chose class weights (CV 0.8603 against 0.8580), and the test metrics equalled those of the previous day's LLM run (ROC-AUC 0.8865, F1 0.420). That run is a separate one from Table 4.
+
+\subsection{Verification of reproducibility}
+The unit tests passed with the new code, and all 35 offline before/after and ablation runs were run again. Their values replace those of the earlier version of this report, because the default models no longer use class weights and a planning step was added.
+
+\subsection{Ablation}
+\head{Offline variants} These runs made no LLM call (Table 7).
+\begin{table}[h]\centering\small\caption{Test F1 by variant (all on the upgraded pipeline).}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Dataset & Full & No tune & No thr. & No leak\\\midrule
+customer churn & 0.565 & 0.579 & 0.623 & 0.565\\
+churn train & 0.676 & 0.675 & 0.623 & 0.676\\
+loan default & 0.539 & 0.539 & 0.438 & 0.539\\
+heart disease & 0.534 & 0.533 & 0.435 & 0.534\\
+noise & 0.633 & 0.633 & 0.554 & 0.633\\
+wide & 0.645 & 0.645 & 0.643 & 0.645\\
+leaky & 0.645 & 0.741 & 0.645 & 1.000*\\\bottomrule
+\end{tabular}\par\footnotesize *Invalid: the model reads the leaked column (AUC 1.0).\end{table}
+\emph{Leakage filter:} removing it gives a perfect but false score on the leaky set; with it, ROC-AUC is 0.737. \emph{Tuning:} test ROC-AUC changes by at most 0.003. F1 changes little except on customer churn (lower with tuning) and the leaky set (0.645 with tuning, 0.741 without). \emph{Threshold search:} compared with a fixed 0.5, F1 is higher with search on five of seven sets, lower on customer churn and equal on the leaky set. Fixed 0.5 gives equal or higher accuracy on all seven. Without class weights the search matters more: F1 falls from 0.539 to 0.438 on loan default without it.
+
+\head{Planning and retrieval} Table 8 compares the three variants over ten datasets and five seeds.
+\begin{table}[h]\centering\footnotesize\caption{Planning study, means of 50 runs per row. Seconds were measured with two runs in parallel.}
+\begin{tabular}{@{}l@{\hskip 4pt}c@{\hskip 4pt}c@{\hskip 4pt}c@{\hskip 4pt}c@{\hskip 4pt}c@{}}\toprule
+Variant & AUC & F1 & Prec. & CS & Sec.\\\midrule
+One plan & 0.8249 & 0.5081 & 0.451 & 0.7541 & 62\\
+3 plans, no retr. & 0.8252 & 0.5086 & 0.452 & 0.7543 & 90\\
+3 plans + retr. & 0.8252 & 0.5086 & 0.452 & 0.7543 & 129\\
+\bottomrule
+\end{tabular}\end{table}
+The differences are far smaller than the variation between seeds. Class weights were chosen in 5 of 50 runs with retrieval, all on credit-card fraud; engineered features and indicators were never chosen. SR was 1.000 in every run, so it does not separate the variants. Retrieval changed which plans were tried but not any test result, and more plans cost more time.
+
+\section{Critical Analysis}
+\subsection{Strengths}
+\begin{itemize}
+\item \textbf{Grounding:} reported metrics and data-question answers are computed by Python. The narrative is discarded if it contains a decimal not present in the results.
+\item \textbf{Leakage control:} filtering, feature engineering and preprocessing are fitted inside folds, and the test set is not used for any decision.
+\item \textbf{Efficiency:} no GPU and no VRAM; peak memory in the offline runs was 434 to 565\,MB, and they took 15 to 102\,s each.
+\item \textbf{Repair:} saved cleaning code for heart disease from the first run shows the model revising after a ``lost the target or too many rows'' rejection.
+\item \textbf{Paper strengths:} diverse retrieved plans, training-free search and three verification gates give high reported SR.
+\end{itemize}
+
+\subsection{Weaknesses and concrete failures}
+\head{F1 pipeline crash} In the first suite run, three of ten datasets (hotel cancellation, insurance claim, marketing response) failed with ``numpy boolean subtract \dots\ is not supported''. Their targets are boolean and the EDA histogram could not handle them. We reproduced the error with a three-value boolean series.
+
+\head{F2 Accuracy below majority} In the first run, nine of ten models were less accurate than always predicting the majority class. For fraud, the F1-optimal threshold 0.15 gave 122 true positives, 231 false positives and 121 missed frauds (Fig.\ 2). The reviewer still approved, because it judges ROC-AUC, not the operating point or its business cost.
+
+\head{F3 Noise accepted} On labels unrelated to the features, validation ROC-AUC 0.528 passed the baseline margin $0.5+0.02$. The model was only warned (test accuracy 0.463), not rejected. A fixed margin ignores sampling uncertainty.
+
+\head{F4 Harmful correction} On the wide set the reviewer replaced gradient boosting with logistic regression because of the gap rule, without checking that the replacement validated as well. This persists in the new code (\S5.3).
+
+\head{F5 Non-determinism} LLM-written estimators have no \texttt{random\_state}. Random-forest CV scores changed between two first-run suites (fraud: 0.8164 to 0.8192). Final metrics stayed identical because logistic regression won. Class weights now come from the planning step.
+
+\head{F6 Edge cases} The leakage filter only checks numeric columns with linear correlation, so a categorical or non-linear leak passes. Generated cleaning code maps yes/no with a dictionary, which would silently turn unexpected spellings into missing values.
+
+\head{F7 Weak generated narrative} The narrative step accepts any text whose decimals appear in the results. For heart disease it wrote that the top features influence the prediction with ``age with a value of 0.0976'': the number is a permutation importance, not an effect size or a value of age. Number checking prevents invented decimals but not wrong interpretation.
+
+\head{F8 Planning adds cost, not accuracy} The added plans did not improve results (Table 8). Fixed preprocessing recipes on these data give little for retrieval to choose between.
+
+
+\subsection{Qualitative inspection}
+\texttt{notebooks/demo.ipynb} runs the pipeline, asks data questions, predicts new rows, and checks refusals for ``What will the weather be tomorrow?'', ``Who is the president of France?'' and ``should we raise fees next month?''. It also asks ``What is the average charges?'', which matches two columns and should trigger a clarification. Figure 4 shows the correlation view used to spot leakage and redundant inputs; it covers numeric columns only, which is the same blind spot as the filter.
+
+\head{Latency and cost} In the first fraud run, model selection (19.1\,s) and tuning (6.6\,s) were the largest stages. LLM use adds network dependence, rate limits, and sends column names and sample rows to a third party. For the paper, planning is the main time cost, it relies on a closed model, and SR under constraints drops to 0.871.
+
+\subsection{Design trade-offs: what changes if a setting changes}
+\begin{table}[h]\centering\footnotesize\caption{Effect of key hyperparameters. ``Expected'' rows were not measured.}
+\begin{tabularx}{\columnwidth}{@{}p{2cm}Yp{1.4cm}@{}}\toprule
+Setting & Consequence of changing it & Evidence\\\midrule
+Leakage cut 0.98 & Disabled: leaked column gives AUC 1.0. Lower: risks removing real signal. & measured / expected\\
+Trials 20 & 0: faster; F1 on leaky rises from 0.645 to 0.741. & measured\\
+Threshold grid & Fixed 0.5: F1 lower on 5 of 7, higher on 1. & measured\\
+Plans 3 & 1: about half the time, F1 lower by 0.0005. & measured\\
+Gap limit 0.15 & Lower: more switches to the simple model, as in F4. & expected\\
+Margin 0.02 & Higher: would reject the noise model (0.528) from about 0.03. & arithmetic\\
+CV folds 5 & More folds: more training time; small sets stay noisy. & expected\\
+Minimum class count 8 & Lower: folds may contain very few positives. & expected\\
+Temperature 0 & Higher: more varied generated code. & expected\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Threats to validity}
+The planning study uses five seeds, but the offline variants and the LLM run use one seed and one holdout split, so differences of a few thousandths there are not meaningful. The study ran in rule mode and outside Docker, so it says nothing about LLM-written code. The provenance of the ten suite CSVs is not documented in the repository, so those scores cannot be compared with published baselines. Peak memory is resident memory of the local processes and excludes the hosted model. The saved suite records do not report how many LLM calls failed and fell back to default code.
+
+Figure 3 gives a second view of the operating-point problem. In the first run the heart-disease threshold was 0.26: recall reached 0.647, but precision was 0.455 and accuracy (0.752) was below the majority rate (0.780). Whether this is acceptable depends on the cost of a missed case against a false alarm, which the goal text does not specify and the reviewer does not ask.
+
+\begin{figure*}[t]\centering\includegraphics[width=.62\textwidth]{fig2.png}
+\caption{Failure example F2: credit-card fraud diagnostics from the first run (confusion matrix, ROC and precision--recall curves).}
+\vspace{4pt}
+\includegraphics[width=.62\textwidth]{fig4.png}
+\caption{Heart-disease diagnostics from the first run.}\end{figure*}
+\begin{figure}[h]\centering\includegraphics[width=.62\columnwidth]{fig3.png}
+\caption{Numeric correlation matrix from the first credit-card fraud run.}\end{figure}
+
+
+
+\section{Proposed Amelioration and Proof}
+\subsection{A1: tool-based answering (main improvement)}
+\head{Flaw} The keyword baseline for questions about a run often picks the wrong analysis or refuses valid questions. It answered ``What are the most common contract types?'' with a churn comparison, and refused ``Find unusual observations''.
+
+\head{Fix} A validated tool path: a tool and columns are selected (by Qwen when configured, else rules), arguments are checked against the schema, and Python computes every number. Ambiguous column names trigger a clarification.
+
+\head{Limit} The questions were written by the developer of the tool, so 1.000 is not evidence of general accuracy. An independent, separately reviewed question set has not been run. These timings exclude any LLM call.
+\begin{table}[h]\centering\small\caption{Before vs.\ after on 15 development questions (rule mode). 95\% Wilson intervals.}
+\begin{tabular}{@{}lcc@{}}\toprule
+Metric & Keyword & Tool-based\\\midrule
+Correct tool & 0.400 [.20, .64] & 1.000 [.80, 1.0]\\
+Correct answer & 0.467 [.25, .70] & 1.000 [.80, 1.0]\\
+Unanswerable answered & 0.000 & 0.000\\
+Latency per question & 2\,ms & 4\,ms\\
+VRAM & none & none\\\bottomrule
+\end{tabular}\end{table}
+\head{Why it works} The baseline maps words in the question to a fixed set of answer templates. The tool path separates two decisions: \emph{which} computation to run, which may use the LLM, and \emph{what the numbers are}, which never does. Invalid tool or column choices are rejected before execution, and unsupported questions are refused. The largest gains were on missing-value, outlier, row-count, group-comparison and feature-importance questions, which the keyword rules mishandled.
+
+\subsection{A2: boolean-safe EDA (robustness)}
+Casting boolean columns to \texttt{int8} for plotting only (the modelling data is unchanged) removes F1.
+\begin{table}[h]\centering\small\caption{Before vs.\ after the fix.}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Run 15:55 & Run 16:11\\\midrule
+Completed datasets & 7/10 & 10/10\\
+Completion rate & 0.70 & 1.00\\
+Time on 3 affected sets & 6--10\,s (crash) & 43--58\,s\\
+VRAM & none & none\\\bottomrule
+\end{tabular}\end{table}
+The other seven datasets had identical test metrics in both runs. LLM code is regenerated in each run, so this is not a perfectly controlled comparison, but the error itself is deterministic. This extends our interface; it is not a change to the paper's method.
+
+\subsection{A3: planner, evaluator, reviewer (negative result)}
+We added an explicit plan, the dummy-baseline and gap checks, and a reviewer that can revise or reject. The relevant decision in \texttt{amelioration.py} is:
+{\footnotesize\begin{verbatim}
+simple = next(iter(candidates(task)))
+if gap > 0.15 and best != simple:
+    best = simple  # score not checked
+\end{verbatim}}
+All four real datasets and the leaky set gave identical test metrics (Table 12). The wide test set has only 24 rows, so its ROC-AUC is very noisy, but the CV drop (0.707 to 0.542) already shows the switch was poor. \textbf{We do not claim this upgrade improves quality.}
+\begin{table}[h]\centering\footnotesize\caption{Base vs.\ upgraded pipeline on all seven offline datasets (base / upgraded). No VRAM is used.}
+\begin{tabular}{@{}l@{\hskip 3pt}c@{\hskip 3pt}c@{\hskip 3pt}c@{\hskip 3pt}c@{}}\toprule
+Dataset & ROC-AUC & F1 & Seconds & Peak MB\\\midrule
+customer churn & 0.810/0.810 & 0.565/0.565 & 20.6/20.0 & 436/436\\
+churn train & 0.812/0.812 & 0.676/0.676 & 102/96 & 527/565\\
+loan default & 0.839/0.839 & 0.539/0.539 & 95/96 & 499/498\\
+heart disease & 0.804/0.804 & 0.534/0.534 & 83/87 & 505/500\\
+noise & 0.555/0.561 & 0.625/0.633 & 82/88 & 455/455\\
+wide & 0.839/0.476 & 0.815/0.645 & 44/47 & 474/474\\
+leaky & 0.737/0.737 & 0.645/0.645 & 17/17 & 439/438\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{A4: retrieval-augmented planning (negative result)}
+\head{Flaw} The first version followed one fixed list of steps, the largest gap to the paper.
+
+\head{Fix} Five preprocessing plans, three compared per run, ranked by retrieval from local notes and past cases.
+
+\head{Result} Over 50 runs per variant, F1 rose from 0.5081 (one plan) to 0.5086 (three plans), and retrieval added nothing (Table 8). \textbf{We do not claim an improvement.}
+
+\head{Next steps (not implemented or tested)} LLM-written plans and web retrieval; accept a simpler model only if its CV score is within one standard error of the current one; reject noise with a permutation test instead of a fixed margin; repeat the study with the LLM enabled and inside Docker.
+
+\section{Conclusion}
+\head{Takeaways} (1) Fold-local leakage filtering mattered more than tuning. (2) A verifier needs a criterion for \emph{whether its correction helps}; otherwise it can damage a good model. (3) Simple type handling decided whether 30\% of the suite ran at all. (4) ROC-AUC approval can hide a poor operating point. (5) Adding simplified retrieval and multiple plans did not improve accuracy on these data. LLM-written plans, web retrieval and parallel agents remain future work.
+
+\section*{References}
+[1] P. Trirat, W. Jeong and S. J. Hwang. AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML. \emph{ICML}, PMLR 267, 2025. arXiv:2410.02958.
+\end{document}
