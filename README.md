@@ -1,5 +1,5 @@
 # AutoML-Agent Research Reproduction
-
+team: benlakhal ibtissem
 This repository is being developed around the ICML 2025 paper **“AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML”** by Trirat, Jeong, and Hwang.
 
 > **Reproduction status:** Treat this as an ongoing reproduction. The existence of a module or UI does not prove that the corresponding paper mechanism has been faithfully reproduced. See [`docs/13_PAPER_TO_CODE_MAP.md`](docs/13_PAPER_TO_CODE_MAP.md) and [`docs/REPRODUCTION_REPORT.md`](docs/REPRODUCTION_REPORT.md).
