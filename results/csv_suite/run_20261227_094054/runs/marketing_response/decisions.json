@@ -1,0 +1,44 @@
+[
+  {
+    "before": {
+      "data_hash": 2482022214703182668,
+      "rows": 20000,
+      "features": [
+        "age",
+        "channel",
+        "annual_income",
+        "past_purchases",
+        "days_since_last_purchase",
+        "avg_order_value",
+        "email_open_rate",
+        "loyalty_member",
+        "discount_offered_pct"
+      ],
+      "models": [
+        "gradient_boosting",
+        "logistic_regression",
+        "random_forest",
+        "xgboost"
+      ],
+      "validation": {
+        "accuracy": 0.8224,
+        "f1": 0.4426,
+        "precision": 0.3923,
+        "recall": 0.5077,
+        "roc_auc": 0.7947
+      }
+    },
+    "effect": "none (no rerun)",
+    "round": 1,
+    "verdict": "approve",
+    "next": "final_test",
+    "reason": "no new fixable problem; proceed to the final test",
+    "validation": {
+      "accuracy": 0.8224,
+      "f1": 0.4426,
+      "precision": 0.3923,
+      "recall": 0.5077,
+      "roc_auc": 0.7947
+    }
+  }
+]

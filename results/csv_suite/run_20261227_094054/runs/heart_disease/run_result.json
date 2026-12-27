@@ -1,0 +1,418 @@
+{
+  "id": "e97897045f19",
+  "name": "heart_disease_train.csv",
+  "goal": "Predict whether a patient has heart disease using clinical and lifestyle features. Target column: heart_disease.",
+  "profile": [
+    [
+      "patient_id",
+      "object",
+      0,
+      20000,
+      "PT00001"
+    ],
+    [
+      "age",
+      "int64",
+      0,
+      61,
+      "45"
+    ],
+    [
+      "sex",
+      "object",
+      0,
+      2,
+      "female"
+    ],
+    [
+      "chest_pain_type",
+      "object",
+      0,
+      4,
+      "atypical"
+    ],
+    [
+      "resting_bp",
+      "int64",
+      0,
+      104,
+      "123"
+    ],
+    [
+      "cholesterol",
+      "float64",
+      963,
+      271,
+      "274.0"
+    ],
+    [
+      "max_heart_rate",
+      "float64",
+      611,
+      134,
+      "147.0"
+    ],
+    [
+      "bmi",
+      "float64",
+      210,
+      258,
+      "32.8"
+    ],
+    [
+      "smoker",
+      "object",
+      0,
+      2,
+      "no"
+    ],
+    [
+      "diabetic",
+      "object",
+      0,
+      2,
+      "yes"
+    ],
+    [
+      "exercise_days_per_week",
+      "int64",
+      0,
+      8,
+      "4"
+    ],
+    [
+      "heart_disease",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'heart_disease'",
+    "planner: plan: classification on 'heart_disease'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'cholesterol': 963, 'max_heart_rate': 611, 'bmi': 210}",
+    "features: dropped ids ['patient_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'logistic_regression': 0.8016, 'random_forest': 0.7719, 'gradient_boosting': 0.7921, 'xgboost': 0.759} -> logistic_regression",
+    "planning: 5 items retrieved; standard=0.8016, balanced=0.8015, indicator=0.8016 -> standard / logistic_regression",
+    "tuning: {'C': 0.0745934328572655}",
+    "evaluation: validation (development data only, thresholds per fold [0.26, 0.26, 0.28, 0.26, 0.26]): {'accuracy': 0.7546, 'f1': 0.5409, 'precision': 0.4591, 'recall': 0.6582, 'roc_auc': 0.8013}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.802, 'train': 0.803, 'beats_baseline': 1.0, 'gap': 0.001}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.752, 'precision': 0.4548, 'recall': 0.6473, 'f1': 0.5343, 'roc_auc': 0.8037, 'threshold': 0.26, 'baseline_accuracy': 0.7802}",
+    "narrative: The logistic_regression model achieved an accuracy of 0.752, which is lower than the baseline_accuracy of 0.7802. Despite this, the model demonstrated a roc_auc of 0.8037 and an f1 score of 0.5343. The top features influencing the prediction were age with a value of 0.0976 and max_heart_rate with a value of 0.0473. Reviewer feedback indicated no new fixable problem, so the process proceeds to the final test.",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "patient_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "age",
+      "potential outliers",
+      62,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "resting_bp",
+      "potential outliers",
+      59,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "cholesterol",
+      "missing values",
+      963,
+      4.8,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "cholesterol",
+      "potential outliers",
+      63,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "max_heart_rate",
+      "missing values",
+      611,
+      3.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "max_heart_rate",
+      "potential outliers",
+      64,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "bmi",
+      "missing values",
+      210,
+      1.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "bmi",
+      "potential outliers",
+      55,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "exercise_days_per_week",
+      "potential outliers",
+      281,
+      1.4,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-27 09:46",
+  "status": "completed",
+  "target": "heart_disease",
+  "task": "classification",
+  "best": "logistic_regression",
+  "scores": {
+    "logistic_regression": 0.8015861862663115,
+    "random_forest": 0.7713782892785171,
+    "gradient_boosting": 0.7920848329168401,
+    "xgboost": 0.758987759555624
+  },
+  "metrics": {
+    "accuracy": 0.752,
+    "precision": 0.4548,
+    "recall": 0.6473,
+    "f1": 0.5343,
+    "roc_auc": 0.8037,
+    "threshold": 0.26,
+    "baseline_accuracy": 0.7802
+  },
+  "narrative": "The logistic_regression model achieved an accuracy of 0.752, which is lower than the baseline_accuracy of 0.7802. Despite this, the model demonstrated a roc_auc of 0.8037 and an f1 score of 0.5343. The top features influencing the prediction were age with a value of 0.0976 and max_heart_rate with a value of 0.0473. Reviewer feedback indicated no new fixable problem, so the process proceeds to the final test.",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.8015875672448043,
+    "train": 0.8028594288600281,
+    "beats_baseline": true,
+    "gap": 0.001271861615223857
+  },
+  "params": {
+    "C": 0.0745934328572655
+  },
+  "plan": {
+    "target": "heart_disease",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "no",
+      15607
+    ],
+    [
+      "yes",
+      4393
+    ]
+  ],
+  "importance": {
+    "age": 0.0976,
+    "max_heart_rate": 0.0473,
+    "chest_pain_type": 0.0432,
+    "smoker": 0.0264,
+    "diabetic": 0.0261,
+    "cholesterol": 0.0173,
+    "sex": 0.0143,
+    "bmi": 0.0136
+  },
+  "validation": {
+    "accuracy": 0.7546,
+    "f1": 0.5409,
+    "precision": 0.4591,
+    "recall": 0.6582,
+    "roc_auc": 0.8013
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 1606674442772647747,
+        "rows": 20000,
+        "features": [
+          "age",
+          "sex",
+          "chest_pain_type",
+          "resting_bp",
+          "cholesterol",
+          "max_heart_rate",
+          "bmi",
+          "smoker",
+          "diabetic",
+          "exercise_days_per_week"
+        ],
+        "models": [
+          "gradient_boosting",
+          "logistic_regression",
+          "random_forest",
+          "xgboost"
+        ],
+        "validation": {
+          "accuracy": 0.7546,
+          "f1": 0.5409,
+          "precision": 0.4591,
+          "recall": 0.6582,
+          "roc_auc": 0.8013
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.7546,
+        "f1": 0.5409,
+        "precision": 0.4591,
+        "recall": 0.6582,
+        "roc_auc": 0.8013
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with heart_disease = yes: 22%.",
+        "age (clear difference between groups):",
+        "  25 to 46: 10% (5107 rows)",
+        "  47 to 54: 18% (5284 rows)",
+        "  55 to 61: 24% (4664 rows)",
+        "  62 to 85: 36% (4945 rows)",
+        "chest_pain_type (clear difference between groups):",
+        "  atypical: 23% (5092 rows)",
+        "  non_anginal: 18% (4866 rows)",
+        "  none: 14% (4996 rows)",
+        "  typical: 33% (5046 rows)",
+        "max_heart_rate (clear difference between groups):",
+        "  70 to 133: 31% (4883 rows)",
+        "  134 to 148: 24% (5006 rows)",
+        "  149 to 163: 20% (4810 rows)",
+        "  164 to 205: 13% (4690 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'heart_disease' cases in the test data, the model found 65%.",
+        "Of the cases it flagged, 45% were correct.",
+        "Overall it was right 75% of the time; always guessing the common answer gives 78%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Class counts: {'no': 15607, 'yes': 4393}. Test confusion matrix (rows actual, columns predicted): [[2439, 682], [310, 569]].",
+    "Recall is 569 of 879 positive test cases. Average precision (area under the precision-recall curve): 0.554."
+  ],
+  "inputs": {
+    "age": "number",
+    "sex": "text",
+    "chest_pain_type": "text",
+    "resting_bp": "number",
+    "cholesterol": "number",
+    "max_heart_rate": "number",
+    "bmi": "number",
+    "smoker": "text",
+    "diabetic": "text",
+    "exercise_days_per_week": "number"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.14
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 13.58
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 1.48
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.02
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 43.87
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 27.74
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 6.84
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 4.92
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.05
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 2.03
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.47
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 1.01
+    }
+  ]
+}

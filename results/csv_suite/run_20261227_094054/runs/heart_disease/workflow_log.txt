@@ -1,0 +1,14 @@
+supervisor: classification on 'heart_disease'
+planner: plan: classification on 'heart_disease'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'cholesterol': 963, 'max_heart_rate': 611, 'bmi': 210}
+features: dropped ids ['patient_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'logistic_regression': 0.8016, 'random_forest': 0.7719, 'gradient_boosting': 0.7921, 'xgboost': 0.759} -> logistic_regression
+planning: 5 items retrieved; standard=0.8016, balanced=0.8015, indicator=0.8016 -> standard / logistic_regression
+tuning: {'C': 0.0745934328572655}
+evaluation: validation (development data only, thresholds per fold [0.26, 0.26, 0.28, 0.26, 0.26]): {'accuracy': 0.7546, 'f1': 0.5409, 'precision': 0.4591, 'recall': 0.6582, 'roc_auc': 0.8013}
+evaluator: {'baseline': 0.5, 'validation': 0.802, 'train': 0.803, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.752, 'precision': 0.4548, 'recall': 0.6473, 'f1': 0.5343, 'roc_auc': 0.8037, 'threshold': 0.26, 'baseline_accuracy': 0.7802}
+narrative: The logistic_regression model achieved an accuracy of 0.752, which is lower than the baseline_accuracy of 0.7802. Despite this, the model demonstrated a roc_auc of 0.8037 and an f1 score of 0.5343. The top features influencing the prediction were age with a value of 0.0976 and max_heart_rate with a value of 0.0473. Reviewer feedback indicated no new fixable problem, so the process proceeds to the final test.
+report: saved report.pdf

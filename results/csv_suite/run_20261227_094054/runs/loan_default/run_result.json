@@ -1,0 +1,412 @@
+{
+  "id": "5260914ee358",
+  "name": "loan_default_train.csv",
+  "goal": "Predict whether a loan applicant will default using financial and applicant characteristics. Target column: default.",
+  "profile": [
+    [
+      "application_id",
+      "object",
+      0,
+      20000,
+      "LN00001"
+    ],
+    [
+      "age",
+      "int64",
+      0,
+      50,
+      "27"
+    ],
+    [
+      "annual_income",
+      "int64",
+      0,
+      16775,
+      "39038"
+    ],
+    [
+      "loan_amount",
+      "int64",
+      0,
+      13692,
+      "24710"
+    ],
+    [
+      "loan_purpose",
+      "object",
+      0,
+      5,
+      "personal"
+    ],
+    [
+      "credit_score",
+      "float64",
+      945,
+      428,
+      "731.0"
+    ],
+    [
+      "debt_to_income",
+      "float64",
+      612,
+      76,
+      "0.27"
+    ],
+    [
+      "employment_years",
+      "float64",
+      210,
+      32,
+      "3.0"
+    ],
+    [
+      "previous_defaults",
+      "int64",
+      0,
+      6,
+      "0"
+    ],
+    [
+      "home_ownership",
+      "object",
+      0,
+      3,
+      "mortgage"
+    ],
+    [
+      "default",
+      "object",
+      0,
+      2,
+      "yes"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'default'",
+    "planner: plan: classification on 'default'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'credit_score': 945, 'debt_to_income': 612, 'employment_years': 210}",
+    "features: dropped ids ['application_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'logistic_regression': 0.8384, 'random_forest': 0.8138, 'gradient_boosting': 0.8295, 'xgboost': 0.7999} -> logistic_regression",
+    "planning: 5 items retrieved; standard=0.8384, balanced=0.8384, indicator=0.8388 -> standard / logistic_regression",
+    "tuning: {'C': 0.1152321528294806}",
+    "evaluation: validation (development data only, thresholds per fold [0.27, 0.27, 0.28, 0.27, 0.28]): {'accuracy': 0.8154, 'f1': 0.5517, 'precision': 0.4942, 'recall': 0.6245, 'roc_auc': 0.8385}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.838, 'train': 0.839, 'beats_baseline': 1.0, 'gap': 0.001}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.81, 'precision': 0.4826, 'recall': 0.6099, 'f1': 0.5388, 'roc_auc': 0.8387, 'threshold': 0.28, 'baseline_accuracy': 0.818}",
+    "narrative: The logistic_regression model achieved an accuracy of 0.81, which is slightly lower than the baseline_accuracy of 0.818. It recorded a precision of 0.4826 and a recall of 0.6099, resulting in an f1 score of 0.5388. The model's discriminative ability is indicated by a roc_auc of 0.8387, with a threshold set at 0.28. The most influential feature was credit_score with a value of 0.1453, followed by previous_defaults at 0.0578.",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "application_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "annual_income",
+      "potential outliers",
+      66,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "loan_amount",
+      "potential outliers",
+      59,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "credit_score",
+      "missing values",
+      945,
+      4.7,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "credit_score",
+      "potential outliers",
+      58,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "debt_to_income",
+      "missing values",
+      612,
+      3.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "debt_to_income",
+      "potential outliers",
+      57,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "employment_years",
+      "missing values",
+      210,
+      1.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "employment_years",
+      "potential outliers",
+      47,
+      0.2,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "previous_defaults",
+      "potential outliers",
+      4487,
+      22.4,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-27 09:50",
+  "status": "completed",
+  "target": "default",
+  "task": "classification",
+  "best": "logistic_regression",
+  "scores": {
+    "logistic_regression": 0.8383905520656677,
+    "random_forest": 0.8130254802881929,
+    "gradient_boosting": 0.8295053307682414,
+    "xgboost": 0.7998668821569255
+  },
+  "metrics": {
+    "accuracy": 0.81,
+    "precision": 0.4826,
+    "recall": 0.6099,
+    "f1": 0.5388,
+    "roc_auc": 0.8387,
+    "threshold": 0.28,
+    "baseline_accuracy": 0.818
+  },
+  "narrative": "The logistic_regression model achieved an accuracy of 0.81, which is slightly lower than the baseline_accuracy of 0.818. It recorded a precision of 0.4826 and a recall of 0.6099, resulting in an f1 score of 0.5388. The model's discriminative ability is indicated by a roc_auc of 0.8387, with a threshold set at 0.28. The most influential feature was credit_score with a value of 0.1453, followed by previous_defaults at 0.0578.",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.8383983201296905,
+    "train": 0.839187665471876,
+    "beats_baseline": true,
+    "gap": 0.0007893453421854435
+  },
+  "params": {
+    "C": 0.1152321528294806
+  },
+  "plan": {
+    "target": "default",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "no",
+      16361
+    ],
+    [
+      "yes",
+      3639
+    ]
+  ],
+  "importance": {
+    "credit_score": 0.1453,
+    "previous_defaults": 0.0578,
+    "annual_income": 0.0505,
+    "debt_to_income": 0.0406,
+    "loan_amount": 0.0307,
+    "loan_purpose": 0.0104,
+    "home_ownership": 0.0076,
+    "employment_years": 0.0063
+  },
+  "validation": {
+    "accuracy": 0.8154,
+    "f1": 0.5517,
+    "precision": 0.4942,
+    "recall": 0.6245,
+    "roc_auc": 0.8385
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 6602753581084788664,
+        "rows": 20000,
+        "features": [
+          "age",
+          "annual_income",
+          "loan_amount",
+          "loan_purpose",
+          "credit_score",
+          "debt_to_income",
+          "employment_years",
+          "previous_defaults",
+          "home_ownership"
+        ],
+        "models": [
+          "gradient_boosting",
+          "logistic_regression",
+          "random_forest",
+          "xgboost"
+        ],
+        "validation": {
+          "accuracy": 0.8154,
+          "f1": 0.5517,
+          "precision": 0.4942,
+          "recall": 0.6245,
+          "roc_auc": 0.8385
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.8154,
+        "f1": 0.5517,
+        "precision": 0.4942,
+        "recall": 0.6245,
+        "roc_auc": 0.8385
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with default = yes: 18%.",
+        "previous_defaults (clear difference between groups):",
+        "  0: 14% (15513 rows)",
+        "  1: 29% (3966 rows)",
+        "  2: 51% (480 rows)",
+        "  3: 70% (37 rows)",
+        "  4: 67% (3 rows, too few to trust)",
+        "  5: 100% (1 rows, too few to trust)",
+        "credit_score (clear difference between groups):",
+        "  383 to 609: 36% (4764 rows)",
+        "  610 to 660: 20% (4788 rows)",
+        "  661 to 711: 12% (4783 rows)",
+        "  712 to 850: 5% (4720 rows)",
+        "debt_to_income (clear difference between groups):",
+        "  0.02 to 0.24: 10% (5216 rows)",
+        "  0.25 to 0.32: 16% (4921 rows)",
+        "  0.33 to 0.4: 20% (4717 rows)",
+        "  0.41 to 0.79: 27% (4534 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'default' cases in the test data, the model found 61%.",
+        "Of the cases it flagged, 48% were correct.",
+        "Overall it was right 81% of the time; always guessing the common answer gives 82%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Imbalanced classes: judge recall and precision, not accuracy.",
+    "Class counts: {'no': 16361, 'yes': 3639}. Test confusion matrix (rows actual, columns predicted): [[2796, 476], [284, 444]].",
+    "Recall is 444 of 728 positive test cases. Average precision (area under the precision-recall curve): 0.567."
+  ],
+  "inputs": {
+    "age": "number",
+    "annual_income": "number",
+    "loan_amount": "number",
+    "loan_purpose": "text",
+    "credit_score": "number",
+    "debt_to_income": "number",
+    "employment_years": "number",
+    "previous_defaults": "number",
+    "home_ownership": "text"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.09
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 10.68
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 1.43
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.02
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 22.39
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 29.1
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 6.54
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 4.51
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.05
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 1.97
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.45
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 0.97
+    }
+  ]
+}

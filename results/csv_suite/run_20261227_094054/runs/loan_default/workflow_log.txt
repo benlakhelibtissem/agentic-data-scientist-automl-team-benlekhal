@@ -1,0 +1,14 @@
+supervisor: classification on 'default'
+planner: plan: classification on 'default'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'credit_score': 945, 'debt_to_income': 612, 'employment_years': 210}
+features: dropped ids ['application_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'logistic_regression': 0.8384, 'random_forest': 0.8138, 'gradient_boosting': 0.8295, 'xgboost': 0.7999} -> logistic_regression
+planning: 5 items retrieved; standard=0.8384, balanced=0.8384, indicator=0.8388 -> standard / logistic_regression
+tuning: {'C': 0.1152321528294806}
+evaluation: validation (development data only, thresholds per fold [0.27, 0.27, 0.28, 0.27, 0.28]): {'accuracy': 0.8154, 'f1': 0.5517, 'precision': 0.4942, 'recall': 0.6245, 'roc_auc': 0.8385}
+evaluator: {'baseline': 0.5, 'validation': 0.838, 'train': 0.839, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.81, 'precision': 0.4826, 'recall': 0.6099, 'f1': 0.5388, 'roc_auc': 0.8387, 'threshold': 0.28, 'baseline_accuracy': 0.818}
+narrative: The logistic_regression model achieved an accuracy of 0.81, which is slightly lower than the baseline_accuracy of 0.818. It recorded a precision of 0.4826 and a recall of 0.6099, resulting in an f1 score of 0.5388. The model's discriminative ability is indicated by a roc_auc of 0.8387, with a threshold set at 0.28. The most influential feature was credit_score with a value of 0.1453, followed by previous_defaults at 0.0578.
+report: saved report.pdf

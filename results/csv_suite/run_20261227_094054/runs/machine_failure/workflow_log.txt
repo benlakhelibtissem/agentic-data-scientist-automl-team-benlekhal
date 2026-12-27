@@ -1,0 +1,14 @@
+supervisor: classification on 'failure'
+planner: plan: classification on 'failure'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'pressure_bar': 933, 'rotation_rpm': 638, 'hours_since_maintenance': 203}
+features: dropped ids ['machine_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'logistic_regression': 0.8568, 'random_forest': 0.8228, 'gradient_boosting': 0.845, 'xgboost': 0.8118} -> logistic_regression
+planning: 5 items retrieved; standard=0.8568, balanced=0.8566, indicator=0.8565 -> standard / logistic_regression
+tuning: {'C': 0.02311182227431954}
+evaluation: validation (development data only, thresholds per fold [0.25, 0.25, 0.25, 0.23, 0.24]): {'accuracy': 0.8875, 'f1': 0.4836, 'precision': 0.4489, 'recall': 0.5243, 'roc_auc': 0.8569}
+evaluator: {'baseline': 0.5, 'validation': 0.857, 'train': 0.858, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.883, 'precision': 0.431, 'recall': 0.5124, 'f1': 0.4682, 'roc_auc': 0.8592, 'threshold': 0.25, 'baseline_accuracy': 0.8995}
+narrative: The logistic_regression model achieved an accuracy of 0.883, which is slightly lower than the baseline_accuracy of 0.8995. Despite this, the model demonstrated a precision of 0.431 and a recall of 0.5124, resulting in an f1 score of 0.4682. The roc_auc metric stood at 0.8592 with a threshold set at 0.25. The most influential features were vibration_mm_s at 0.1259, temperature_c at 0.0717, and hours_since_maintenance at 0.0636.
+report: saved report.pdf

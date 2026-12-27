@@ -1,0 +1,417 @@
+{
+  "id": "e1abfdce688d",
+  "name": "machine_failure_train.csv",
+  "goal": "Predict whether an industrial machine will fail using sensor and maintenance features. Target column: failure.",
+  "profile": [
+    [
+      "machine_id",
+      "object",
+      0,
+      20000,
+      "MC00001"
+    ],
+    [
+      "machine_type",
+      "object",
+      0,
+      5,
+      "lathe"
+    ],
+    [
+      "machine_age_years",
+      "float64",
+      0,
+      203,
+      "11.8"
+    ],
+    [
+      "temperature_c",
+      "float64",
+      0,
+      559,
+      "68.0"
+    ],
+    [
+      "vibration_mm_s",
+      "float64",
+      0,
+      694,
+      "2.23"
+    ],
+    [
+      "pressure_bar",
+      "float64",
+      933,
+      679,
+      "5.72"
+    ],
+    [
+      "rotation_rpm",
+      "float64",
+      638,
+      1247,
+      "1513.0"
+    ],
+    [
+      "hours_since_maintenance",
+      "float64",
+      203,
+      1053,
+      "0.0"
+    ],
+    [
+      "error_count_30d",
+      "int64",
+      0,
+      9,
+      "3"
+    ],
+    [
+      "shift",
+      "object",
+      0,
+      3,
+      "evening"
+    ],
+    [
+      "failure",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'failure'",
+    "planner: plan: classification on 'failure'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'pressure_bar': 933, 'rotation_rpm': 638, 'hours_since_maintenance': 203}",
+    "features: dropped ids ['machine_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'logistic_regression': 0.8568, 'random_forest': 0.8228, 'gradient_boosting': 0.845, 'xgboost': 0.8118} -> logistic_regression",
+    "planning: 5 items retrieved; standard=0.8568, balanced=0.8566, indicator=0.8565 -> standard / logistic_regression",
+    "tuning: {'C': 0.02311182227431954}",
+    "evaluation: validation (development data only, thresholds per fold [0.25, 0.25, 0.25, 0.23, 0.24]): {'accuracy': 0.8875, 'f1': 0.4836, 'precision': 0.4489, 'recall': 0.5243, 'roc_auc': 0.8569}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.857, 'train': 0.858, 'beats_baseline': 1.0, 'gap': 0.001}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.883, 'precision': 0.431, 'recall': 0.5124, 'f1': 0.4682, 'roc_auc': 0.8592, 'threshold': 0.25, 'baseline_accuracy': 0.8995}",
+    "narrative: The logistic_regression model achieved an accuracy of 0.883, which is slightly lower than the baseline_accuracy of 0.8995. Despite this, the model demonstrated a precision of 0.431 and a recall of 0.5124, resulting in an f1 score of 0.4682. The roc_auc metric stood at 0.8592 with a threshold set at 0.25. The most influential features were vibration_mm_s at 0.1259, temperature_c at 0.0717, and hours_since_maintenance at 0.0636.",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "machine_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "machine_age_years",
+      "potential outliers",
+      70,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "temperature_c",
+      "potential outliers",
+      140,
+      0.7,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "vibration_mm_s",
+      "potential outliers",
+      66,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "pressure_bar",
+      "missing values",
+      933,
+      4.7,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "pressure_bar",
+      "potential outliers",
+      128,
+      0.6,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "rotation_rpm",
+      "missing values",
+      638,
+      3.2,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "rotation_rpm",
+      "potential outliers",
+      132,
+      0.7,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "hours_since_maintenance",
+      "missing values",
+      203,
+      1.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "hours_since_maintenance",
+      "potential outliers",
+      68,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "error_count_30d",
+      "potential outliers",
+      32,
+      0.2,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-27 09:51",
+  "status": "completed",
+  "target": "failure",
+  "task": "classification",
+  "best": "logistic_regression",
+  "scores": {
+    "logistic_regression": 0.8568105765812172,
+    "random_forest": 0.8237320262243282,
+    "gradient_boosting": 0.8450022518587833,
+    "xgboost": 0.8118039144730617
+  },
+  "metrics": {
+    "accuracy": 0.883,
+    "precision": 0.431,
+    "recall": 0.5124,
+    "f1": 0.4682,
+    "roc_auc": 0.8592,
+    "threshold": 0.25,
+    "baseline_accuracy": 0.8995
+  },
+  "narrative": "The logistic_regression model achieved an accuracy of 0.883, which is slightly lower than the baseline_accuracy of 0.8995. Despite this, the model demonstrated a precision of 0.431 and a recall of 0.5124, resulting in an f1 score of 0.4682. The roc_auc metric stood at 0.8592 with a threshold set at 0.25. The most influential features were vibration_mm_s at 0.1259, temperature_c at 0.0717, and hours_since_maintenance at 0.0636.",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.8568682931618883,
+    "train": 0.8578439791725323,
+    "beats_baseline": true,
+    "gap": 0.0009756860106440168
+  },
+  "params": {
+    "C": 0.02311182227431954
+  },
+  "plan": {
+    "target": "failure",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "no",
+      17990
+    ],
+    [
+      "yes",
+      2010
+    ]
+  ],
+  "importance": {
+    "vibration_mm_s": 0.1259,
+    "temperature_c": 0.0717,
+    "hours_since_maintenance": 0.0636,
+    "error_count_30d": 0.0408,
+    "machine_age_years": 0.0327,
+    "machine_type": 0.002,
+    "pressure_bar": 0.0008,
+    "rotation_rpm": 0.0005
+  },
+  "validation": {
+    "accuracy": 0.8875,
+    "f1": 0.4836,
+    "precision": 0.4489,
+    "recall": 0.5243,
+    "roc_auc": 0.8569
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 15761728052152788761,
+        "rows": 20000,
+        "features": [
+          "machine_type",
+          "machine_age_years",
+          "temperature_c",
+          "vibration_mm_s",
+          "pressure_bar",
+          "rotation_rpm",
+          "hours_since_maintenance",
+          "error_count_30d",
+          "shift"
+        ],
+        "models": [
+          "gradient_boosting",
+          "logistic_regression",
+          "random_forest",
+          "xgboost"
+        ],
+        "validation": {
+          "accuracy": 0.8875,
+          "f1": 0.4836,
+          "precision": 0.4489,
+          "recall": 0.5243,
+          "roc_auc": 0.8569
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.8875,
+        "f1": 0.4836,
+        "precision": 0.4489,
+        "recall": 0.5243,
+        "roc_auc": 0.8569
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with failure = yes: 10%.",
+        "vibration_mm_s (clear difference between groups):",
+        "  0.3 to 2.31: 3% (5049 rows)",
+        "  2.32 to 3.2: 6% (4964 rows)",
+        "  3.21 to 4.09: 11% (5001 rows)",
+        "  4.1 to 8.3: 20% (4986 rows)",
+        "temperature_c (clear difference between groups):",
+        "  35 to 62: 4% (5054 rows)",
+        "  62.1 to 68: 7% (4972 rows)",
+        "  68.1 to 73.9: 11% (5003 rows)",
+        "  74 to 104.6: 18% (4971 rows)",
+        "hours_since_maintenance (clear difference between groups):",
+        "  0 to 250: 5% (4977 rows)",
+        "  251 to 403: 7% (4923 rows)",
+        "  404 to 557: 11% (4979 rows)",
+        "  558 to 1307: 18% (4918 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'failure' cases in the test data, the model found 51%.",
+        "Of the cases it flagged, 43% were correct.",
+        "Overall it was right 88% of the time; always guessing the common answer gives 90%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Imbalanced classes: judge recall and precision, not accuracy.",
+    "Class counts: {'no': 17990, 'yes': 2010}. Test confusion matrix (rows actual, columns predicted): [[3326, 272], [196, 206]].",
+    "Recall is 206 of 402 positive test cases. Average precision (area under the precision-recall curve): 0.493."
+  ],
+  "inputs": {
+    "machine_type": "text",
+    "machine_age_years": "number",
+    "temperature_c": "number",
+    "vibration_mm_s": "number",
+    "pressure_bar": "number",
+    "rotation_rpm": "number",
+    "hours_since_maintenance": "number",
+    "error_count_30d": "number",
+    "shift": "text"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.09
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 5.4
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 1.45
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.02
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 29.69
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 29.57
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 6.69
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 4.37
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.04
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 1.97
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.51
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 0.93
+    }
+  ]
+}

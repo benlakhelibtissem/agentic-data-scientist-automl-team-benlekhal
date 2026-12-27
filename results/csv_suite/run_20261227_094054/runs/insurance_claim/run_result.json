@@ -1,0 +1,418 @@
+{
+  "id": "6c7b171c1aa0",
+  "name": "insurance_claim_train.csv",
+  "goal": "Predict whether an insurance policy will have a filed claim using driver, vehicle and policy information. Target column: claim_filed.",
+  "profile": [
+    [
+      "policy_id",
+      "object",
+      0,
+      20000,
+      "PL00001"
+    ],
+    [
+      "driver_age",
+      "int64",
+      0,
+      68,
+      "80"
+    ],
+    [
+      "years_licensed",
+      "int64",
+      0,
+      66,
+      "58"
+    ],
+    [
+      "vehicle_age_years",
+      "float64",
+      1013,
+      25,
+      "13.0"
+    ],
+    [
+      "vehicle_type",
+      "object",
+      0,
+      5,
+      "sports"
+    ],
+    [
+      "annual_km",
+      "float64",
+      613,
+      12601,
+      "27408.0"
+    ],
+    [
+      "area",
+      "object",
+      0,
+      3,
+      "urban"
+    ],
+    [
+      "previous_claims",
+      "int64",
+      0,
+      5,
+      "0"
+    ],
+    [
+      "traffic_violations",
+      "int64",
+      0,
+      7,
+      "0"
+    ],
+    [
+      "annual_premium",
+      "float64",
+      190,
+      17207,
+      "823.99"
+    ],
+    [
+      "claim_filed",
+      "object",
+      0,
+      2,
+      "no"
+    ]
+  ],
+  "log": [
+    "supervisor: classification on 'claim_filed'",
+    "planner: plan: classification on 'claim_filed'",
+    "cleaning: 20000 -> 20000 rows",
+    "eda: missing: {'vehicle_age_years': 1013, 'annual_km': 613, 'annual_premium': 190}",
+    "features: dropped ids ['policy_id'], excluded by review []; leakage filter runs inside each fold",
+    "model_selection: {'logistic_regression': 0.8002, 'random_forest': 0.7658, 'gradient_boosting': 0.7932, 'xgboost': 0.7607} -> logistic_regression",
+    "planning: 5 items retrieved; standard=0.8002, balanced=0.8001, indicator=0.8010 -> standard / logistic_regression",
+    "tuning: {'C': 0.01629567700668179}",
+    "evaluation: validation (development data only, thresholds per fold [0.23, 0.26, 0.25, 0.24, 0.26]): {'accuracy': 0.7979, 'f1': 0.4962, 'precision': 0.4345, 'recall': 0.5783, 'roc_auc': 0.8002}",
+    "evaluator: {'baseline': 0.5, 'validation': 0.8, 'train': 0.801, 'beats_baseline': 1.0, 'gap': 0.001}",
+    "reviewer: approve -> final_test: no new fixable problem; proceed to the final test",
+    "final_test: untouched test set: {'accuracy': 0.8073, 'precision': 0.4538, 'recall': 0.593, 'f1': 0.5142, 'roc_auc': 0.8117, 'threshold': 0.25, 'baseline_accuracy': 0.828}",
+    "narrative: The logistic_regression model achieved an accuracy of 0.8073 and a roc_auc of 0.8117 for predicting claim_filed. Key performance metrics included a precision of 0.4538, a recall of 0.593, and an f1 score of 0.5142 at a threshold of 0.25. The most influential features were previous_claims with a value of 0.0751, annual_km at 0.0496, and traffic_violations at 0.0442. Reviewer feedback indicated no new fixable problem, allowing the process to proceed to the final test.",
+    "report: saved report.pdf"
+  ],
+  "chat": [],
+  "quality": [
+    [
+      "policy_id",
+      "potential ID",
+      20000,
+      100.0,
+      "Exclude: identifiers do not generalise"
+    ],
+    [
+      "driver_age",
+      "potential outliers",
+      52,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "years_licensed",
+      "potential outliers",
+      59,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "vehicle_age_years",
+      "missing values",
+      1013,
+      5.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "vehicle_age_years",
+      "potential outliers",
+      18,
+      0.1,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "annual_km",
+      "missing values",
+      613,
+      3.1,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "annual_km",
+      "potential outliers",
+      73,
+      0.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "previous_claims",
+      "potential outliers",
+      161,
+      0.8,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "traffic_violations",
+      "potential outliers",
+      280,
+      1.4,
+      "Inspect; kept, since they may be real"
+    ],
+    [
+      "annual_premium",
+      "missing values",
+      190,
+      1.0,
+      "Impute (median / most frequent), fitted on training data only"
+    ],
+    [
+      "annual_premium",
+      "potential outliers",
+      69,
+      0.3,
+      "Inspect; kept, since they may be real"
+    ]
+  ],
+  "created": "2026-12-27 09:48",
+  "status": "completed",
+  "target": "claim_filed",
+  "task": "classification",
+  "best": "logistic_regression",
+  "scores": {
+    "logistic_regression": 0.8002302650750017,
+    "random_forest": 0.7635556048638501,
+    "gradient_boosting": 0.7932471382332734,
+    "xgboost": 0.760674486856318
+  },
+  "metrics": {
+    "accuracy": 0.8073,
+    "precision": 0.4538,
+    "recall": 0.593,
+    "f1": 0.5142,
+    "roc_auc": 0.8117,
+    "threshold": 0.25,
+    "baseline_accuracy": 0.828
+  },
+  "narrative": "The logistic_regression model achieved an accuracy of 0.8073 and a roc_auc of 0.8117 for predicting claim_filed. Key performance metrics included a precision of 0.4538, a recall of 0.593, and an f1 score of 0.5142 at a threshold of 0.25. The most influential features were previous_claims with a value of 0.0751, annual_km at 0.0496, and traffic_violations at 0.0442. Reviewer feedback indicated no new fixable problem, allowing the process to proceed to the final test.",
+  "review": "approve",
+  "checks": {
+    "baseline": 0.5,
+    "validation": 0.8003417044096455,
+    "train": 0.8014952338706772,
+    "beats_baseline": true,
+    "gap": 0.0011535294610317548
+  },
+  "params": {
+    "C": 0.01629567700668179
+  },
+  "plan": {
+    "target": "claim_filed",
+    "task": "classification",
+    "steps": [
+      "clean",
+      "analyse",
+      "features",
+      "train",
+      "tune",
+      "evaluate",
+      "review",
+      "test",
+      "report"
+    ]
+  },
+  "distribution": [
+    [
+      "False",
+      16559
+    ],
+    [
+      "True",
+      3441
+    ]
+  ],
+  "importance": {
+    "previous_claims": 0.0751,
+    "annual_km": 0.0496,
+    "traffic_violations": 0.0442,
+    "driver_age": 0.0252,
+    "years_licensed": 0.0207,
+    "area": 0.011,
+    "vehicle_type": 0.0097,
+    "annual_premium": 0.0021
+  },
+  "validation": {
+    "accuracy": 0.7979,
+    "f1": 0.4962,
+    "precision": 0.4345,
+    "recall": 0.5783,
+    "roc_auc": 0.8002
+  },
+  "decisions": [
+    {
+      "before": {
+        "data_hash": 2641640671492680999,
+        "rows": 20000,
+        "features": [
+          "driver_age",
+          "years_licensed",
+          "vehicle_age_years",
+          "vehicle_type",
+          "annual_km",
+          "area",
+          "previous_claims",
+          "traffic_violations",
+          "annual_premium"
+        ],
+        "models": [
+          "gradient_boosting",
+          "logistic_regression",
+          "random_forest",
+          "xgboost"
+        ],
+        "validation": {
+          "accuracy": 0.7979,
+          "f1": 0.4962,
+          "precision": 0.4345,
+          "recall": 0.5783,
+          "roc_auc": 0.8002
+        }
+      },
+      "effect": "none (no rerun)",
+      "round": 1,
+      "verdict": "approve",
+      "next": "final_test",
+      "reason": "no new fixable problem; proceed to the final test",
+      "validation": {
+        "accuracy": 0.7979,
+        "f1": 0.4962,
+        "precision": 0.4345,
+        "recall": 0.5783,
+        "roc_auc": 0.8002
+      }
+    }
+  ],
+  "business": [
+    [
+      "What we found",
+      [
+        "Overall share with claim_filed = True: 17%.",
+        "previous_claims (clear difference between groups):",
+        "  0: 12% (13407 rows)",
+        "  1: 23% (5332 rows)",
+        "  2: 44% (1100 rows)",
+        "  3: 69% (144 rows)",
+        "  4: 76% (17 rows, too few to trust)",
+        "driver_age (clear difference between groups):",
+        "  18 to 33: 29% (5249 rows)",
+        "  34 to 42: 18% (5088 rows)",
+        "  43 to 51: 12% (5121 rows)",
+        "  52 to 85: 8% (4542 rows)",
+        "years_licensed (clear difference between groups):",
+        "  0 to 12: 28% (5354 rows)",
+        "  13 to 21: 19% (5145 rows)",
+        "  22 to 30: 13% (4956 rows)",
+        "  31 to 65: 7% (4545 rows)",
+        "These are associations in this dataset, not proof of cause."
+      ]
+    ],
+    [
+      "How far to trust the model",
+      [
+        "Of the real 'claim_filed' cases in the test data, the model found 59%.",
+        "Of the cases it flagged, 45% were correct.",
+        "Overall it was right 81% of the time; always guessing the common answer gives 83%."
+      ]
+    ],
+    [
+      "Recommended next steps",
+      [
+        "Look first at the groups with the highest shares or values above, and check whether support or action there makes sense.",
+        "Try any action on a small group first and compare it with a similar group that gets no action. These patterns do not prove cause.",
+        "Re-check the model on new data before relying on it."
+      ]
+    ]
+  ],
+  "metric": "roc_auc",
+  "warnings": [
+    "Imbalanced classes: judge recall and precision, not accuracy.",
+    "Class counts: {False: 16559, True: 3441}. Test confusion matrix (rows actual, columns predicted): [[2821, 491], [280, 408]].",
+    "Recall is 408 of 688 positive test cases. Average precision (area under the precision-recall curve): 0.536."
+  ],
+  "inputs": {
+    "driver_age": "number",
+    "years_licensed": "number",
+    "vehicle_age_years": "number",
+    "vehicle_type": "text",
+    "annual_km": "number",
+    "area": "text",
+    "previous_claims": "number",
+    "traffic_violations": "number",
+    "annual_premium": "number"
+  },
+  "steps": [
+    {
+      "node": "supervisor",
+      "status": "done",
+      "seconds": 0.09
+    },
+    {
+      "node": "cleaning",
+      "status": "done",
+      "seconds": 2.92
+    },
+    {
+      "node": "eda",
+      "status": "done",
+      "seconds": 1.71
+    },
+    {
+      "node": "features",
+      "status": "done",
+      "seconds": 0.02
+    },
+    {
+      "node": "model_selection",
+      "status": "done",
+      "seconds": 21.29
+    },
+    {
+      "node": "planning",
+      "status": "done",
+      "seconds": 27.9
+    },
+    {
+      "node": "tuning",
+      "status": "done",
+      "seconds": 7.08
+    },
+    {
+      "node": "evaluation",
+      "status": "done",
+      "seconds": 4.46
+    },
+    {
+      "node": "reviewer",
+      "status": "done",
+      "seconds": 0.04
+    },
+    {
+      "node": "final_test",
+      "status": "done",
+      "seconds": 1.86
+    },
+    {
+      "node": "narrative",
+      "status": "done",
+      "seconds": 0.47
+    },
+    {
+      "node": "report",
+      "status": "done",
+      "seconds": 0.9
+    }
+  ]
+}

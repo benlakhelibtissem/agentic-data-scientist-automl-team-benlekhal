@@ -1,0 +1,14 @@
+supervisor: classification on 'responded'
+planner: plan: classification on 'responded'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'avg_order_value': 1014, 'email_open_rate': 618, 'discount_offered_pct': 192}
+features: dropped ids ['customer_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'logistic_regression': 0.7948, 'random_forest': 0.7582, 'gradient_boosting': 0.7842, 'xgboost': 0.7495} -> logistic_regression
+planning: 5 items retrieved; standard=0.7948, balanced=0.7947, indicator=0.7948 -> standard / logistic_regression
+tuning: {'C': 0.5467530386354753}
+evaluation: validation (development data only, thresholds per fold [0.24, 0.24, 0.23, 0.25, 0.24]): {'accuracy': 0.8224, 'f1': 0.4426, 'precision': 0.3923, 'recall': 0.5077, 'roc_auc': 0.7947}
+evaluator: {'baseline': 0.5, 'validation': 0.795, 'train': 0.796, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.8385, 'precision': 0.4243, 'recall': 0.4595, 'f1': 0.4412, 'roc_auc': 0.7995, 'threshold': 0.27, 'baseline_accuracy': 0.8612}
+narrative: The logistic_regression model achieved an accuracy of 0.8385, which is lower than the baseline_accuracy of 0.8612. While the model recorded a precision of 0.4243 and a recall of 0.4595, the f1 score was 0.4412. The roc_auc metric stood at 0.7995 with a threshold of 0.27. The top features included days_since_last_purchase at 0.0783 and email_open_rate at 0.0699.
+report: saved report.pdf

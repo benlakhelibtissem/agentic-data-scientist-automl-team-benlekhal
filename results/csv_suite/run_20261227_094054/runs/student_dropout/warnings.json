@@ -1,0 +1,4 @@
+[
+  "Class counts: {0: 15924, 1: 4076}. Test confusion matrix (rows actual, columns predicted): [[2539, 646], [243, 572]].",
+  "Recall is 572 of 815 positive test cases. Average precision (area under the precision-recall curve): 0.596."
+]

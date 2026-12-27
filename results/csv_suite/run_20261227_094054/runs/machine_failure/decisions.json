@@ -1,0 +1,44 @@
+[
+  {
+    "before": {
+      "data_hash": 15761728052152788761,
+      "rows": 20000,
+      "features": [
+        "machine_type",
+        "machine_age_years",
+        "temperature_c",
+        "vibration_mm_s",
+        "pressure_bar",
+        "rotation_rpm",
+        "hours_since_maintenance",
+        "error_count_30d",
+        "shift"
+      ],
+      "models": [
+        "gradient_boosting",
+        "logistic_regression",
+        "random_forest",
+        "xgboost"
+      ],
+      "validation": {
+        "accuracy": 0.8875,
+        "f1": 0.4836,
+        "precision": 0.4489,
+        "recall": 0.5243,
+        "roc_auc": 0.8569
+      }
+    },
+    "effect": "none (no rerun)",
+    "round": 1,
+    "verdict": "approve",
+    "next": "final_test",
+    "reason": "no new fixable problem; proceed to the final test",
+    "validation": {
+      "accuracy": 0.8875,
+      "f1": 0.4836,
+      "precision": 0.4489,
+      "recall": 0.5243,
+      "roc_auc": 0.8569
+    }
+  }
+]

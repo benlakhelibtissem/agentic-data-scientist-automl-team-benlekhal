@@ -1,0 +1,14 @@
+supervisor: classification on 'left_company'
+planner: plan: classification on 'left_company'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'job_satisfaction': 1003, 'commute_km': 590, 'training_hours': 213}
+features: dropped ids ['employee_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'logistic_regression': 0.7925, 'random_forest': 0.7589, 'gradient_boosting': 0.7858, 'xgboost': 0.7526} -> logistic_regression
+planning: 5 items retrieved; standard=0.7925, balanced=0.7925, indicator=0.7924 -> standard / logistic_regression
+tuning: {'C': 0.0891440104147679}
+evaluation: validation (development data only, thresholds per fold [0.24, 0.24, 0.21, 0.26, 0.28]): {'accuracy': 0.7916, 'f1': 0.4603, 'precision': 0.3958, 'recall': 0.5499, 'roc_auc': 0.7923}
+evaluator: {'baseline': 0.5, 'validation': 0.793, 'train': 0.794, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.7812, 'precision': 0.3812, 'recall': 0.5657, 'f1': 0.4555, 'roc_auc': 0.7845, 'threshold': 0.23, 'baseline_accuracy': 0.8382}
+narrative: The logistic_regression model achieved an accuracy of 0.7812, which is lower than the baseline_accuracy of 0.8382. The model recorded a precision of 0.3812 and a recall of 0.5657, resulting in an f1 score of 0.4555. With a roc_auc of 0.7845 and a threshold of 0.23, the top feature identified was job_satisfaction with a value of 0.0876. Reviewer feedback indicated no new fixable problem, allowing the process to proceed to the final test.
+report: saved report.pdf

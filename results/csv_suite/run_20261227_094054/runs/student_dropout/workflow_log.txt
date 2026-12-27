@@ -1,0 +1,14 @@
+supervisor: classification on 'dropout'
+planner: plan: classification on 'dropout'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'attendance_rate': 1056, 'study_hours_per_week': 636, 'distance_to_campus_km': 195}
+features: dropped ids ['student_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'LogisticRegression': 0.8334, 'RandomForestClassifier': 0.8015, 'GradientBoostingClassifier': 0.8266, 'XGBClassifier': 0.7984} -> LogisticRegression
+planning: 5 items retrieved; standard=0.8334, balanced=0.8333, indicator=0.8334 -> standard / LogisticRegression
+tuning: {'C': 0.0745934328572655}
+evaluation: validation (development data only, thresholds per fold [0.25, 0.24, 0.3, 0.31, 0.25]): {'accuracy': 0.7902, 'f1': 0.5608, 'precision': 0.489, 'recall': 0.6572, 'roc_auc': 0.8333}
+evaluator: {'baseline': 0.5, 'validation': 0.833, 'train': 0.834, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.7778, 'precision': 0.4696, 'recall': 0.7018, 'f1': 0.5627, 'roc_auc': 0.8339, 'threshold': 0.24, 'baseline_accuracy': 0.7963}
+narrative: The LogisticRegression model achieved an accuracy of 0.7778, which is slightly lower than the baseline_accuracy of 0.7963. Despite this, the model demonstrated a recall of 0.7018 and an f1 score of 0.5627, with a precision of 0.4696. The roc_auc metric reached 0.8339 at a threshold of 0.24, indicating reasonable discriminative ability. The most influential feature was gpa with a value of 0.1672, followed by attendance_rate at 0.0627 and failed_courses at 0.0576.
+report: saved report.pdf

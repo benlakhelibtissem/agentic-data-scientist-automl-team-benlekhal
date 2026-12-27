@@ -1,0 +1,14 @@
+supervisor: classification on 'diabetes'
+planner: plan: classification on 'diabetes'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'blood_pressure': 985, 'sleep_hours': 616, 'sugary_drinks_per_week': 211}
+features: dropped ids ['patient_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'logistic_regression': 0.8597, 'random_forest': 0.8345, 'gradient_boosting': 0.8517, 'xgboost': 0.8332} -> logistic_regression
+planning: 5 items retrieved; standard=0.8597, balanced=0.8596, indicator=0.8595 -> standard / logistic_regression
+tuning: {'C': 0.02767751964378783}
+evaluation: validation (development data only, thresholds per fold [0.29, 0.3, 0.32, 0.22, 0.29]): {'accuracy': 0.8512, 'f1': 0.5411, 'precision': 0.5002, 'recall': 0.5894, 'roc_auc': 0.8596}
+evaluator: {'baseline': 0.5, 'validation': 0.86, 'train': 0.861, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.8435, 'precision': 0.4757, 'recall': 0.5092, 'f1': 0.4919, 'roc_auc': 0.8334, 'threshold': 0.3, 'baseline_accuracy': 0.8513}
+narrative: The logistic regression model achieved an accuracy of 0.8435, which is slightly lower than the baseline accuracy of 0.8513. The model's precision was 0.4757 and recall was 0.5092, resulting in an f1 score of 0.4919. The roc_auc metric stood at 0.8334 with a threshold of 0.3. The most influential feature was fasting_glucose with a value of 0.1914, followed by bmi at 0.0629 and age at 0.0326.
+report: saved report.pdf

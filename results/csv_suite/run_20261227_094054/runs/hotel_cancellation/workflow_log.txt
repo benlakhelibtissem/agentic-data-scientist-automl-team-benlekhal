@@ -1,0 +1,14 @@
+supervisor: classification on 'canceled'
+planner: plan: classification on 'canceled'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'nights': 1001, 'adults': 614, 'price_per_night': 206}
+features: dropped ids ['booking_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'logistic_regression': 0.7971, 'random_forest': 0.7551, 'gradient_boosting': 0.7928, 'xgboost': 0.7664} -> logistic_regression
+planning: 4 items retrieved; standard=0.7971, indicator=0.7970, balanced=0.7970 -> standard / logistic_regression
+tuning: {'C': 0.0745934328572655}
+evaluation: validation (development data only, thresholds per fold [0.31, 0.31, 0.31, 0.29, 0.31]): {'accuracy': 0.7241, 'f1': 0.6075, 'precision': 0.5317, 'recall': 0.7086, 'roc_auc': 0.7969}
+evaluator: {'baseline': 0.5, 'validation': 0.797, 'train': 0.798, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.7332, 'precision': 0.5439, 'recall': 0.7095, 'f1': 0.6158, 'roc_auc': 0.8045, 'threshold': 0.3, 'baseline_accuracy': 0.6987}
+narrative: The logistic_regression model achieved an accuracy of 0.7332, which is higher than the baseline_accuracy of 0.6987. It recorded a precision of 0.5439 and a recall of 0.7095, resulting in an f1 score of 0.6158. The model's roc_auc was 0.8045, with a threshold set at 0.3. The top features included lead_time_days at 0.125 and previous_cancellations at 0.0845.
+report: saved report.pdf

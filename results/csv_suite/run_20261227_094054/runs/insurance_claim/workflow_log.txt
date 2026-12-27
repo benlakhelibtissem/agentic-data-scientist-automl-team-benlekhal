@@ -1,0 +1,14 @@
+supervisor: classification on 'claim_filed'
+planner: plan: classification on 'claim_filed'
+cleaning: 20000 -> 20000 rows
+eda: missing: {'vehicle_age_years': 1013, 'annual_km': 613, 'annual_premium': 190}
+features: dropped ids ['policy_id'], excluded by review []; leakage filter runs inside each fold
+model_selection: {'logistic_regression': 0.8002, 'random_forest': 0.7658, 'gradient_boosting': 0.7932, 'xgboost': 0.7607} -> logistic_regression
+planning: 5 items retrieved; standard=0.8002, balanced=0.8001, indicator=0.8010 -> standard / logistic_regression
+tuning: {'C': 0.01629567700668179}
+evaluation: validation (development data only, thresholds per fold [0.23, 0.26, 0.25, 0.24, 0.26]): {'accuracy': 0.7979, 'f1': 0.4962, 'precision': 0.4345, 'recall': 0.5783, 'roc_auc': 0.8002}
+evaluator: {'baseline': 0.5, 'validation': 0.8, 'train': 0.801, 'beats_baseline': 1.0, 'gap': 0.001}
+reviewer: approve -> final_test: no new fixable problem; proceed to the final test
+final_test: untouched test set: {'accuracy': 0.8073, 'precision': 0.4538, 'recall': 0.593, 'f1': 0.5142, 'roc_auc': 0.8117, 'threshold': 0.25, 'baseline_accuracy': 0.828}
+narrative: The logistic_regression model achieved an accuracy of 0.8073 and a roc_auc of 0.8117 for predicting claim_filed. Key performance metrics included a precision of 0.4538, a recall of 0.593, and an f1 score of 0.5142 at a threshold of 0.25. The most influential features were previous_claims with a value of 0.0751, annual_km at 0.0496, and traffic_violations at 0.0442. Reviewer feedback indicated no new fixable problem, allowing the process to proceed to the final test.
+report: saved report.pdf
