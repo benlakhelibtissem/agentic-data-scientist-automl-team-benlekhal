@@ -1,0 +1,13 @@
+# secrets — never commit API keys
+configs/.secrets.json
+*.env
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# runtime artifacts
+runs/
+notebooks/demo_executed.ipynb
