@@ -11,7 +11,3 @@ This repository keeps its existing implementation and adds this research documen
 - `results/` — machine-readable metrics and benchmark evidence, where present.
 - `datasets/` — datasets or dataset instructions, subject to their licenses.
 - `docs/` — paper reproduction protocol and project documentation.
-
-Do not move or rename modules solely to imitate another repository. If the instructor requires a particular layout, provide thin entry-point wrappers while preserving internal modularity.
-
-Before submission remove caches, secrets, local databases, temporary model outputs, and large generated artifacts that are not required. Keep `.env` private; commit only `.env.example`.
