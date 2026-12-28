@@ -5,5 +5,5 @@
   "model": "qwen/qwen3.8-27b",
   "provider": "groq",
   "message": "Groq connected",
-  "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9gkyaateaks32wgjd9v107k` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+  "error": null
 }
