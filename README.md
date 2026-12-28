@@ -72,7 +72,46 @@ agentic-data-scientist-automl(aster-research-workbench)/
 ```
 
 ---
+## Quick Start — Windows (Recommended)
 
+The easiest way to launch the project is using the provided `.bat` files. No need to manually enter installation commands.
+
+**1. Start the application**
+
+Double-click `start.bat`.
+
+It automatically:
+- Creates the Python virtual environment (`.venv`) if needed.
+- Installs the required dependencies.
+- Starts the Flask server.
+- Makes the web interface available at `http://127.0.0.1:5001`.
+
+**2. Open the interface**
+
+Open your browser and visit:
+
+`http://127.0.0.1:5001`
+
+**3. Configure the AI (Optional)**
+
+Click the ⚙ API button in the bottom-left corner, enter your Groq API key, and select the Qwen model.
+
+Without an API key, the project can still run in deterministic offline-rule mode.
+
+### Other Windows batch files
+
+Double-click them, or run them from the project root. The server uses port 5001.
+
+| File | What it does |
+|---|---|
+| `start.bat` | Creates `.venv` and installs packages if needed, then starts the server without Docker |
+| `start_docker.bat` | Builds the `ds-sandbox` image and starts the server with Docker (Docker Desktop must be running) |
+| `restart.bat` | Stops whatever listens on port 5001 and starts the server again |
+| `stop.bat` | Stops the server |
+| `run_csv_suite.bat` | Runs the ten datasets in `data\csv test`. Start the server first, then answer Y (Docker) or N |
+
+**Note:** Docker Desktop must be running before using `start_docker.bat`.
+---
 ## Setup (exact commands, from the project root)
 
 ```powershell
@@ -152,20 +191,6 @@ no leakage filter) in a fresh process and writes `results/before_after.csv` and
 `results/ablation.csv`: test scores, reviewer verdict, seconds, peak memory and LLM call counts.
 The datasets are listed under `evaluation` in `configs/default.yaml`; three small synthetic
 failure cases (`stress_*`) are generated with seed 42. The project uses no GPU, so there is no VRAM figure.
-
----
-
-## Windows batch files
-
-Double-click them, or run them from the project root. The server uses port 5001.
-
-| File | What it does |
-|---|---|
-| `start.bat` | Creates `.venv` and installs packages if needed, then starts the server without Docker |
-| `start_docker.bat` | Builds the `ds-sandbox` image and starts the server with Docker (Docker Desktop must be running) |
-| `restart.bat` | Stops whatever listens on port 5001 and starts the server again |
-| `stop.bat` | Stops the server |
-| `run_csv_suite.bat` | Runs the ten datasets in `data\csv test`. Start the server first, then answer Y (Docker) or N |
 
 ---
 
