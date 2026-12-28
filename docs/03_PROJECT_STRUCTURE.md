@@ -7,7 +7,7 @@ This repository keeps its existing implementation and adds this research documen
 - `src/amelioration.py` — improvement experiments.
 - `backend/` — API, LLM integration, execution/sandbox and tool adapters.
 - `configs/default.yaml` — experiment and model configuration.
-- `demo.ipynb` / `demo_executed.ipynb` — interactive demonstration and recorded run.
+- `notebooks/demo.ipynb` — interactive demonstration.
 - `results/` — machine-readable metrics and benchmark evidence, where present.
 - `datasets/` — datasets or dataset instructions, subject to their licenses.
 - `docs/` — paper reproduction protocol and project documentation.
