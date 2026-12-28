@@ -2,7 +2,7 @@
   "base_url": "http://127.0.0.1:5001",
   "docker_required": false,
   "docker_image": null,
-  "datasets_root": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\csv test",
-  "output_root": "C:\\Users\\DELL\\Documents\\Default Project\\project ordered\\TeamX_AutoML_Agent\\TeamX - Copy\\results\\csv_suite\\run_20261227_094054",
-  "note": "The runner sends CSVs to the host Flask API. Docker is used by the server for sandboxed code execution."
+  "datasets_root": "data\\csv test",
+  "output_root": "results\\csv_suite\\run_20261227_094054",
+  "note": "The runner sends CSVs to the host Flask API. Docker was not required for this run."
 }
