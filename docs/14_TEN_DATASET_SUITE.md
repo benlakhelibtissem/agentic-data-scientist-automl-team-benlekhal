@@ -21,34 +21,26 @@ Each dataset folder also contains a `*_prediction_test.csv` with 25 feature-only
 
 ## Run it
 
-1. Extract `csv test.rar` so the folder structure is:
+1. The datasets are included in `data/csv test/`, with one folder per dataset.
 
-   ```text
-   csv test/
-   ├── credit_card_fraud/
-   │   ├── credit_card_fraud_train.csv
-   │   └── credit_card_fraud_prediction_test.csv
-   ├── diabetes_risk/
-   └── ... (eight more dataset folders)
-   ```
-
-2. Install the project's pinned dependencies and start the server:
+2. Install the project's pinned dependencies and start the server on port 5001, which the runner uses by default:
 
    ```powershell
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   $env:PORT = "5001"
    .\.venv\Scripts\python.exe run_server.py
    ```
 
-3. In a second terminal, from the TeamX project root, list the detected pairs:
+3. In a second terminal, from the project root, list the detected pairs:
 
    ```powershell
-   .\.venv\Scripts\python.exe scripts\run_csv_suite.py --datasets-dir "..\csv test" --list-only
+   .\.venv\Scripts\python.exe scripts\run_csv_suite.py --datasets-dir "data\csv test" --list-only
    ```
 
 4. Run all ten through the interface:
 
    ```powershell
-   .\.venv\Scripts\python.exe scripts\run_csv_suite.py --datasets-dir "..\csv test"
+   .\.venv\Scripts\python.exe scripts\run_csv_suite.py --datasets-dir "data\csv test"
    ```
 
 Optional flags:
@@ -57,7 +49,7 @@ Optional flags:
 - `--poll-seconds 5` changes status polling interval.
 - `--skip-predictions` skips the feature-only prediction CSVs.
 - `--start-from heart_disease` resumes the suite from one dataset key. This creates a new output folder; it does not reuse old runs.
-- `--base-url http://127.0.0.1:5000` changes the interface URL.
+- `--base-url http://127.0.0.1:5000` changes the server URL (default: `http://127.0.0.1:5001`).
 
 The runner executes datasets **sequentially** because the backend uses a shared lock around pipeline execution. It initially asks the supervisor to infer the target from the natural-language goal. If the real workflow pauses with `needs_input`, the runner resumes that run with the known target column and records `needs_input_resolved=true`. This both allows the full suite to continue and measures how often the supervisor needed human escalation.
 
